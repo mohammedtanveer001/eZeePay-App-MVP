@@ -125,7 +125,7 @@ export default function InternationalTransferPage() {
                     </h1>
                 </header>
                 
-                <div className="flex-grow p-6 space-y-4">
+                <div className="flex-grow p-6 space-y-4 overflow-y-auto">
                      {/* Delivery Method Tabs */}
                      <Tabs value={deliveryMethod} onValueChange={(value) => setDeliveryMethod(value as DeliveryMethod)} className="w-full">
                         <TabsList className="grid w-full grid-cols-3 bg-gray-200">
