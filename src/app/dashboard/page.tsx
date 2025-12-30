@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { ArrowRightLeft, Briefcase, FileText, MessageSquare, Smartphone, Send, Plus, Minus, Rocket } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -27,10 +28,10 @@ const transactions = [
 ];
 
 const actionItems = [
-    { icon: Rocket, label: 'Money Transfer' },
-    { icon: Smartphone, label: 'Mobile Top up' },
-    { icon: Briefcase, label: 'Salary Advance' },
-    { icon: FileText, label: 'ILOE Insurance' },
+    { icon: Rocket, label: 'International money transfer', href: '/dashboard/international-transfer' },
+    { icon: Smartphone, label: 'Mobile Top up', href: '#' },
+    { icon: Briefcase, label: 'Salary Advance', href: '#' },
+    { icon: FileText, label: 'ILOE Insurance', href: '#' },
 ];
 
 const TransactionIcon = ({ icon }: { icon: string }) => {
@@ -146,8 +147,8 @@ export default function DashboardPage() {
               </div>
               <Button variant="ghost" size="icon">
                 <div className="relative h-8 w-8">
-                  <MessageSquare className="absolute -left-1 -top-1 h-8 w-8 text-white" />
-                  <MessageSquare className="absolute left-1 top-1 h-8 w-8 text-white/50 fill-white/50" />
+                  <MessageSquare className="absolute -left-1 -top-1 h-10 w-10 text-white" />
+                  <MessageSquare className="absolute left-1 top-1 h-10 w-10 text-white/50 fill-white/50" />
                 </div>
               </Button>
             </header>
@@ -155,8 +156,8 @@ export default function DashboardPage() {
             {/* Balance Tabs */}
             <Tabs defaultValue="account" className="w-full">
               <TabsList className="grid w-full grid-cols-2 bg-blue-900/50">
-                <TabsTrigger value="account" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">Account</TabsTrigger>
-                <TabsTrigger value="savings" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">Savings</TabsTrigger>
+                <TabsTrigger value="account" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white">Account</TabsTrigger>
+                <TabsTrigger value="savings" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white">Savings</TabsTrigger>
               </TabsList>
               <TabsContent value="account">
                 <Card className="bg-white text-[#0e1a64] shadow-lg rounded-xl mt-4">
@@ -191,35 +192,37 @@ export default function DashboardPage() {
 
         {/* Send Money Card */}
         <div className="p-4">
-          <div className="bg-accent text-foreground rounded-xl p-4 flex items-center justify-between">
-              <div>
-                  <div className="flex items-center gap-2">
-                      <p className="font-semibold">Send money to India</p>
-                      <Badge className="bg-[#00bf63] text-[#0e1a64] hover:bg-[#00bf63]/90">Best Rate</Badge>
-                  </div>
-                  <div className="flex items-center gap-2 mt-1">
-                      <UaeFlagIcon />
-                      <p className="font-bold text-sm">1 AED</p>
-                      <ArrowRightLeft className="h-4 w-4" />
-                      <p className="font-bold text-sm">24.5 INR</p>
-                      <IndiaFlagIcon />
-                  </div>
-              </div>
-              <Button variant="default" size="icon" className="h-16 w-16 rounded-full bg-primary hover:bg-primary/90 flex flex-col items-center justify-center p-1">
-                  <Rocket className="h-6 w-6" fill="#0e1a64" stroke="#0e1a64" />
-              </Button>
-          </div>
+          <Link href="/dashboard/international-transfer">
+            <div className="bg-accent text-foreground rounded-xl p-4 flex items-center justify-between cursor-pointer">
+                <div>
+                    <div className="flex items-center gap-2">
+                        <p className="font-semibold">Send money to India</p>
+                        <Badge className="bg-[#00bf63] text-[#0e1a64] hover:bg-[#00bf63]/90">Best Rate</Badge>
+                    </div>
+                    <div className="flex items-center gap-2 mt-1">
+                        <UaeFlagIcon />
+                        <p className="font-bold text-sm">1 AED</p>
+                        <ArrowRightLeft className="h-4 w-4" />
+                        <p className="font-bold text-sm">24.5 INR</p>
+                        <IndiaFlagIcon />
+                    </div>
+                </div>
+                <Button variant="default" size="icon" className="h-16 w-16 rounded-full bg-[#00bf63] hover:bg-[#00bf63]/90 flex flex-col items-center justify-center p-1">
+                    <Rocket className="h-8 w-8" fill="#0e1a64" stroke="#0e1a64" />
+                </Button>
+            </div>
+          </Link>
         </div>
 
         {/* Action Icons */}
         <div className="grid grid-cols-4 gap-4 p-4 text-center">
             {actionItems.map((item) => (
-                <div key={item.label} className="flex flex-col items-center gap-2">
+                <Link href={item.href} key={item.label} className="flex flex-col items-center gap-2 cursor-pointer">
                     <Button variant="outline" size="icon" className="h-14 w-14 rounded-full bg-blue-50 border-blue-200">
                         <item.icon className="h-7 w-7 text-blue-800" />
                     </Button>
-                    <p className="text-xs font-medium text-gray-700">{item.label}</p>
-                </div>
+                    <p className="text-xs font-medium text-gray-700 text-center">{item.label}</p>
+                </Link>
             ))}
         </div>
 
