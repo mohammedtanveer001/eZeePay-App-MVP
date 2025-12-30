@@ -89,17 +89,17 @@ export default function InternationalTransferPage() {
 
                     {/* Conversion Details */}
                     <div className="relative">
-                        <div className="absolute right-0 h-full w-20 flex justify-end">
+                        <div className="absolute left-0 h-full w-20 flex justify-start">
                             <div className="w-px h-full bg-gray-300"/>
                         </div>
                         <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
                             <AccordionItem value="item-1" className="border-b-0">
-                                <AccordionTrigger className="text-sm py-2 hover:no-underline justify-end gap-2 px-2">
-                                    <span className="text-muted-foreground">Transaction Details</span>
+                                <AccordionTrigger className="text-sm py-2 hover:no-underline justify-start gap-2 px-2">
                                     <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 text-muted-foreground" />
+                                    <span className="text-muted-foreground">Transaction Details</span>
                                 </AccordionTrigger>
                                 <AccordionContent>
-                                    <div className="space-y-2 text-right text-xs pr-2">
+                                    <div className="space-y-2 text-left text-xs pl-2">
                                         <p className="text-muted-foreground">1 AED = {EXCHANGE_RATE.toFixed(2)} INR</p>
                                         <p className="text-muted-foreground">Fee: {TRANSACTION_FEE.toFixed(2)} AED</p>
                                     </div>
