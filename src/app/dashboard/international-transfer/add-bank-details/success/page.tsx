@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { CheckCircle, ChevronLeft } from 'lucide-react';
+import { CheckCircle, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -42,20 +42,20 @@ function SuccessContent() {
     useEffect(() => {
         const timer = setTimeout(() => {
             handleContinue();
-        }, 3000);
+        }, 5000); // Increased timeout to allow user interaction
         return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     return (
         <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
-            <header className="flex items-center p-4 bg-[#0e1a64] text-white">
-                <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => router.push('/dashboard/international-transfer')}>
-                    <ChevronLeft className="h-8 w-8 text-white" />
-                </Button>
-                <h1 className="text-xl font-bold text-center flex-grow -ml-10">
+            <header className="flex items-center justify-center p-4 bg-[#0e1a64] text-white relative">
+                <h1 className="text-xl font-bold text-center">
                     Beneficiary Added
                 </h1>
+                <Button variant="ghost" size="icon" className="absolute right-2 h-10 w-10" onClick={() => router.push('/dashboard')}>
+                    <Home className="h-6 w-6 text-white" />
+                </Button>
             </header>
 
             <div className="flex-grow p-6 flex flex-col justify-center items-center text-center">
@@ -85,9 +85,14 @@ function SuccessContent() {
                     </CardContent>
                 </Card>
 
-                <Button onClick={handleContinue} className="mt-8 w-full">
-                    Continue
-                </Button>
+                <div className="mt-8 w-full space-y-2">
+                    <Button onClick={handleContinue} className="w-full" size="lg">
+                        Continue to Transfer
+                    </Button>
+                     <Button onClick={() => router.push('/dashboard')} className="w-full" variant="outline" size="lg">
+                        Go to Home
+                    </Button>
+                </div>
             </div>
         </div>
     );

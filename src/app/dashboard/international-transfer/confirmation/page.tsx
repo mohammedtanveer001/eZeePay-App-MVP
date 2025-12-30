@@ -3,7 +3,7 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ChevronLeft, Rocket } from 'lucide-react';
+import { ChevronLeft, Home, Rocket } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -68,16 +68,24 @@ function ConfirmationContent() {
 
 
         const txnRef = `EZ${Date.now()}`;
-        const params = new URLSearchParams({
-            txnRef,
-            beneficiaryName: beneficiaryName || '',
-            receiveAmount: receiveAmount.toFixed(2),
-        });
-
+        
         // Add beneficiary to the list to be picked up by the transfer page
         const newBeneficiaryParams = new URLSearchParams(searchParams.toString());
         newBeneficiaryParams.set('fromConfirmation', 'true');
-        router.push(`/dashboard/international-transfer?${newBeneficiaryParams.toString()}`);
+        
+        const beneficiaries = JSON.parse(sessionStorage.getItem('beneficiaries') || '[]');
+        const newBeneficiary = {
+            name: beneficiaryName,
+            details: beneficiaryDetails,
+            type: deliveryMethod,
+            ifsc: searchParams.get('newBeneficiaryIfsc'),
+        };
+        const beneficiaryExists = beneficiaries.some((b: any) => b.details === newBeneficiary.details);
+
+        if (!beneficiaryExists) {
+            const updatedBeneficiaries = [...beneficiaries, newBeneficiary];
+            sessionStorage.setItem('beneficiaries', JSON.stringify(updatedBeneficiaries));
+        }
 
         const statusParams = new URLSearchParams({
             txnRef,
@@ -98,6 +106,9 @@ function ConfirmationContent() {
                 <h1 className="text-xl font-bold text-center flex-grow -ml-10">
                     Confirm Transfer
                 </h1>
+                 <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => router.push('/dashboard')}>
+                    <Home className="h-6 w-6 text-white" />
+                </Button>
             </header>
             
             <div className="flex-grow p-4 space-y-4">
