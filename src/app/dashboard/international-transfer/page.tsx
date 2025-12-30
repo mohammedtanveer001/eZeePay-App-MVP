@@ -40,6 +40,7 @@ export default function InternationalTransferPage() {
     const [sendAmount, setSendAmount] = useState('1000.00');
     const [receiveAmount, setReceiveAmount] = useState('24132.50');
     const [lastEdited, setLastEdited] = useState<'send' | 'receive'>('send');
+    const [sendAmountError, setSendAmountError] = useState('');
     const { toast } = useToast();
 
     const formatAmount = (num: number) => {
@@ -55,6 +56,13 @@ export default function InternationalTransferPage() {
         setLastEdited('send');
 
         const amount = parseFloat(value);
+
+        if (amount < MIN_SEND_AMOUNT_AED) {
+            setSendAmountError(`Minimum amount to send is AED ${MIN_SEND_AMOUNT_AED}.`);
+        } else {
+            setSendAmountError('');
+        }
+
         if (!isNaN(amount) && amount > 0) {
             const amountAfterFee = amount - TRANSACTION_FEE;
             const newReceiveAmount = amountAfterFee > 0 ? amountAfterFee * EXCHANGE_RATE : 0;
@@ -71,6 +79,11 @@ export default function InternationalTransferPage() {
         const amount = parseFloat(value);
         if (!isNaN(amount) && amount > 0) {
             const newSendAmount = (amount / EXCHANGE_RATE) + TRANSACTION_FEE;
+             if (newSendAmount < MIN_SEND_AMOUNT_AED) {
+                setSendAmountError(`Amount is less than the minimum transfer of AED ${MIN_SEND_AMOUNT_AED}.`);
+            } else {
+                setSendAmountError('');
+            }
             setSendAmount(formatAmount(newSendAmount));
         } else {
             setSendAmount(formatAmount(TRANSACTION_FEE));
@@ -80,30 +93,13 @@ export default function InternationalTransferPage() {
     const handleBlur = (field: 'send' | 'receive') => {
         if (field === 'send') {
             const sendValue = parseFloat(sendAmount);
-            if (!isNaN(sendValue) && sendValue < MIN_SEND_AMOUNT_AED) {
-                toast({
-                    title: 'Minimum Amount',
-                    description: `The minimum amount to send is AED ${MIN_SEND_AMOUNT_AED}.`,
-                    variant: 'destructive',
-                });
-                handleSendAmountChange(formatAmount(MIN_SEND_AMOUNT_AED));
-            } else {
+            if (!isNaN(sendValue)) {
                 handleSendAmountChange(formatAmount(sendValue));
             }
         } else { // field === 'receive'
             const receiveValue = parseFloat(receiveAmount);
-            const sendValue = (receiveValue / EXCHANGE_RATE) + TRANSACTION_FEE;
-
-            if (!isNaN(sendValue) && sendValue < MIN_SEND_AMOUNT_AED) {
-                 toast({
-                    title: 'Minimum Amount',
-                    description: `The amount is less than the minimum transfer of AED ${MIN_SEND_AMOUNT_AED}.`,
-                    variant: 'destructive',
-                });
-                const minReceive = (MIN_SEND_AMOUNT_AED - TRANSACTION_FEE) * EXCHANGE_RATE;
-                handleReceiveAmountChange(formatAmount(minReceive > 0 ? minReceive : 0));
-            } else {
-                handleReceiveAmountChange(formatAmount(receiveValue));
+            if (!isNaN(receiveValue)){
+                 handleReceiveAmountChange(formatAmount(receiveValue));
             }
         }
     };
@@ -141,20 +137,21 @@ export default function InternationalTransferPage() {
                             className="text-3xl font-bold h-14 text-right border-none focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner"
                             placeholder="0.00"
                         />
+                         {sendAmountError && <p className="text-red-500 text-xs">{sendAmountError}</p>}
                     </div>
 
                     {/* Conversion Details */}
-                    <div className="relative pl-8 my-4">
-                        <div className="absolute left-4 top-0 bottom-0 w-px bg-gray-300"></div>
-                        <div className="space-y-4 text-left text-sm relative">
-                            <div className="flex items-center">
-                                <div className="absolute left-[-18px] w-2 h-2 rounded-full bg-blue-500"></div>
-                                <p className="text-muted-foreground">1 AED = {EXCHANGE_RATE.toFixed(2)} INR</p>
-                            </div>
-                            <div className="flex items-center">
-                                <div className="absolute left-[-18px] w-2 h-2 rounded-full bg-red-500"></div>
-                                <p className="text-muted-foreground">Fee: {TRANSACTION_FEE.toFixed(2)} AED</p>
-                            </div>
+                    <div className="relative flex justify-center my-4">
+                        <div className="absolute left-0 top-0 bottom-0 w-px bg-gray-300 ml-4"></div>
+                        <div className="space-y-4 text-left text-sm relative pl-8">
+                           <div className="flex items-center">
+                               <div className="absolute left-[7px] w-2 h-2 rounded-full bg-blue-500"></div>
+                               <p className="text-muted-foreground ml-2">1 AED = {EXCHANGE_RATE.toFixed(2)} INR</p>
+                           </div>
+                           <div className="flex items-center">
+                               <div className="absolute left-[7px] w-2 h-2 rounded-full bg-red-500"></div>
+                               <p className="text-muted-foreground ml-2">Fee: {TRANSACTION_FEE.toFixed(2)} AED</p>
+                           </div>
                         </div>
                     </div>
                     
