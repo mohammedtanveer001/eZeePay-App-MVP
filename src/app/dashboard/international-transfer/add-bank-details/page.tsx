@@ -126,6 +126,11 @@ export default function AddBankDetailsPage() {
         if (!isDuplicate) {
             const updatedBeneficiaries = [...existingBeneficiaries, newBeneficiary];
             sessionStorage.setItem('beneficiaries', JSON.stringify(updatedBeneficiaries));
+        } else {
+            toast({
+                title: 'Receiver already exists',
+                description: 'This beneficiary is already in your list.',
+            });
         }
         
         const sendAmount = searchParams.get('sendAmount');

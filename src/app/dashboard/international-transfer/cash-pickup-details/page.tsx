@@ -41,6 +41,15 @@ export default function CashPickupDetailsPage() {
         if (!isDuplicate) {
             const updatedBeneficiaries = [...existingBeneficiaries, newBeneficiary];
             sessionStorage.setItem('beneficiaries', JSON.stringify(updatedBeneficiaries));
+             toast({
+                title: 'Receiver Added',
+                description: 'The new cash pickup receiver has been saved.',
+            });
+        } else {
+             toast({
+                title: 'Receiver already exists',
+                description: 'This beneficiary is already in your list.',
+            });
         }
         
         const sendAmount = searchParams.get('sendAmount');
@@ -55,10 +64,6 @@ export default function CashPickupDetailsPage() {
         if (sendAmount) transferParams.set('sendAmount', sendAmount);
         if (receiveAmount) transferParams.set('receiveAmount', receiveAmount);
 
-        toast({
-            title: 'Receiver Added',
-            description: 'The new cash pickup receiver has been saved.',
-        });
         router.push(`/dashboard/international-transfer?${transferParams.toString()}`);
     }
 
