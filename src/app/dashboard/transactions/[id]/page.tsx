@@ -37,6 +37,17 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
     
     const isCompleted = transaction.status === 'Completed';
 
+    const total = () => {
+        const amount = parseFloat(transaction.amount.replace('AED', '').replace('+','').replace('-','').trim());
+        const fee = parseFloat(transaction.fee.replace('AED', '').trim());
+
+        if (transaction.amount.startsWith('+')) {
+             return `AED ${(amount - fee).toFixed(2)}`;
+        }
+        return `AED ${(amount + fee).toFixed(2)}`;
+    }
+
+
     return (
         <main className="flex justify-center bg-gray-100">
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
@@ -104,7 +115,7 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
                              <Separator />
                             <div className="flex justify-between">
                                 <p className="text-muted-foreground font-bold">Total Amount</p>
-                                <p className="font-bold text-gray-900">{transaction.total}</p>
+                                <p className="font-bold text-gray-900">{total()}</p>
                             </div>
                         </CardContent>
                     </Card>
