@@ -23,7 +23,7 @@ export default function UpiDetailsPage() {
                     <div className="space-y-2 pt-2">
                         <h2 className="text-md font-bold text-gray-800">Choose Receiver</h2>
                         <div className="grid grid-cols-2 gap-2">
-                            <div className="border border-dashed rounded-xl p-3 flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-gray-50">
+                             <div className="border border-dashed rounded-xl p-3 flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-gray-50">
                                 <div className="bg-gray-200 rounded-full p-1">
                                     <Plus className="h-5 w-5 text-gray-600" />
                                 </div>
