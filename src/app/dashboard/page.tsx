@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowRightLeft, Briefcase, FileText, MessageCircle, Smartphone, Send, Plus, Minus, Rocket } from 'lucide-react';
+import { ArrowRightLeft, Briefcase, FileText, MessageSquare, Smartphone, Send, Plus, Minus, Rocket } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -145,7 +145,7 @@ export default function DashboardPage() {
                 <p className="font-bold text-lg">Hi Mariam!</p>
               </div>
               <Button variant="ghost" size="icon">
-                  <MessageCircle className="h-8 w-8 text-white" />
+                  <MessageSquare className="h-8 w-8 text-white" />
               </Button>
             </header>
 
