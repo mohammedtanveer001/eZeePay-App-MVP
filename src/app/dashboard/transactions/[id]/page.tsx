@@ -99,7 +99,7 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
                             <Separator />
                             <div className="flex justify-between">
                                 <p className="text-muted-foreground">Transaction ID</p>
-                                <p className="font-semibold text-gray-900 break-all text-right">{`TXN${transaction.id.padStart(10, '0')}`}</p>
+                                <p className="font-semibold text-gray-900 break-all text-right">{transaction.id}</p>
                             </div>
                              <Separator />
                             <div className="flex justify-between">

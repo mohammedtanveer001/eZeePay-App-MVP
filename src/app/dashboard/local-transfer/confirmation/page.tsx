@@ -48,8 +48,10 @@ function ConfirmationContent() {
         const storedTransactions = sessionStorage.getItem('transactions');
         const currentTransactions: Transaction[] = storedTransactions ? JSON.parse(storedTransactions) : defaultTransactions;
 
+        const txnRef = `EZL${Date.now()}`;
+
         const newTransaction: Transaction = {
-            id: String(currentTransactions.length + 1),
+            id: txnRef,
             icon: 'LocalTransfer',
             description: 'Local Transfer',
             subDescription: `To ${beneficiaryName}`,
@@ -66,8 +68,6 @@ function ConfirmationContent() {
 
         // Note: Logic to save beneficiary can be added here if needed for future use
         // For now, it's just used for this transaction
-
-        const txnRef = `EZL${Date.now()}`;
         
         const statusParams = new URLSearchParams({
             txnRef,

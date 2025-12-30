@@ -49,9 +49,11 @@ function ConfirmationContent() {
 
         const storedTransactions = sessionStorage.getItem('transactions');
         const currentTransactions: Transaction[] = storedTransactions ? JSON.parse(storedTransactions) : defaultTransactions;
+        
+        const txnRef = `EZ${Date.now()}`;
 
         const newTransaction: Transaction = {
-            id: String(currentTransactions.length + 1),
+            id: txnRef,
             icon: 'MoneyTransfer',
             description: 'International Transfer',
             subDescription: `To ${beneficiaryName}`,
@@ -66,8 +68,6 @@ function ConfirmationContent() {
         const updatedTransactions = [newTransaction, ...currentTransactions];
         sessionStorage.setItem('transactions', JSON.stringify(updatedTransactions));
 
-
-        const txnRef = `EZ${Date.now()}`;
         
         // Add beneficiary to the list to be picked up by the transfer page
         const newBeneficiaryParams = new URLSearchParams(searchParams.toString());
