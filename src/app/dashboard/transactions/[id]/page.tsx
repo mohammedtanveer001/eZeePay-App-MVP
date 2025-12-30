@@ -1,0 +1,97 @@
+'use client';
+
+import Link from 'next/link';
+import { ChevronLeft, CheckCircle, HelpCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+
+export default function TransactionDetailPage({ params }: { params: { id: string } }) {
+    const transaction = {
+        amount: '- AED 101.00',
+        description: 'Etisalat Mobile Top-up',
+        status: 'Completed',
+        date: '02 July 2024, 08:30 AM',
+        transactionId: `TXN${params.id}A9B8C7D6E5F4`,
+        from: 'Main Account (**** 1234)',
+        to: '+971 50 123 4567',
+        fee: 'AED 1.00',
+        total: 'AED 102.00',
+    };
+
+    return (
+        <main className="flex justify-center bg-gray-100">
+            <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
+                <header className="flex items-center p-4 bg-[#0e1a64] text-white">
+                    <Button variant="ghost" size="icon" asChild className="h-10 w-10">
+                        <Link href="/dashboard/transactions">
+                            <ChevronLeft className="h-8 w-8 text-white" />
+                        </Link>
+                    </Button>
+                    <h1 className="text-xl font-bold text-center flex-grow -ml-10">
+                        Transaction Details
+                    </h1>
+                </header>
+                
+                <div className="flex-grow p-4 pb-24 overflow-y-auto">
+                    <Card className="shadow-none border-none">
+                        <CardContent className="p-6 text-center">
+                            <p className="text-3xl font-bold text-red-500">{transaction.amount}</p>
+                            <p className="text-sm font-semibold text-gray-800 mt-2">{transaction.description}</p>
+                            <div className="mt-2 inline-flex items-center gap-1.5 bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium">
+                                <CheckCircle className="h-4 w-4" />
+                                {transaction.status}
+                            </div>
+                        </CardContent>
+                    </Card>
+
+                    <Card className="bg-gray-50">
+                        <CardContent className="p-4 space-y-3 text-sm">
+                            <div className="flex justify-between">
+                                <p className="text-muted-foreground">Date & Time</p>
+                                <p className="font-semibold text-gray-900">{transaction.date}</p>
+                            </div>
+                            <Separator />
+                            <div className="flex justify-between">
+                                <p className="text-muted-foreground">Transaction ID</p>
+                                <p className="font-semibold text-gray-900">{transaction.transactionId}</p>
+                            </div>
+                             <Separator />
+                            <div className="flex justify-between">
+                                <p className="text-muted-foreground">From</p>
+                                <p className="font-semibold text-gray-900">{transaction.from}</p>
+                            </div>
+                             <Separator />
+                             <div className="flex justify-between">
+                                <p className="text-muted-foreground">To</p>
+                                <p className="font-semibold text-gray-900">{transaction.to}</p>
+                            </div>
+                        </CardContent>
+                    </Card>
+
+                    <Card className="bg-gray-50 mt-4">
+                        <CardContent className="p-4 space-y-3 text-sm">
+                            <div className="flex justify-between">
+                                <p className="text-muted-foreground">Transfer Fee</p>
+                                <p className="font-semibold text-gray-900">{transaction.fee}</p>
+                            </div>
+                             <Separator />
+                            <div className="flex justify-between">
+                                <p className="text-muted-foreground font-bold">Total Amount</p>
+                                <p className="font-bold text-gray-900">{transaction.total}</p>
+                            </div>
+                        </CardContent>
+                    </Card>
+
+                    <div className="pt-6">
+                        <Button variant="outline" className="w-full justify-center gap-2">
+                           <HelpCircle className="h-5 w-5" />
+                           Need Help?
+                        </Button>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    );
+}
