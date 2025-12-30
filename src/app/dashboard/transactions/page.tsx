@@ -5,7 +5,7 @@ import { ArrowDownCircle, ArrowRightLeft, Briefcase, ChevronLeft, CreditCard, Fi
 import { Button } from '@/components/ui/button';
 
 const transactions = [
-    { icon: 'SalaryReceived', description: 'Salary Received', subDescription: null, amount: '+ AED 5000.00', time: '01 Jul 2024' },
+    { icon: 'SalaryReceived', description: 'Salary Received', subDescription: null, amount: '+ AED 1200.00', time: '01 Jul 2024' },
     { icon: 'MTU', description: 'Etisalat Mobile Top-up', subDescription: 'Fee: AED 1.00', amount: '- AED 101.00', time: '02 Jul 2024' },
     { icon: 'P2PSend', description: 'Sent to Ahmed', subDescription: 'eZ to eZ', amount: '- AED 150.00', time: '03 Jul 2024' },
     { icon: 'OnlineTransaction', description: 'Amazon.ae Purchase', subDescription: null, amount: '- AED 350.00', time: '04 Jul 2024' },
@@ -19,7 +19,7 @@ const transactions = [
     { icon: 'P2PReceive', description: 'Received from Omar', subDescription: 'eZ to eZ', amount: '+ AED 50.00', time: '12 Jul 2024' },
     { icon: 'MTU', description: 'Du Mobile Top-up', subDescription: 'Fee: AED 1.00', amount: '- AED 26.00', time: '13 Jul 2024' },
     { icon: 'OnlineTransaction', description: 'Noon.com Purchase', subDescription: null, amount: '- AED 120.75', time: '14 Jul 2024' },
-    { icon: 'MoneyTransfer', description: 'International Transfer to Pakistan', subDescription: 'Fee: AED 15.00', amount: '- AED 515.00', time: '15 Jul 2024' },
+    { icon: 'MoneyTransfer', description: 'International Transfer', subDescription: 'Fee: AED 15.00', amount: '- AED 515.00', time: '15 Jul 2024' },
     { icon: 'P2PSend', description: 'Sent to Aisha', subDescription: 'eZ to eZ', amount: '- AED 300.00', time: '16 Jul 2024' },
     { icon: 'CardTransaction', description: 'Starbucks Coffee', subDescription: null, amount: '- AED 25.00', time: '17 Jul 2024' },
     { icon: 'DeclineFee', description: 'ATM Cash Withdrawal Decline Fee', subDescription: 'Fee: AED 2.10', amount: '- AED 2.10', time: '18 Jul 2024' },

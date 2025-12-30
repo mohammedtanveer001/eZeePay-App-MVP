@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRightLeft, Briefcase, FileText, MessageSquare, Smartphone, Send, Plus, Minus, Rocket } from 'lucide-react';
+import { ArrowRightLeft, Briefcase, FileText, MessageSquare, Smartphone, Send, Plus, Minus, Rocket, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -22,9 +22,9 @@ import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 
 const transactions = [
-  { icon: 'Send', description: 'Sent to John Doe', amount: '- AED 250.00', time: '10:45 AM' },
-  { icon: 'Mobile', description: 'Etisalat Mobile Top-up', amount: '- AED 50.00', time: 'Yesterday' },
-  { icon: 'Received', description: 'Received from Jane Smith', amount: '+ AED 500.00', time: '2 days ago' },
+  { icon: 'SalaryReceived', description: 'Salary Received', amount: '+ AED 1200.00', time: '01 Jul 2024' },
+  { icon: 'MTU', description: 'Etisalat Mobile Top-up', amount: '- AED 101.00', time: '02 Jul 2024' },
+  { icon: 'P2PSend', description: 'Sent to Ahmed', amount: '- AED 150.00', time: '03 Jul 2024' },
 ];
 
 const actionItems = [
@@ -36,11 +36,13 @@ const actionItems = [
 
 const TransactionIcon = ({ icon }: { icon: string }) => {
     switch (icon) {
-      case 'Send':
+      case 'P2PSend':
         return <Send className="h-6 w-6 text-red-500" />;
-      case 'Mobile':
+      case 'MTU':
         return <Smartphone className="h-6 w-6 text-blue-500" />;
-      case 'Received':
+      case 'P2PReceive':
+        return <Users className="h-6 w-6 text-green-500" />;
+      case 'SalaryReceived':
         return <ArrowRightLeft className="h-6 w-6 text-green-500" />;
       default:
         return null;
