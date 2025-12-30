@@ -42,6 +42,10 @@ function ConfirmationContent() {
     const totalAmount = sendAmount + fee;
 
     const handleSend = () => {
+        const currentBalance = parseFloat(sessionStorage.getItem('accountBalance') || '0');
+        const newBalance = currentBalance - totalAmount;
+        sessionStorage.setItem('accountBalance', String(newBalance));
+
         const txnRef = `EZ${Date.now()}`;
         const params = new URLSearchParams({
             txnRef,

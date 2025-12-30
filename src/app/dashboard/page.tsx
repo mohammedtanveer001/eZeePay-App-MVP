@@ -91,7 +91,6 @@ export default function DashboardPage() {
   const [isCardOrdered, setIsCardOrdered] = useState(false);
   const [isCardActivated, setIsCardActivated] = useState(false);
   
-  // This would typically be driven by real data
   useEffect(() => {
     const cardStatus = sessionStorage.getItem('cardStatus');
     if (cardStatus) {
@@ -100,7 +99,28 @@ export default function DashboardPage() {
         setIsCardOrdered(ordered);
         setIsCardActivated(activated);
     }
-  }, [])
+    
+    const balance = sessionStorage.getItem('accountBalance');
+    if (balance) {
+      setAccountBalance(parseFloat(balance));
+    } else {
+      sessionStorage.setItem('accountBalance', String(accountBalance));
+    }
+
+    const savings = sessionStorage.getItem('savingsBalance');
+    if (savings) {
+      setSavingsBalance(parseFloat(savings));
+    } else {
+      sessionStorage.setItem('savingsBalance', String(savingsBalance));
+    }
+  }, []);
+
+  const updateBalances = (newAccountBalance: number, newSavingsBalance: number) => {
+    setAccountBalance(newAccountBalance);
+    setSavingsBalance(newSavingsBalance);
+    sessionStorage.setItem('accountBalance', String(newAccountBalance));
+    sessionStorage.setItem('savingsBalance', String(newSavingsBalance));
+  };
 
 
   const handleAddMoney = () => {
@@ -121,8 +141,7 @@ export default function DashboardPage() {
       });
       return;
     }
-    setAccountBalance(accountBalance - amount);
-    setSavingsBalance(savingsBalance + amount);
+    updateBalances(accountBalance - amount, savingsBalance + amount);
     toast({
       title: 'Transfer Successful',
       description: `AED ${amount.toFixed(2)} has been moved to your savings.`,
@@ -149,8 +168,7 @@ export default function DashboardPage() {
       });
       return;
     }
-    setSavingsBalance(savingsBalance - amount);
-    setAccountBalance(accountBalance + amount);
+    updateBalances(accountBalance + amount, savingsBalance - amount);
     toast({
       title: 'Withdrawal Successful',
       description: `AED ${amount.toFixed(2)} has been moved to your main account.`,

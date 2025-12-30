@@ -46,17 +46,29 @@ export default function CardControlsPage() {
         });
     }
 
-    const handleApplyForNewCard = () => {
-         const currentStatus = JSON.parse(sessionStorage.getItem('cardStatus') || '{}');
-        sessionStorage.setItem('cardStatus', JSON.stringify({ ...currentStatus, ordered: true, activated: false }));
-        toast({
-            title: "Application Submitted",
-            description: "Your new card application has been received.",
-        });
-    }
-
     const vatAmount = CARD_FEE * VAT_RATE;
     const totalAmount = CARD_FEE + vatAmount;
+
+    const handleApplyForNewCard = () => {
+        const currentBalance = parseFloat(sessionStorage.getItem('accountBalance') || '0');
+        if (currentBalance >= totalAmount) {
+            const newBalance = currentBalance - totalAmount;
+            sessionStorage.setItem('accountBalance', String(newBalance));
+            
+            const currentStatus = JSON.parse(sessionStorage.getItem('cardStatus') || '{}');
+            sessionStorage.setItem('cardStatus', JSON.stringify({ ...currentStatus, ordered: true, activated: false }));
+            toast({
+                title: "Application Submitted",
+                description: `Your new card application has been received. AED ${totalAmount.toFixed(2)} has been deducted from your account.`,
+            });
+        } else {
+            toast({
+                variant: 'destructive',
+                title: "Insufficient Funds",
+                description: `You do not have enough funds to apply for a new card. Required: AED ${totalAmount.toFixed(2)}`,
+            });
+        }
+    }
 
     return (
         <main className="flex justify-center bg-gray-100">
