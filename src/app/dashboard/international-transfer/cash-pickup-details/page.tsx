@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
+import { Beneficiary } from '@/app/dashboard/international-transfer/page';
 
 export default function CashPickupDetailsPage() {
     const router = useRouter();
@@ -26,6 +27,20 @@ export default function CashPickupDetailsPage() {
                 description: 'Please fill out all fields.',
             });
             return;
+        }
+        
+        const newBeneficiary: Beneficiary = {
+            name: fullName,
+            details: `Mobile: ${mobile}`,
+            type: 'cash',
+        };
+
+        const existingBeneficiaries: Beneficiary[] = JSON.parse(sessionStorage.getItem('beneficiaries') || '[]');
+        const isDuplicate = existingBeneficiaries.some(b => b.details === newBeneficiary.details);
+
+        if (!isDuplicate) {
+            const updatedBeneficiaries = [...existingBeneficiaries, newBeneficiary];
+            sessionStorage.setItem('beneficiaries', JSON.stringify(updatedBeneficiaries));
         }
         
         const sendAmount = searchParams.get('sendAmount');

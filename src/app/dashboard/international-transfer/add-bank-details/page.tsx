@@ -23,6 +23,7 @@ import {
     AlertDialogTrigger,
   } from "@/components/ui/alert-dialog";
 import { cn } from '@/lib/utils';
+import { Beneficiary } from '@/app/dashboard/international-transfer/page';
 
 type Step = 'ifsc' | 'details';
 
@@ -112,6 +113,21 @@ export default function AddBankDetailsPage() {
     };
 
     const handleAddReceiver = () => {
+        const newBeneficiary: Beneficiary = {
+            name: fullName,
+            details: `A/c # ${accountNumber}`,
+            type: 'bank',
+            ifsc: ifscCode,
+        };
+
+        const existingBeneficiaries: Beneficiary[] = JSON.parse(sessionStorage.getItem('beneficiaries') || '[]');
+        const isDuplicate = existingBeneficiaries.some(b => b.details === newBeneficiary.details);
+
+        if (!isDuplicate) {
+            const updatedBeneficiaries = [...existingBeneficiaries, newBeneficiary];
+            sessionStorage.setItem('beneficiaries', JSON.stringify(updatedBeneficiaries));
+        }
+        
         const sendAmount = searchParams.get('sendAmount');
         const receiveAmount = searchParams.get('receiveAmount');
         
