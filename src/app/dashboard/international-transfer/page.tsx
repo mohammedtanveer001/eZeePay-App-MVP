@@ -88,34 +88,25 @@ export default function InternationalTransferPage() {
                     </div>
 
                     {/* Conversion Details */}
-                    <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
-                        <AccordionItem value="item-1" className="border-b-0">
-                            <div className="relative my-[-1.5rem]">
-                                <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gray-300"></div>
-                                <div className="relative flex justify-center">
-                                    <AccordionTrigger className="text-sm py-2 hover:no-underline justify-center gap-2 bg-white px-2">
-                                        <span className="text-muted-foreground">Transaction Details</span>
-                                        <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 text-muted-foreground" />
-                                    </AccordionTrigger>
-                                </div>
-                            </div>
-                            <AccordionContent className="pt-2">
-                                <div className="relative flex items-center justify-center h-16">
-                                    <div className="w-px h-full bg-gray-300 absolute left-1/2 -translate-x-1/2" />
-                                    <div className="absolute left-0 w-full flex flex-col justify-around h-full pl-[calc(50%-0.5rem)]">
-                                        <div className="flex items-center">
-                                            <div className="w-2 h-2 bg-blue-500 rounded-full z-10 -ml-1"></div>
-                                            <p className="text-xs text-muted-foreground ml-3">1 AED = {EXCHANGE_RATE.toFixed(2)} INR</p>
-                                        </div>
-                                        <div className="flex items-center">
-                                            <div className="w-2 h-2 bg-red-500 rounded-full z-10 -ml-1"></div>
-                                            <p className="text-xs text-muted-foreground ml-3">Fee: {TRANSACTION_FEE.toFixed(2)} AED</p>
-                                        </div>
+                    <div className="relative">
+                        <div className="absolute right-0 h-full w-20 flex justify-end">
+                            <div className="w-px h-full bg-gray-300"/>
+                        </div>
+                        <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
+                            <AccordionItem value="item-1" className="border-b-0">
+                                <AccordionTrigger className="text-sm py-2 hover:no-underline justify-end gap-2 px-2">
+                                    <span className="text-muted-foreground">Transaction Details</span>
+                                    <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 text-muted-foreground" />
+                                </AccordionTrigger>
+                                <AccordionContent>
+                                    <div className="space-y-2 text-right text-xs pr-2">
+                                        <p className="text-muted-foreground">1 AED = {EXCHANGE_RATE.toFixed(2)} INR</p>
+                                        <p className="text-muted-foreground">Fee: {TRANSACTION_FEE.toFixed(2)} AED</p>
                                     </div>
-                                </div>
-                            </AccordionContent>
-                        </AccordionItem>
-                    </Accordion>
+                                </AccordionContent>
+                            </AccordionItem>
+                        </Accordion>
+                    </div>
                     
                     {/* Receive Box */}
                     <div className="border rounded-xl p-4 space-y-2">
