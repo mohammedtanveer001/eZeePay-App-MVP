@@ -49,7 +49,7 @@ export default function InternationalTransferPage() {
 
         const amount = parseFloat(value);
 
-        if (value && amount < MIN_SEND_AMOUNT_AED) {
+        if (value && amount > 0 && amount < MIN_SEND_AMOUNT_AED) {
             setSendAmountError(`Minimum amount to send is AED ${MIN_SEND_AMOUNT_AED}.`);
         } else {
             setSendAmountError('');
@@ -128,10 +128,10 @@ export default function InternationalTransferPage() {
                 <div className="flex-grow p-6 space-y-4">
                      {/* Delivery Method Tabs */}
                      <Tabs value={deliveryMethod} onValueChange={(value) => setDeliveryMethod(value as DeliveryMethod)} className="w-full">
-                        <TabsList className="grid w-full grid-cols-3">
-                            <TabsTrigger value="bank">Bank transfer</TabsTrigger>
-                            <TabsTrigger value="upi">UPI</TabsTrigger>
-                            <TabsTrigger value="cash">Cash pickup</TabsTrigger>
+                        <TabsList className="grid w-full grid-cols-3 bg-gray-200">
+                            <TabsTrigger value="bank" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white rounded-md">Bank transfer</TabsTrigger>
+                            <TabsTrigger value="upi" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white rounded-md">UPI</TabsTrigger>
+                            <TabsTrigger value="cash" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white rounded-md">Cash pickup</TabsTrigger>
                         </TabsList>
                     </Tabs>
 
