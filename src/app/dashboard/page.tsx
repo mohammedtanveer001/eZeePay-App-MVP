@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowDownCircle, ArrowRightLeft, Briefcase, CreditCard, FileText, MessageSquare, Smartphone, Send, Plus, Minus, Rocket, Users, XCircle, Bell, Lock, ShieldCheck } from 'lucide-react';
+import { ArrowDownCircle, ArrowRightLeft, Briefcase, CreditCard, FileText, MessageSquare, Smartphone, Send, Plus, Minus, Rocket, Users, XCircle, Bell, Lock, ShieldCheck, Landmark } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -46,6 +46,8 @@ const TransactionIcon = ({ icon }: { icon: string }) => {
             return <CreditCard className={`${className} text-purple-500`} />;
         case 'MoneyTransfer':
             return <Rocket className={`${className} text-blue-500`} />;
+        case 'LocalTransfer':
+            return <Landmark className={`${className} text-blue-500`} />;
         case 'SalaryAdvance':
             return <Briefcase className={`${className} text-yellow-600`} />;
         case 'CardTransaction':

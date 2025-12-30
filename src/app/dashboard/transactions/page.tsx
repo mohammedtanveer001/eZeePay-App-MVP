@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowDownCircle, Briefcase, ChevronLeft, CreditCard, FileText, Rocket, Send, Smartphone, Users, XCircle } from 'lucide-react';
+import { ArrowDownCircle, Briefcase, ChevronLeft, CreditCard, FileText, Rocket, Send, Smartphone, Users, XCircle, Landmark } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { BottomNavBar } from '@/components/bottom-nav-bar';
 import { transactions as defaultTransactions, Transaction } from '@/lib/transactions';
@@ -22,6 +22,8 @@ const TransactionIcon = ({ icon }: { icon: string }) => {
             return <CreditCard className={`${className} text-purple-500`} />;
         case 'MoneyTransfer':
             return <Rocket className={`${className} text-blue-500`} />;
+        case 'LocalTransfer':
+            return <Landmark className={`${className} text-blue-500`} />;
         case 'SalaryAdvance':
             return <Briefcase className={`${className} text-yellow-600`} />;
         case 'CardTransaction':
