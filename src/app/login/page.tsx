@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, ChevronDown, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { EzeePayLogo } from '@/components/ezeepay-logo';
@@ -19,10 +19,10 @@ export default function LoginPage() {
   return (
     <main className="flex justify-center bg-gray-200">
       <div className="w-full max-w-sm min-h-screen bg-[#0e1a64] shadow-2xl flex flex-col">
-        <header className="flex justify-end p-4">
+        <header className="flex justify-start p-4">
           <Button variant="ghost" size="icon" asChild>
             <Link href="/">
-              <X className="h-6 w-6 text-white" />
+              <ArrowLeft className="h-6 w-6 text-white" />
             </Link>
           </Button>
         </header>
