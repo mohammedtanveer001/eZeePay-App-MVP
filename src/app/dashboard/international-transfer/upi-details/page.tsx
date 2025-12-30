@@ -1,10 +1,28 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useToast } from '@/hooks/use-toast';
 
 export default function UpiDetailsPage() {
+    const router = useRouter();
+    const { toast } = useToast();
+
+    const handleAddReceiver = () => {
+        toast({
+            title: 'Receiver Added',
+            description: 'The new UPI receiver has been saved.',
+        });
+        router.push('/dashboard/international-transfer');
+    }
+
     return (
         <main className="flex justify-center bg-gray-100">
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
@@ -15,15 +33,55 @@ export default function UpiDetailsPage() {
                         </Link>
                     </Button>
                     <h1 className="text-xl font-bold text-center flex-grow -ml-10">
-                        UPI Details
+                        Add UPI Receiver
                     </h1>
                 </header>
                 
-                <div className="flex-grow p-4">
-                    <div className="space-y-2 pt-2">
-                        <h2 className="text-md font-bold text-gray-800">Add Receiver UPI Details</h2>
-                        <p className="text-sm text-gray-600">Form to add UPI receiver will be here.</p>
-                    </div>
+                <div className="flex-grow p-6">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>New UPI Receiver</CardTitle>
+                            <CardDescription>Enter the receiver's UPI details.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                            <div className="space-y-2">
+                                <Label htmlFor="fullName">Receiver's Full Name</Label>
+                                <Input id="fullName" placeholder="Enter full name" />
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="upiId">UPI ID (VPA)</Label>
+                                <Input id="upiId" placeholder="e.g., example@okhdfcbank" />
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="relationship">Relationship with Receiver</Label>
+                                <Select>
+                                    <SelectTrigger id="relationship">
+                                        <SelectValue placeholder="Select relationship" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="family">Family</SelectItem>
+                                        <SelectItem value="friend">Friend</SelectItem>
+                                        <SelectItem value="business">Business</SelectItem>
+                                        <SelectItem value="other">Other</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                             <div className="space-y-2">
+                                <Label htmlFor="purpose">Purpose of Remittance</Label>
+                                <Select>
+                                    <SelectTrigger id="purpose">
+                                        <SelectValue placeholder="Select purpose" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="family-support">Family Support</SelectItem>
+                                        <SelectItem value="education">Education</SelectItem>
+                                        <SelectItem value="medical">Medical Treatment</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                            <Button onClick={handleAddReceiver} className="w-full">Add Receiver</Button>
+                        </CardContent>
+                    </Card>
                 </div>
             </div>
         </main>
