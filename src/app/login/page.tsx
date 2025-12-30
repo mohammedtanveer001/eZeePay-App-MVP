@@ -33,7 +33,7 @@ export default function LoginPage() {
         </div>
 
         <div className="flex-grow flex flex-col items-center justify-center p-4">
-          <p className="text-sm text-gray-300 mb-4">Enter registered mobile number</p>
+          <p className="text-sm text-gray-300 mb-4">Enter your registered mobile number</p>
           
           <div className="w-full flex items-center gap-2 mb-4 max-w-xs">
               <Button variant="outline" className="bg-white text-[#0e1a64] h-12 w-32 flex items-center justify-between">
