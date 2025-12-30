@@ -111,6 +111,15 @@ export default function InternationalTransferPage() {
                 return '#';
         }
     }
+    
+    const renderAddReceiver = () => (
+        <div className="border border-dashed rounded-xl p-3 flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-gray-50">
+            <div className="bg-gray-200 rounded-full p-1">
+                <Plus className="h-5 w-5 text-gray-600" />
+            </div>
+            <p className="text-sm font-semibold text-center text-gray-600">Add Receiver</p>
+        </div>
+    );
 
     return (
         <main className="flex justify-center bg-gray-100">
@@ -199,12 +208,25 @@ export default function InternationalTransferPage() {
                                         <p className="text-xs text-muted-foreground">IFSC - SBIN0015643</p>
                                     </div>
                                 </div>
-                                <div className="border border-dashed rounded-xl p-3 flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-gray-50">
-                                    <div className="bg-gray-200 rounded-full p-1">
-                                        <Plus className="h-5 w-5 text-gray-600" />
-                                    </div>
-                                    <p className="text-sm font-semibold text-center text-gray-600">Add Receiver</p>
-                                </div>
+                                {renderAddReceiver()}
+                            </div>
+                        </div>
+                    )}
+
+                    {deliveryMethod === 'upi' && (
+                        <div className="space-y-2 pt-2">
+                            <h2 className="text-md font-bold text-gray-800">Choose Receiver</h2>
+                            <div className="grid grid-cols-2 gap-2">
+                                {renderAddReceiver()}
+                            </div>
+                        </div>
+                    )}
+                    
+                    {deliveryMethod === 'cash' && (
+                        <div className="space-y-2 pt-2">
+                            <h2 className="text-md font-bold text-gray-800">Choose Receiver</h2>
+                            <div className="grid grid-cols-2 gap-2">
+                                {renderAddReceiver()}
                             </div>
                         </div>
                     )}
