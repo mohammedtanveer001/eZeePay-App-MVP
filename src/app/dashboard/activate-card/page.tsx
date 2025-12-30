@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, ChangeEvent, KeyboardEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ChevronLeft, CheckCircle, CreditCard, KeyRound, Eye, EyeOff } from 'lucide-react';
@@ -14,13 +14,14 @@ type Step = 'enterDigits' | 'setPin' | 'confirmPin' | 'success';
 
 export default function ActivateCardPage() {
     const [step, setStep] = useState<Step>('enterDigits');
-    const [last4, setLast4] = useState('');
+    const [last4, setLast4] = useState<string[]>(['', '', '', '']);
     const [pin, setPin] = useState('');
     const [confirmPin, setConfirmPin] = useState('');
     const [showPin, setShowPin] = useState(false);
     const [showConfirmPin, setShowConfirmPin] = useState(false);
     const { toast } = useToast();
     const router = useRouter();
+    const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
     const progressValue = {
         enterDigits: 25,
@@ -31,7 +32,7 @@ export default function ActivateCardPage() {
 
     const handleNext = () => {
         if (step === 'enterDigits') {
-            if (last4.length === 4 && /^\d{4}$/.test(last4)) {
+            if (last4.join('').length === 4 && /^\d{4}$/.test(last4.join(''))) {
                 setStep('setPin');
             } else {
                 toast({ variant: 'destructive', title: 'Invalid Input', description: 'Please enter the last 4 digits of your card.' });
@@ -53,6 +54,25 @@ export default function ActivateCardPage() {
             }
         }
     };
+    
+    const handleDigitChange = (index: number, value: string) => {
+        if (/^\d?$/.test(value)) {
+            const newLast4 = [...last4];
+            newLast4[index] = value;
+            setLast4(newLast4);
+
+            // Move to next input
+            if (value && index < 3) {
+                inputRefs.current[index + 1]?.focus();
+            }
+        }
+    };
+
+    const handleKeyDown = (index: number, e: KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === 'Backspace' && !last4[index] && index > 0) {
+            inputRefs.current[index - 1]?.focus();
+        }
+    };
 
     const renderContent = () => {
         switch (step) {
@@ -63,17 +83,22 @@ export default function ActivateCardPage() {
                             <CardTitle>Activate Your Card</CardTitle>
                             <CardDescription>Enter the last 4 digits of your new card.</CardDescription>
                         </CardHeader>
-                        <CardContent className="space-y-4">
-                            <div className="relative">
-                                <CreditCard className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                                <Input
-                                    type="number"
-                                    inputMode="numeric"
-                                    placeholder="Last 4 Digits"
-                                    className="pl-10 text-lg"
-                                    value={last4}
-                                    onChange={(e) => setLast4(e.target.value.slice(0, 4))}
-                                />
+                        <CardContent className="space-y-6">
+                            <div className="flex justify-center items-center gap-2">
+                                {last4.map((digit, index) => (
+                                    <Input
+                                        key={index}
+                                        ref={(el) => (inputRefs.current[index] = el)}
+                                        type="tel"
+                                        maxLength={1}
+                                        value={digit}
+                                        onChange={(e: ChangeEvent<HTMLInputElement>) => handleDigitChange(index, e.target.value)}
+                                        onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => handleKeyDown(index, e)}
+                                        className="h-16 w-12 text-center text-2xl font-bold"
+                                        inputMode="numeric"
+                                        pattern="\d{1}"
+                                    />
+                                ))}
                             </div>
                             <Button onClick={handleNext} className="w-full">Continue</Button>
                         </CardContent>
