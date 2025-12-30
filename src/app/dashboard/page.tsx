@@ -18,6 +18,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
+import { Badge } from '@/components/ui/badge';
 
 const transactions = [
   { icon: 'Send', description: 'Sent to John Doe', amount: '- AED 250.00', time: '10:45 AM' },
@@ -189,7 +190,10 @@ export default function DashboardPage() {
         <div className="p-4">
           <div className="bg-accent text-foreground rounded-xl p-4 flex items-center justify-between">
               <div>
-                  <p className="font-semibold">Send money to India</p>
+                  <div className="flex items-center gap-2">
+                      <p className="font-semibold">Send money to India</p>
+                      <Badge className="bg-primary/20 text-primary hover:bg-primary/30">Best Rate</Badge>
+                  </div>
                   <div className="flex items-center gap-2 mt-1">
                       <UaeFlagIcon />
                       <p className="font-bold text-sm">1 AED</p>
@@ -198,8 +202,7 @@ export default function DashboardPage() {
                       <IndiaFlagIcon />
                   </div>
               </div>
-              <Button variant="default" size="icon" className="h-16 w-16 rounded-full bg-primary hover:bg-primary/90 flex flex-col items-center justify-center p-1 relative">
-                  <span className="text-xs font-bold text-[#0e1a64] absolute top-3">Best Rate</span>
+              <Button variant="default" size="icon" className="h-16 w-16 rounded-full bg-primary hover:bg-primary/90 flex flex-col items-center justify-center p-1">
                   <Rocket className="h-6 w-6" fill="#0e1a64" stroke="#0e1a64" />
               </Button>
           </div>
