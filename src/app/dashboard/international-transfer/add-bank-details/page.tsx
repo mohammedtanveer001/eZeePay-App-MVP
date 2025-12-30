@@ -24,7 +24,7 @@ import {
   } from "@/components/ui/alert-dialog";
 import { cn } from '@/lib/utils';
 
-type Step = 'ifsc' | 'details' | 'purpose';
+type Step = 'ifsc' | 'details';
 
 const mockIfscData = {
     'State Bank of India': [
@@ -57,6 +57,7 @@ export default function AddBankDetailsPage() {
     const [step, setStep] = useState<Step>('ifsc');
     const [ifscCode, setIfscCode] = useState('');
     const [fullName, setFullName] = useState('');
+    const [accountNumber, setAccountNumber] = useState('');
     const [fullNameError, setFullNameError] = useState('');
     const [selectedBank, setSelectedBank] = useState<BankName | ''>('');
     const [selectedBranch, setSelectedBranch] = useState('');
@@ -65,9 +66,8 @@ export default function AddBankDetailsPage() {
     const { toast } = useToast();
 
     const progressValue = {
-        ifsc: 33,
-        details: 66,
-        purpose: 100,
+        ifsc: 50,
+        details: 100,
     };
 
     const validateFullName = (name: string): boolean => {
@@ -94,15 +94,20 @@ export default function AddBankDetailsPage() {
             }
         }
         else if (step === 'details') {
-            if(validateFullName(fullName)) {
-                setStep('purpose');
+            if(validateFullName(fullName) && accountNumber) {
+                handleAddReceiver();
+            } else {
+                 toast({
+                    variant: 'destructive',
+                    title: 'Incomplete Details',
+                    description: 'Please fill out all the required fields.',
+                })
             }
         }
     };
 
     const handlePrevious = () => {
         if (step === 'details') setStep('ifsc');
-        else if (step === 'purpose') setStep('details');
     };
 
     const handleAddReceiver = () => {
@@ -110,7 +115,20 @@ export default function AddBankDetailsPage() {
             title: 'Receiver Added',
             description: 'The new bank account receiver has been saved.',
         });
-        router.push('/dashboard/international-transfer');
+        
+        // This is a simplified navigation. In a real app, you'd pass beneficiary data.
+        // And likely use a global state management for the transfer details.
+        const defaultTransferParams = new URLSearchParams({
+            sendAmount: '1000.00',
+            receiveAmount: '24500.00',
+            exchangeRate: '24.5',
+            fee: '15.00',
+            beneficiaryName: fullName,
+            beneficiaryDetails: `SBI A/c # ${accountNumber.slice(-4)}`,
+            deliveryMethod: 'bank',
+        });
+
+        router.push(`/dashboard/international-transfer/confirmation?${defaultTransferParams.toString()}`);
     }
 
     const handleBranchChange = (branchIfsc: string) => {
@@ -235,7 +253,7 @@ export default function AddBankDetailsPage() {
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="accountNumber">Account Number</Label>
-                            <Input id="accountNumber" placeholder="Enter account number" />
+                            <Input id="accountNumber" placeholder="Enter account number" value={accountNumber} onChange={(e) => setAccountNumber(e.target.value)} />
                         </div>
                         <div className="space-y-2">
                             <Label>IFSC Code</Label>
@@ -245,42 +263,7 @@ export default function AddBankDetailsPage() {
                         </div>
                         <div className="grid grid-cols-2 gap-2 pt-2">
                             <Button onClick={handlePrevious} variant="outline">Back</Button>
-                            <Button onClick={handleNext}>Continue</Button>
-                        </div>
-                    </div>
-                );
-            case 'purpose':
-                return (
-                     <div className="space-y-4">
-                         <div className="space-y-2">
-                            <Label htmlFor="accountType">Account Type</Label>
-                            <Select>
-                                <SelectTrigger id="accountType">
-                                    <SelectValue placeholder="Select account type" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="savings">Savings</SelectItem>
-                                    <SelectItem value="current">Current</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
-                        <div className="space-y-2">
-                            <Label htmlFor="purpose">Purpose of Remittance</Label>
-                            <Select>
-                                <SelectTrigger id="purpose">
-                                    <SelectValue placeholder="Select purpose" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="family-support">Family Support</SelectItem>
-                                    <SelectItem value="education">Education</SelectItem>
-                                    <SelectItem value="medical">Medical Treatment</SelectItem>
-                                    <SelectItem value="investment">Investment</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
-                        <div className="grid grid-cols-2 gap-2 pt-2">
-                            <Button onClick={handlePrevious} variant="outline">Back</Button>
-                            <Button onClick={handleAddReceiver}>Add Receiver</Button>
+                            <Button onClick={handleNext}>Add Receiver &amp; Continue</Button>
                         </div>
                     </div>
                 );
@@ -301,7 +284,7 @@ export default function AddBankDetailsPage() {
                     </h1>
                 </header>
                 
-                <div className={cn("flex-grow p-4", step !== 'details' && "p-6")}>
+                <div className="flex-grow p-4">
                     <Card>
                         <CardHeader>
                             <CardTitle>New Bank Receiver</CardTitle>
