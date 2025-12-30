@@ -73,7 +73,18 @@ function ConfirmationContent() {
             beneficiaryName: beneficiaryName || '',
             receiveAmount: receiveAmount.toFixed(2),
         });
-        router.push(`/dashboard/international-transfer/status?${params.toString()}`);
+
+        // Add beneficiary to the list to be picked up by the transfer page
+        const newBeneficiaryParams = new URLSearchParams(searchParams.toString());
+        newBeneficiaryParams.set('fromConfirmation', 'true');
+        router.push(`/dashboard/international-transfer?${newBeneficiaryParams.toString()}`);
+
+        const statusParams = new URLSearchParams({
+            txnRef,
+            beneficiaryName: beneficiaryName || '',
+            receiveAmount: receiveAmount.toFixed(2),
+        });
+        router.push(`/dashboard/international-transfer/status?${statusParams.toString()}`);
     }
 
     return (

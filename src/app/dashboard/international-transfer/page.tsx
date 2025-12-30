@@ -18,8 +18,8 @@ import {
     AlertDialogFooter,
     AlertDialogHeader,
     AlertDialogTitle,
-    AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { AlertDialogTrigger } from '@radix-ui/react-alert-dialog';
 
 
 const UaeFlagIcon = () => (
@@ -115,7 +115,10 @@ function InternationalTransferContent() {
             current.delete('newBeneficiaryType');
             current.delete('newBeneficiaryIfsc');
             
-            if (!searchParams.has('fromSuccess')) {
+            const fromSuccess = searchParams.get('fromSuccess');
+            const fromConfirmation = searchParams.get('fromConfirmation');
+
+            if (!fromSuccess && !fromConfirmation) {
               const search = current.toString();
               const query = search ? `?${search}` : "";
               router.replace(`/dashboard/international-transfer${query}`);
