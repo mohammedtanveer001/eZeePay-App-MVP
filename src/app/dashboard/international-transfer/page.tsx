@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
@@ -191,6 +191,28 @@ export default function InternationalTransferPage() {
                             placeholder="0.00"
                         />
                     </div>
+
+                    {deliveryMethod === 'bank' && (
+                        <div className="space-y-4">
+                            <h2 className="text-lg font-bold text-gray-800">Choose Receiver</h2>
+                            <div className="grid grid-cols-2 gap-4">
+                                <div className="border-2 border-[#00bf63] rounded-xl p-4 flex flex-col justify-between cursor-pointer">
+                                    <div>
+                                        <p className="font-bold text-sm">Mohammed Tanveer</p>
+                                        <p className="text-xs text-muted-foreground mt-1">SBI A/c # 20155798945</p>
+                                        <p className="text-xs text-muted-foreground">IFSC - SBIN0015643</p>
+                                    </div>
+                                </div>
+                                <div className="border border-dashed rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-gray-50">
+                                    <div className="bg-gray-200 rounded-full p-2">
+                                        <Plus className="h-6 w-6 text-gray-600" />
+                                    </div>
+                                    <p className="text-sm font-semibold text-center text-gray-600">Add Receiver</p>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
                 </div>
 
                 <div className="p-6 mt-auto">
