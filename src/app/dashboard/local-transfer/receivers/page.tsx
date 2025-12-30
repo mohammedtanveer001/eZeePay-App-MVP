@@ -21,7 +21,7 @@ import {
 import { LocalReceiver } from '../page';
 
 const defaultLocalReceivers: LocalReceiver[] = [
-    { name: 'John Doe', bankName: 'Emirates NBD', iban: 'AE070331234567890123456' },
+    { name: 'Mohammed Tanveer', bankName: 'Emirates NBD', iban: 'AE070331234567890123456' },
 ];
 
 export default function LocalReceiversPage() {
