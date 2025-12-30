@@ -62,11 +62,19 @@ export default function UpiDetailsPage() {
             newBeneficiaryType: 'upi',
         });
 
-        if (sendAmount) transferParams.set('sendAmount', sendAmount);
-        if (receiveAmount) transferParams.set('receiveAmount', receiveAmount);
+        if (sendAmount && parseFloat(sendAmount) > 0) {
+            transferParams.set('sendAmount', sendAmount);
+        }
+        if (receiveAmount && parseFloat(receiveAmount) > 0) {
+            transferParams.set('receiveAmount', receiveAmount);
+        }
         
        
-        router.push(`/dashboard/international-transfer?${transferParams.toString()}`);
+        if (transferParams.get('sendAmount')) {
+            router.push(`/dashboard/international-transfer?${transferParams.toString()}`);
+        } else {
+            router.push('/dashboard/receivers');
+        }
     }
 
     return (
@@ -106,26 +114,14 @@ export default function UpiDetailsPage() {
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="family">Family</SelectItem>
+                                        <SelectItem value="self">Self</SelectItem>
                                         <SelectItem value="friend">Friend</SelectItem>
                                         <SelectItem value="business">Business</SelectItem>
                                         <SelectItem value="other">Other</SelectItem>
                                     </SelectContent>
                                 </Select>
                             </div>
-                             <div className="space-y-2">
-                                <Label htmlFor="purpose">Purpose of Remittance</Label>
-                                <Select>
-                                    <SelectTrigger id="purpose">
-                                        <SelectValue placeholder="Select purpose" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectItem value="family-support">Family Support</SelectItem>
-                                        <SelectItem value="education">Education</SelectItem>
-                                        <SelectItem value="medical">Medical Treatment</SelectItem>
-                                    </SelectContent>
-                                </Select>
-                            </div>
-                            <Button onClick={handleAddReceiver} className="w-full">Add Receiver</Button>
+                            <Button onClick={handleAddReceiver} className="w-full pt-2">Add Receiver</Button>
                         </CardContent>
                     </Card>
                 </div>
