@@ -15,10 +15,9 @@ type Step = 'enterDigits' | 'setPin' | 'confirmPin' | 'success';
 export default function ActivateCardPage() {
     const [step, setStep] = useState<Step>('enterDigits');
     const [last4, setLast4] = useState<string[]>(['', '', '', '']);
-    const [pin, setPin] = useState('');
-    const [confirmPin, setConfirmPin] = useState('');
+    const [pin, setPin] = useState<string[]>(['', '', '', '']);
+    const [confirmPin, setConfirmPin] = useState<string[]>(['', '', '', '']);
     const [showPin, setShowPin] = useState(false);
-    const [showConfirmPin, setShowConfirmPin] = useState(false);
     const { toast } = useToast();
     const router = useRouter();
     const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -33,33 +32,38 @@ export default function ActivateCardPage() {
     const handleNext = () => {
         if (step === 'enterDigits') {
             if (last4.join('').length === 4 && /^\d{4}$/.test(last4.join(''))) {
+                inputRefs.current = [];
                 setStep('setPin');
             } else {
                 toast({ variant: 'destructive', title: 'Invalid Input', description: 'Please enter the last 4 digits of your card.' });
             }
         } else if (step === 'setPin') {
-            if (pin.length === 4 && /^\d{4}$/.test(pin)) {
+            if (pin.join('').length === 4 && /^\d{4}$/.test(pin.join(''))) {
+                inputRefs.current = [];
                 setStep('confirmPin');
             } else {
                 toast({ variant: 'destructive', title: 'Invalid PIN', description: 'Your PIN must be 4 digits.' });
             }
         } else if (step === 'confirmPin') {
-            if (pin === confirmPin) {
+            if (pin.join('') === confirmPin.join('')) {
                 // Simulate API call
                 sessionStorage.setItem('cardStatus', JSON.stringify({ locked: false, ordered: false, activated: true }));
                 setStep('success');
             } else {
                 toast({ variant: 'destructive', title: 'PINs Do Not Match', description: 'Please re-enter your PIN.' });
-                setConfirmPin('');
+                setConfirmPin(['', '', '', '']);
+                setPin(['', '', '', '']);
+                inputRefs.current = [];
+                setStep('setPin');
             }
         }
     };
     
-    const handleDigitChange = (index: number, value: string) => {
+    const handleDigitChange = (index: number, value: string, state: string[], setState: (val: string[]) => void) => {
         if (/^\d?$/.test(value)) {
-            const newLast4 = [...last4];
-            newLast4[index] = value;
-            setLast4(newLast4);
+            const newState = [...state];
+            newState[index] = value;
+            setState(newState);
 
             // Move to next input
             if (value && index < 3) {
@@ -68,11 +72,30 @@ export default function ActivateCardPage() {
         }
     };
 
-    const handleKeyDown = (index: number, e: KeyboardEvent<HTMLInputElement>) => {
-        if (e.key === 'Backspace' && !last4[index] && index > 0) {
+    const handleKeyDown = (index: number, e: KeyboardEvent<HTMLInputElement>, state: string[]) => {
+        if (e.key === 'Backspace' && !state[index] && index > 0) {
             inputRefs.current[index - 1]?.focus();
         }
     };
+
+    const renderPinInputs = (state: string[], setState: (val: string[]) => void) => (
+        <div className="flex justify-center items-center gap-2">
+            {state.map((digit, index) => (
+                <Input
+                    key={index}
+                    ref={(el) => (inputRefs.current[index] = el)}
+                    type={showPin ? 'text' : 'password'}
+                    maxLength={1}
+                    value={digit}
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => handleDigitChange(index, e.target.value, state, setState)}
+                    onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => handleKeyDown(index, e, state)}
+                    className="h-16 w-12 text-center text-2xl font-bold"
+                    inputMode="numeric"
+                    pattern="\d{1}"
+                />
+            ))}
+        </div>
+    );
 
     const renderContent = () => {
         switch (step) {
@@ -92,8 +115,8 @@ export default function ActivateCardPage() {
                                         type="tel"
                                         maxLength={1}
                                         value={digit}
-                                        onChange={(e: ChangeEvent<HTMLInputElement>) => handleDigitChange(index, e.target.value)}
-                                        onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => handleKeyDown(index, e)}
+                                        onChange={(e: ChangeEvent<HTMLInputElement>) => handleDigitChange(index, e.target.value, last4, setLast4)}
+                                        onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => handleKeyDown(index, e, last4)}
                                         className="h-16 w-12 text-center text-2xl font-bold"
                                         inputMode="numeric"
                                         pattern="\d{1}"
@@ -112,19 +135,11 @@ export default function ActivateCardPage() {
                             <CardDescription>Choose a 4-digit PIN for your card.</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
-                             <div className="relative">
-                                <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                                <Input
-                                    type={showPin ? 'text' : 'password'}
-                                    inputMode="numeric"
-                                    maxLength={4}
-                                    placeholder="4-digit PIN"
-                                    className="pl-10 pr-12 text-lg tracking-widest"
-                                    value={pin}
-                                    onChange={(e) => setPin(e.target.value.slice(0, 4))}
-                                />
-                                 <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-9 w-9 text-muted-foreground" onClick={() => setShowPin(!showPin)}>
-                                    {showPin ? <EyeOff /> : <Eye />}
+                            {renderPinInputs(pin, setPin)}
+                             <div className="flex items-center space-x-2 pt-2">
+                                <Button variant="ghost" size="sm" onClick={() => setShowPin(!showPin)}>
+                                    {showPin ? <EyeOff className="mr-2 h-4 w-4" /> : <Eye className="mr-2 h-4 w-4" />}
+                                    {showPin ? 'Hide' : 'Show'} PIN
                                 </Button>
                             </div>
                             <Button onClick={handleNext} className="w-full">Set PIN</Button>
@@ -139,19 +154,11 @@ export default function ActivateCardPage() {
                             <CardDescription>Please re-enter your 4-digit PIN.</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
-                             <div className="relative">
-                                <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                                <Input
-                                    type={showConfirmPin ? 'text' : 'password'}
-                                    inputMode="numeric"
-                                    maxLength={4}
-                                    placeholder="Confirm PIN"
-                                    className="pl-10 pr-12 text-lg tracking-widest"
-                                    value={confirmPin}
-                                    onChange={(e) => setConfirmPin(e.target.value.slice(0, 4))}
-                                />
-                                 <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-9 w-9 text-muted-foreground" onClick={() => setShowConfirmPin(!showConfirmPin)}>
-                                    {showConfirmPin ? <EyeOff /> : <Eye />}
+                            {renderPinInputs(confirmPin, setConfirmPin)}
+                            <div className="flex items-center space-x-2 pt-2">
+                                <Button variant="ghost" size="sm" onClick={() => setShowPin(!showPin)}>
+                                    {showPin ? <EyeOff className="mr-2 h-4 w-4" /> : <Eye className="mr-2 h-4 w-4" />}
+                                    {showPin ? 'Hide' : 'Show'} PIN
                                 </Button>
                             </div>
                             <Button onClick={handleNext} className="w-full">Activate Card</Button>
