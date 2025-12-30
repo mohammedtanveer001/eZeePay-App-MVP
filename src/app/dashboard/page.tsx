@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowRightLeft, Briefcase, FileText, MessageCircle, Smartphone, Send, Plus, X } from 'lucide-react';
+import { ArrowRightLeft, Briefcase, FileText, MessageCircle, Smartphone, Send, Plus, Minus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -51,10 +51,11 @@ export default function DashboardPage() {
   const [accountBalance, setAccountBalance] = useState(1200);
   const [savingsBalance, setSavingsBalance] = useState(950);
   const [isAddMoneyOpen, setIsAddMoneyOpen] = useState(false);
+  const [isWithdrawMoneyOpen, setIsWithdrawMoneyOpen] = useState(false);
   const [transferAmount, setTransferAmount] = useState('');
   const { toast } = useToast();
 
-  const handleTransfer = () => {
+  const handleAddMoney = () => {
     const amount = parseFloat(transferAmount);
     if (isNaN(amount) || amount <= 0) {
       toast({
@@ -82,6 +83,33 @@ export default function DashboardPage() {
     setIsAddMoneyOpen(false);
   };
 
+  const handleWithdrawMoney = () => {
+    const amount = parseFloat(transferAmount);
+    if (isNaN(amount) || amount <= 0) {
+      toast({
+        variant: 'destructive',
+        title: 'Invalid Amount',
+        description: 'Please enter a valid positive number.',
+      });
+      return;
+    }
+    if (amount > savingsBalance) {
+      toast({
+        variant: 'destructive',
+        title: 'Insufficient Funds',
+        description: 'You do not have enough funds in your savings.',
+      });
+      return;
+    }
+    setSavingsBalance(savingsBalance - amount);
+    setAccountBalance(accountBalance + amount);
+    toast({
+      title: 'Withdrawal Successful',
+      description: `AED ${amount.toFixed(2)} has been moved to your main account.`,
+    });
+    setTransferAmount('');
+    setIsWithdrawMoneyOpen(false);
+  };
 
   return (
     <main className="flex justify-center bg-gray-100">
@@ -124,10 +152,16 @@ export default function DashboardPage() {
                         <p className="text-sm opacity-80">Savings balance</p>
                         <p className="text-2xl font-bold">AED {savingsBalance.toFixed(2)}</p>
                       </div>
-                      <Button onClick={() => setIsAddMoneyOpen(true)} className="w-full bg-primary/10 text-primary hover:bg-primary/20">
-                          <Plus className="h-5 w-5 mr-2" />
-                          Add Money
-                      </Button>
+                      <div className="flex gap-2">
+                        <Button onClick={() => setIsAddMoneyOpen(true)} className="w-full bg-primary/10 text-primary hover:bg-primary/20">
+                            <Plus className="h-5 w-5 mr-2" />
+                            Add Money
+                        </Button>
+                        <Button onClick={() => setIsWithdrawMoneyOpen(true)} className="w-full bg-destructive/10 text-destructive hover:bg-destructive/20">
+                            <Minus className="h-5 w-5 mr-2" />
+                            Withdraw
+                        </Button>
+                      </div>
                     </CardContent>
                 </Card>
               </TabsContent>
@@ -176,6 +210,8 @@ export default function DashboardPage() {
             </div>
         </div>
       </div>
+
+      {/* Add Money Dialog */}
       <Dialog open={isAddMoneyOpen} onOpenChange={setIsAddMoneyOpen}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
@@ -186,11 +222,11 @@ export default function DashboardPage() {
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="amount" className="text-right">
+              <Label htmlFor="amount-add" className="text-right">
                 Amount
               </Label>
               <Input
-                id="amount"
+                id="amount-add"
                 type="number"
                 value={transferAmount}
                 onChange={(e) => setTransferAmount(e.target.value)}
@@ -201,11 +237,46 @@ export default function DashboardPage() {
           </div>
           <DialogFooter>
             <DialogClose asChild>
-              <Button type="button" variant="secondary">
+              <Button type="button" variant="secondary" onClick={() => setTransferAmount('')}>
                 Cancel
               </Button>
             </DialogClose>
-            <Button type="submit" onClick={handleTransfer}>Transfer</Button>
+            <Button type="submit" onClick={handleAddMoney}>Transfer</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Withdraw Money Dialog */}
+      <Dialog open={isWithdrawMoneyOpen} onOpenChange={setIsWithdrawMoneyOpen}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>Withdraw Money from Savings</DialogTitle>
+            <DialogDescription>
+              Transfer money from your savings to your main account.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="amount-withdraw" className="text-right">
+                Amount
+              </Label>
+              <Input
+                id="amount-withdraw"
+                type="number"
+                value={transferAmount}
+                onChange={(e) => setTransferAmount(e.target.value)}
+                placeholder="AED 0.00"
+                className="col-span-3"
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button type="button" variant="secondary" onClick={() => setTransferAmount('')}>
+                Cancel
+              </Button>
+            </DialogClose>
+            <Button type="submit" onClick={handleWithdrawMoney}>Withdraw</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
