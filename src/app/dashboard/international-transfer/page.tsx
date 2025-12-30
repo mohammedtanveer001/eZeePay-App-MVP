@@ -80,53 +80,46 @@ function InternationalTransferContent() {
     }, []);
 
      useEffect(() => {
-        const newBeneficiaryName = searchParams.get('newBeneficiaryName');
-        const newBeneficiaryDetails = searchParams.get('newBeneficiaryDetails');
-        const newBeneficiaryType = searchParams.get('newBeneficiaryType');
-        const newBeneficiaryIfsc = searchParams.get('newBeneficiaryIfsc');
-        const fromSuccess = searchParams.get('fromSuccess');
+        if (searchParams.has('newBeneficiaryName')) {
+            const newBeneficiaryName = searchParams.get('newBeneficiaryName');
+            const newBeneficiaryDetails = searchParams.get('newBeneficiaryDetails');
+            const newBeneficiaryType = searchParams.get('newBeneficiaryType');
+            const newBeneficiaryIfsc = searchParams.get('newBeneficiaryIfsc');
 
-        if (newBeneficiaryName && newBeneficiaryDetails && newBeneficiaryType) {
-            const newBeneficiary: Beneficiary = {
-                name: newBeneficiaryName,
-                details: newBeneficiaryDetails,
-                type: newBeneficiaryType as DeliveryMethod,
-                ifsc: newBeneficiaryIfsc || undefined,
-            };
-            
-            let updatedBeneficiaries = [...beneficiaries];
-            if (!beneficiaries.some(b => b.details === newBeneficiary.details)) {
-                updatedBeneficiaries = [...beneficiaries, newBeneficiary];
-                setBeneficiaries(updatedBeneficiaries);
-                sessionStorage.setItem('beneficiaries', JSON.stringify(updatedBeneficiaries));
-            }
-            
-            if (fromSuccess === 'true') {
-                 const params = new URLSearchParams({
-                    sendAmount: sendAmount || '0',
-                    receiveAmount: receiveAmount || '0',
-                    exchangeRate: EXCHANGE_RATE.toString(),
-                    fee: TRANSACTION_FEE.toString(),
-                    beneficiaryName: newBeneficiary.name,
-                    beneficiaryDetails: newBeneficiary.details,
-                    deliveryMethod: newBeneficiary.type,
+            if (newBeneficiaryName && newBeneficiaryDetails && newBeneficiaryType) {
+                const newBeneficiary: Beneficiary = {
+                    name: newBeneficiaryName,
+                    details: newBeneficiaryDetails,
+                    type: newBeneficiaryType as DeliveryMethod,
+                    ifsc: newBeneficiaryIfsc || undefined,
+                };
+                
+                setBeneficiaries(prev => {
+                    const exists = prev.some(b => b.details === newBeneficiary.details);
+                    if (!exists) {
+                        const updated = [...prev, newBeneficiary];
+                        sessionStorage.setItem('beneficiaries', JSON.stringify(updated));
+                        return updated;
+                    }
+                    return prev;
                 });
-                router.push(`/dashboard/international-transfer/confirmation?${params.toString()}`);
-            } else {
-                // Clean up URL params if not redirecting
-                const current = new URLSearchParams(Array.from(searchParams.entries()));
-                current.delete('newBeneficiaryName');
-                current.delete('newBeneficiaryDetails');
-                current.delete('newBeneficiaryType');
-                current.delete('newBeneficiaryIfsc');
-                current.delete('fromSuccess');
-                const search = current.toString();
-                const query = search ? `?${search}` : "";
-                router.replace(`/dashboard/international-transfer${query}`);
+                setSelectedBeneficiary(newBeneficiary);
+            }
+
+            const current = new URLSearchParams(Array.from(searchParams.entries()));
+            current.delete('newBeneficiaryName');
+            current.delete('newBeneficiaryDetails');
+            current.delete('newBeneficiaryType');
+            current.delete('newBeneficiaryIfsc');
+            
+            if (!searchParams.has('fromSuccess')) {
+              const search = current.toString();
+              const query = search ? `?${search}` : "";
+              router.replace(`/dashboard/international-transfer${query}`);
             }
         }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [searchParams, router]);
+    }, [searchParams]);
 
 
     const formatAmount = (num: number) => {
@@ -189,16 +182,26 @@ function InternationalTransferContent() {
     };
 
     const getAddReceiverLink = () => {
+        const params = new URLSearchParams({
+            sendAmount: sendAmount,
+            receiveAmount: receiveAmount,
+        });
+
+        let baseLink = '';
         switch (deliveryMethod) {
             case 'bank':
-                return '/dashboard/international-transfer/add-bank-details';
+                baseLink = '/dashboard/international-transfer/add-bank-details';
+                break;
             case 'upi':
-                return '/dashboard/international-transfer/upi-details';
+                baseLink = '/dashboard/international-transfer/upi-details';
+                break;
             case 'cash':
-                return '/dashboard/international-transfer/cash-pickup-details';
+                baseLink = '/dashboard/international-transfer/cash-pickup-details';
+                break;
             default:
                 return '#';
         }
+        return `${baseLink}?${params.toString()}`;
     }
 
     const handleSendMoney = () => {

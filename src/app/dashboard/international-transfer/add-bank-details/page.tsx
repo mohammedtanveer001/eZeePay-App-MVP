@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -64,6 +64,7 @@ export default function AddBankDetailsPage() {
     const [foundIfsc, setFoundIfsc] = useState('');
     const router = useRouter();
     const { toast } = useToast();
+    const searchParams = useSearchParams();
 
     const progressValue = {
         ifsc: 50,
@@ -111,16 +112,17 @@ export default function AddBankDetailsPage() {
     };
 
     const handleAddReceiver = () => {
-        toast({
-            title: 'Receiver Added',
-            description: 'The new bank account receiver has been saved.',
-        });
+        const sendAmount = searchParams.get('sendAmount');
+        const receiveAmount = searchParams.get('receiveAmount');
         
         const params = new URLSearchParams({
             fullName,
             accountNumber,
             ifscCode,
         });
+
+        if (sendAmount) params.set('sendAmount', sendAmount);
+        if (receiveAmount) params.set('receiveAmount', receiveAmount);
 
         router.push(`/dashboard/international-transfer/add-bank-details/success?${params.toString()}`);
     }

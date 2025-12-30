@@ -8,6 +8,9 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 
+const EXCHANGE_RATE = 24.5;
+const TRANSACTION_FEE = 15;
+
 function SuccessContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
@@ -15,6 +18,8 @@ function SuccessContent() {
     const fullName = searchParams.get('fullName');
     const accountNumber = searchParams.get('accountNumber');
     const ifscCode = searchParams.get('ifscCode');
+    const sendAmount = searchParams.get('sendAmount');
+    const receiveAmount = searchParams.get('receiveAmount');
     
     const handleContinue = () => {
         const params = new URLSearchParams({
@@ -23,9 +28,16 @@ function SuccessContent() {
             newBeneficiaryType: 'bank',
             newBeneficiaryIfsc: ifscCode || '',
             fromSuccess: 'true',
+            sendAmount: sendAmount || '0',
+            receiveAmount: receiveAmount || '0',
+            exchangeRate: EXCHANGE_RATE.toString(),
+            fee: TRANSACTION_FEE.toString(),
+            beneficiaryName: fullName || '',
+            beneficiaryDetails: `A/c # ${accountNumber}`,
+            deliveryMethod: 'bank'
         });
 
-        router.push(`/dashboard/international-transfer?${params.toString()}`);
+        router.push(`/dashboard/international-transfer/confirmation?${params.toString()}`);
     }
     
     useEffect(() => {
