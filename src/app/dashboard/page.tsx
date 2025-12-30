@@ -246,7 +246,7 @@ export default function DashboardPage() {
                         <div className="flex items-center gap-3">
                             <ShieldCheck className="h-8 w-8 text-green-600" />
                             <div>
-                                <h3 className="font-bold text-green-800">Your new card has arrived!</h3>
+                                <h3 className="font-bold text-green-800">Your new card is here!</h3>
                                 <p className="text-sm text-green-700">Activate it to start using it.</p>
                             </div>
                         </div>
