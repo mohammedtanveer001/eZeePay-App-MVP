@@ -3,22 +3,23 @@
 import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ChevronLeft, Landmark, Home, User, Plus } from 'lucide-react';
+import { ChevronLeft, Home, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
+import { BottomNavBar } from '@/components/bottom-nav-bar';
 
 const TRANSACTION_FEE = 10;
 
-export type LocalBeneficiary = {
+export type LocalReceiver = {
     name: string;
     bankName: string;
     iban: string;
 };
 
-const defaultLocalBeneficiaries: LocalBeneficiary[] = [
+const defaultLocalReceivers: LocalReceiver[] = [
     { name: 'John Doe', bankName: 'Emirates NBD', iban: 'AE070331234567890123456' },
 ];
 
@@ -33,49 +34,49 @@ const UaeFlagIcon = () => (
 
 function LocalTransferContent() {
     const [amount, setAmount] = useState('100.00');
-    const [beneficiaries, setBeneficiaries] = useState<LocalBeneficiary[]>([]);
-    const [selectedBeneficiary, setSelectedBeneficiary] = useState<LocalBeneficiary | null>(null);
+    const [receivers, setReceivers] = useState<LocalReceiver[]>([]);
+    const [selectedReceiver, setSelectedReceiver] = useState<LocalReceiver | null>(null);
     const router = useRouter();
     const searchParams = useSearchParams();
     const { toast } = useToast();
 
     useEffect(() => {
-        const stored = sessionStorage.getItem('localBeneficiaries');
+        const stored = sessionStorage.getItem('localReceivers');
         if (stored) {
-            setBeneficiaries(JSON.parse(stored));
+            setReceivers(JSON.parse(stored));
         } else {
-            sessionStorage.setItem('localBeneficiaries', JSON.stringify(defaultLocalBeneficiaries));
-            setBeneficiaries(defaultLocalBeneficiaries);
+            sessionStorage.setItem('localReceivers', JSON.stringify(defaultLocalReceivers));
+            setReceivers(defaultLocalReceivers);
         }
     }, []);
 
     useEffect(() => {
-        const beneficiaryName = searchParams.get('beneficiaryName');
+        const receiverName = searchParams.get('receiverName');
         const bankName = searchParams.get('bankName');
-        const beneficiaryIban = searchParams.get('beneficiaryIban');
+        const receiverIban = searchParams.get('receiverIban');
 
-        if (beneficiaryName && bankName && beneficiaryIban) {
-            const newBeneficiary: LocalBeneficiary = {
-                name: beneficiaryName,
+        if (receiverName && bankName && receiverIban) {
+            const newReceiver: LocalReceiver = {
+                name: receiverName,
                 bankName: bankName,
-                iban: beneficiaryIban,
+                iban: receiverIban,
             };
 
-            setBeneficiaries(prev => {
-                const exists = prev.some(b => b.iban === newBeneficiary.iban);
+            setReceivers(prev => {
+                const exists = prev.some(b => b.iban === newReceiver.iban);
                 if (!exists) {
-                    const updated = [newBeneficiary, ...prev];
-                    sessionStorage.setItem('localBeneficiaries', JSON.stringify(updated));
+                    const updated = [newReceiver, ...prev];
+                    sessionStorage.setItem('localReceivers', JSON.stringify(updated));
                     return updated;
                 }
                 return prev;
             });
-            setSelectedBeneficiary(newBeneficiary);
+            setSelectedReceiver(newReceiver);
             
             const current = new URLSearchParams(Array.from(searchParams.entries()));
-            current.delete('beneficiaryName');
+            current.delete('receiverName');
             current.delete('bankName');
-            current.delete('beneficiaryIban');
+            current.delete('receiverIban');
             const search = current.toString();
             const query = search ? `?${search}` : "";
             router.replace(`/dashboard/local-transfer${query}`);
@@ -86,20 +87,20 @@ function LocalTransferContent() {
     const total = parseFloat(amount || '0') + TRANSACTION_FEE;
 
     const handleContinue = () => {
-        if (!selectedBeneficiary) {
+        if (!selectedReceiver) {
             toast({
                 variant: 'destructive',
-                title: 'No Beneficiary Selected',
-                description: 'Please select a beneficiary to continue.',
+                title: 'No Receiver Selected',
+                description: 'Please select a receiver to continue.',
             });
             return;
         }
 
         const params = new URLSearchParams({
             amount,
-            beneficiaryName: selectedBeneficiary.name,
-            beneficiaryIban: selectedBeneficiary.iban,
-            bankName: selectedBeneficiary.bankName,
+            receiverName: selectedReceiver.name,
+            receiverIban: selectedReceiver.iban,
+            bankName: selectedReceiver.bankName,
         });
 
         router.push(`/dashboard/local-transfer/confirmation?${params.toString()}`);
@@ -117,6 +118,8 @@ function LocalTransferContent() {
             setAmount('0.00');
         }
     }
+    
+    const mostRecentReceiver = receivers[0];
 
     return (
         <main className="flex justify-center bg-gray-100">
@@ -137,7 +140,7 @@ function LocalTransferContent() {
                     </Button>
                 </header>
                 
-                <div className="flex-grow p-4 space-y-4">
+                <div className="flex-grow p-4 space-y-4 overflow-y-auto pb-24">
                     <Card>
                         <CardHeader>
                             <CardTitle>Enter Amount</CardTitle>
@@ -173,31 +176,42 @@ function LocalTransferContent() {
                         </CardContent>
                     </Card>
 
-                    <div className="space-y-2">
-                        <CardHeader className="p-0 mb-2">
-                            <CardTitle className="text-lg">Choose Beneficiary</CardTitle>
-                        </CardHeader>
-                        <div className="space-y-2">
-                            {beneficiaries.map((b, i) => (
-                                <div key={i} onClick={() => setSelectedBeneficiary(b)} className={`border-2 p-3 rounded-lg cursor-pointer ${selectedBeneficiary?.iban === b.iban ? 'border-primary' : 'border-gray-200'}`}>
-                                    <p className="font-bold text-sm">{b.name}</p>
-                                    <p className="text-xs text-muted-foreground">{b.bankName}</p>
-                                    <p className="text-xs text-muted-foreground">IBAN: {b.iban}</p>
+                    <div className="space-y-2 pt-2">
+                        <div className="flex justify-between items-center">
+                            <h2 className="text-md font-bold text-gray-800">Choose Receiver</h2>
+                            <Link href="/dashboard/local-transfer/receivers" className="text-sm font-semibold text-[#00bf63]">
+                                See All
+                            </Link>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2">
+                            {mostRecentReceiver && (
+                                 <div 
+                                    onClick={() => setSelectedReceiver(mostRecentReceiver)}
+                                    className={`relative border-2 rounded-xl p-3 flex flex-col justify-between cursor-pointer ${selectedReceiver?.iban === mostRecentReceiver.iban ? 'border-[#00bf63]' : 'border-gray-200'}`}
+                                >
+                                    <div>
+                                        <p className="font-bold text-sm pr-6">{mostRecentReceiver.name}</p>
+                                        <p className="text-xs text-muted-foreground mt-1 truncate">{mostRecentReceiver.bankName}</p>
+                                        <p className="text-xs text-muted-foreground">IBAN: {mostRecentReceiver.iban}</p>
+                                    </div>
                                 </div>
-                            ))}
-                            <Link href={`/dashboard/local-transfer/add-beneficiary?amount=${amount}`} className="border border-dashed rounded-xl p-3 flex items-center justify-center gap-1 cursor-pointer hover:bg-gray-50 text-sm font-semibold text-primary">
-                                <Plus className="h-5 w-5" />
-                                Add New Beneficiary
+                            )}
+                            <Link href={`/dashboard/local-transfer/add-receiver?amount=${amount}`} className="border border-dashed rounded-xl p-3 flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-gray-50">
+                                <div className="bg-gray-200 rounded-full p-1">
+                                    <Plus className="h-5 w-5 text-gray-600" />
+                                </div>
+                                <p className="text-sm font-semibold text-center text-gray-600">Add Receiver</p>
                             </Link>
                         </div>
                     </div>
 
                 </div>
                 <div className="p-4 mt-auto border-t bg-white">
-                    <Button onClick={handleContinue} size="lg" className="w-full" disabled={!selectedBeneficiary || !amount || parseFloat(amount) <= 0}>
+                    <Button onClick={handleContinue} size="lg" className="w-full" disabled={!selectedReceiver || !amount || parseFloat(amount) <= 0}>
                         Continue
                     </Button>
                 </div>
+                 <BottomNavBar />
             </div>
         </main>
     );

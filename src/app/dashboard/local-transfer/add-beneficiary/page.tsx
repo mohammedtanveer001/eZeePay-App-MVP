@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Progress } from '@/components/ui/progress';
-import { LocalBeneficiary } from '../page';
+import { LocalReceiver } from '../page';
 
 const uaeBanks = [
     { name: 'First Abu Dhabi Bank (FAB)', branch: 'Main Branch, Abu Dhabi' },
@@ -20,7 +20,7 @@ const uaeBanks = [
     { name: 'Mashreq Bank', branch: 'Main Branch, Dubai' },
 ];
 
-export default function AddBeneficiaryPage() {
+export default function AddReceiverPage() {
     const [step, setStep] = useState(1);
     const [iban, setIban] = useState('AE070331234567890123456');
     const [isFetching, setIsFetching] = useState(false);
@@ -52,24 +52,24 @@ export default function AddBeneficiaryPage() {
             return;
         }
 
-        const newBeneficiary: LocalBeneficiary = {
+        const newReceiver: LocalReceiver = {
             name: fullName,
             bankName: bankDetails.name,
             iban: iban,
         };
 
-        const existingBeneficiaries: LocalBeneficiary[] = JSON.parse(sessionStorage.getItem('localBeneficiaries') || '[]');
-        const isDuplicate = existingBeneficiaries.some(b => b.iban === newBeneficiary.iban);
+        const existingReceivers: LocalReceiver[] = JSON.parse(sessionStorage.getItem('localReceivers') || '[]');
+        const isDuplicate = existingReceivers.some(b => b.iban === newReceiver.iban);
 
         if (!isDuplicate) {
-            const updatedBeneficiaries = [newBeneficiary, ...existingBeneficiaries];
-            sessionStorage.setItem('localBeneficiaries', JSON.stringify(updatedBeneficiaries));
+            const updatedReceivers = [newReceiver, ...existingReceivers];
+            sessionStorage.setItem('localReceivers', JSON.stringify(updatedReceivers));
         }
         
         const params = new URLSearchParams({
             amount,
-            beneficiaryName: fullName,
-            beneficiaryIban: iban,
+            receiverName: fullName,
+            receiverIban: iban,
             bankName: bankDetails.name,
         });
 
@@ -93,7 +93,7 @@ export default function AddBeneficiaryPage() {
                         </Link>
                     </Button>
                     <h1 className="text-xl font-bold">
-                        Add Beneficiary
+                        Add Receiver
                     </h1>
                      <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                         <Link href="/dashboard">
@@ -108,8 +108,8 @@ export default function AddBeneficiaryPage() {
                     </div>
                     <Card>
                         <CardHeader>
-                            <CardTitle>Beneficiary Details</CardTitle>
-                            <CardDescription>Enter the beneficiary's IBAN to fetch their bank details.</CardDescription>
+                            <CardTitle>Receiver Details</CardTitle>
+                            <CardDescription>Enter the receiver's IBAN to fetch their bank details.</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="space-y-2">
@@ -134,7 +134,7 @@ export default function AddBeneficiaryPage() {
                                     <p className="text-sm text-gray-600 pl-7">{bankDetails.branch}</p>
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="fullName">Beneficiary Full Name</Label>
+                                    <Label htmlFor="fullName">Receiver Full Name</Label>
                                     <Input id="fullName" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="As per bank records" />
                                 </div>
                                 </>

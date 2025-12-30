@@ -28,8 +28,8 @@ function ConfirmationContent() {
     const { toast } = useToast();
 
     const amount = parseFloat(searchParams.get('amount') || '0');
-    const beneficiaryName = searchParams.get('beneficiaryName');
-    const beneficiaryIban = searchParams.get('beneficiaryIban');
+    const receiverName = searchParams.get('receiverName');
+    const receiverIban = searchParams.get('receiverIban');
     const bankName = searchParams.get('bankName');
 
     const totalAmount = amount + TRANSACTION_FEE;
@@ -54,24 +54,24 @@ function ConfirmationContent() {
             id: txnRef,
             icon: 'LocalTransfer',
             description: 'Local Transfer',
-            subDescription: `To ${beneficiaryName}`,
+            subDescription: `To ${receiverName}`,
             amount: `- AED ${totalAmount.toFixed(2)}`,
             time: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g, ' '),
             status: 'Completed',
             from: 'Main Account (**** 1234)',
-            to: beneficiaryName || '',
+            to: receiverName || '',
             fee: `AED ${TRANSACTION_FEE.toFixed(2)}`,
         };
 
         const updatedTransactions = [newTransaction, ...currentTransactions];
         sessionStorage.setItem('transactions', JSON.stringify(updatedTransactions));
 
-        // Note: Logic to save beneficiary can be added here if needed for future use
+        // Note: Logic to save receiver can be added here if needed for future use
         // For now, it's just used for this transaction
         
         const statusParams = new URLSearchParams({
             txnRef,
-            beneficiaryName: beneficiaryName || '',
+            receiverName: receiverName || '',
             amount: amount.toFixed(2),
         });
         router.push(`/dashboard/local-transfer/status?${statusParams.toString()}`);
@@ -81,7 +81,7 @@ function ConfirmationContent() {
         <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
             <header className="flex items-center p-4 bg-[#0e1a64] text-white">
                 <Button variant="ghost" size="icon" asChild className="h-10 w-10">
-                    <Link href="/dashboard/local-transfer/add-beneficiary">
+                    <Link href="/dashboard/local-transfer/add-receiver">
                         <ChevronLeft className="h-8 w-8 text-white" />
                     </Link>
                 </Button>
@@ -96,12 +96,12 @@ function ConfirmationContent() {
             <div className="flex-grow p-4 space-y-4">
                 <Card>
                     <CardHeader>
-                        <CardTitle>Beneficiary Details</CardTitle>
+                        <CardTitle>Receiver Details</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p className="font-bold">{beneficiaryName}</p>
+                        <p className="font-bold">{receiverName}</p>
                         <p className="text-sm text-muted-foreground">{bankName}</p>
-                        <p className="text-sm text-muted-foreground">IBAN: {beneficiaryIban}</p>
+                        <p className="text-sm text-muted-foreground">IBAN: {receiverIban}</p>
                     </CardContent>
                 </Card>
 
