@@ -63,7 +63,7 @@ export default function DashboardPage() {
               <p className="text-sm opacity-80">Account Balance</p>
               <p className="text-4xl font-bold">AED 12,345.67</p>
               <div className="mt-4 text-sm bg-blue-800/70 rounded-lg p-2 text-center">
-                Live Rate: <span className="font-bold">AED 1 = INR 22.73</span>
+                Live Rate: <span className="font-bold">AED 1 = INR 24.5</span>
               </div>
             </CardContent>
           </Card>
