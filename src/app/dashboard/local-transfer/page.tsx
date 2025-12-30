@@ -21,6 +21,7 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { cn } from '@/lib/utils';
 
 const TRANSACTION_FEE = 10;
 
@@ -212,12 +213,15 @@ function LocalTransferContent() {
                             {mostRecentReceiver && (
                                  <div 
                                     onClick={() => setSelectedReceiver(mostRecentReceiver)}
-                                    className={`relative border-2 rounded-xl p-3 flex flex-col justify-between cursor-pointer ${selectedReceiver?.iban === mostRecentReceiver.iban ? 'border-[#00bf63]' : 'border-gray-200'}`}
+                                    className={cn(
+                                        "relative border-2 rounded-xl p-3 flex flex-col justify-between cursor-pointer overflow-hidden",
+                                        selectedReceiver?.iban === mostRecentReceiver.iban ? 'border-[#00bf63]' : 'border-gray-200'
+                                    )}
                                 >
                                     <div>
-                                        <p className="font-bold text-sm pr-6">{mostRecentReceiver.name}</p>
+                                        <p className="font-bold text-sm pr-6 truncate">{mostRecentReceiver.name}</p>
                                         <p className="text-xs text-muted-foreground mt-1 truncate">{mostRecentReceiver.bankName}</p>
-                                        <p className="text-xs text-muted-foreground">IBAN: {mostRecentReceiver.iban}</p>
+                                        <p className="text-xs text-muted-foreground truncate">IBAN: {mostRecentReceiver.iban}</p>
                                     </div>
                                     <AlertDialog>
                                         <AlertDialogTrigger asChild>
