@@ -26,13 +26,13 @@ export default function LoginPage() {
           </Button>
         </header>
 
-       <div className="flex flex-col flex-grow w-full max-w-sm mx-auto">
+       <div className="flex flex-col flex-grow w-full max-w-sm mx-auto px-4">
         <div className="text-center pt-8">
             <h1 className="text-2xl font-semibold text-white">Welcome to</h1>
             <h2 className="text-5xl font-bold text-white my-4">eZeePay</h2>
         </div>
 
-        <div className="flex-grow flex flex-col items-center justify-center p-4">
+        <div className="flex flex-col items-center justify-start pt-16 p-4">
           <p className="text-sm text-gray-300 mb-4">Enter your registered mobile number</p>
           
           <div className="w-full flex items-center gap-2 mb-4 max-w-xs">
