@@ -93,38 +93,55 @@ export default function DashboardPage() {
   const [isCardActivated, setIsCardActivated] = useState(false);
   
   useEffect(() => {
-    const cardStatus = sessionStorage.getItem('cardStatus');
-    if (cardStatus) {
-        const { locked, ordered, activated } = JSON.parse(cardStatus);
-        setIsCardLocked(locked);
-        setIsCardOrdered(ordered);
-        setIsCardActivated(activated);
-    }
-    
-    // Set initial balances if not already in session storage
-    const storedAccountBalance = sessionStorage.getItem('accountBalance');
-    if (storedAccountBalance) {
-        setAccountBalance(parseFloat(storedAccountBalance));
-    } else {
+    // This will run only once when the component mounts
+    const sessionInitialized = sessionStorage.getItem('sessionInitialized');
+
+    if (!sessionInitialized) {
+        // Clear all session storage to reset the state
+        sessionStorage.clear();
+        
+        // Set initial balance
         const initialAccountBalance = 1200.00;
         setAccountBalance(initialAccountBalance);
         sessionStorage.setItem('accountBalance', String(initialAccountBalance));
-    }
 
-    const storedSavingsBalance = sessionStorage.getItem('savingsBalance');
-    if (storedSavingsBalance) {
-      setSavingsBalance(parseFloat(storedSavingsBalance));
-    } else {
-      sessionStorage.setItem('savingsBalance', String(savingsBalance));
-    }
+        // Set initial savings balance
+        const initialSavingsBalance = 950;
+        setSavingsBalance(initialSavingsBalance);
+        sessionStorage.setItem('savingsBalance', String(initialSavingsBalance));
 
-    const storedTransactions = sessionStorage.getItem('transactions');
-    if (storedTransactions) {
-      setTransactions(JSON.parse(storedTransactions));
+        // Set default transactions
+        setTransactions(defaultTransactions);
+        sessionStorage.setItem('transactions', JSON.stringify(defaultTransactions));
+
+        // Mark session as initialized
+        sessionStorage.setItem('sessionInitialized', 'true');
     } else {
-      setTransactions(defaultTransactions);
-      sessionStorage.setItem('transactions', JSON.stringify(defaultTransactions));
+        // If session is already initialized, just load data from sessionStorage
+        const cardStatus = sessionStorage.getItem('cardStatus');
+        if (cardStatus) {
+            const { locked, ordered, activated } = JSON.parse(cardStatus);
+            setIsCardLocked(locked);
+            setIsCardOrdered(ordered);
+            setIsCardActivated(activated);
+        }
+
+        const storedAccountBalance = sessionStorage.getItem('accountBalance');
+        if (storedAccountBalance) {
+            setAccountBalance(parseFloat(storedAccountBalance));
+        }
+
+        const storedSavingsBalance = sessionStorage.getItem('savingsBalance');
+        if (storedSavingsBalance) {
+            setSavingsBalance(parseFloat(storedSavingsBalance));
+        }
+
+        const storedTransactions = sessionStorage.getItem('transactions');
+        if (storedTransactions) {
+            setTransactions(JSON.parse(storedTransactions));
+        }
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const updateBalances = (newAccountBalance: number, newSavingsBalance: number) => {
