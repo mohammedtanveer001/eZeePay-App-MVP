@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { BottomNavBar } from '@/components/bottom-nav-bar';
+import { useRouter } from 'next/navigation';
 
 const UaeFlagIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="28" height="21" viewBox="0 0 4 3" className="rounded-sm">
@@ -32,13 +33,28 @@ const TRANSACTION_FEE = 15; // AED
 const MIN_SEND_AMOUNT_AED = 10;
 
 type DeliveryMethod = 'bank' | 'upi' | 'cash';
+type Beneficiary = {
+    name: string;
+    details: string;
+    type: DeliveryMethod;
+};
+
+const beneficiaries: Beneficiary[] = [
+    { name: 'Mohammed Tanveer', details: 'SBI A/c # 20155798945', type: 'bank' },
+    { name: 'Mohammed Tanveer', details: 'mohammedtanveer005@ybl', type: 'upi'},
+];
+
 
 export default function InternationalTransferPage() {
     const [sendAmount, setSendAmount] = useState('1000.00');
     const [receiveAmount, setReceiveAmount] = useState('24500.00');
     const [sendAmountError, setSendAmountError] = useState('');
     const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>('bank');
+    const [selectedBeneficiary, setSelectedBeneficiary] = useState<Beneficiary | null>(beneficiaries[0]);
+
     const { toast } = useToast();
+    const router = useRouter();
+
 
     const formatAmount = (num: number) => {
         if (isNaN(num) || num < 0) return '0.00';
@@ -99,7 +115,7 @@ export default function InternationalTransferPage() {
         }
     };
 
-    const getContinueLink = () => {
+    const getAddReceiverLink = () => {
         switch (deliveryMethod) {
             case 'bank':
                 return '/dashboard/international-transfer/add-bank-details';
@@ -111,15 +127,40 @@ export default function InternationalTransferPage() {
                 return '#';
         }
     }
+
+    const handleSendMoney = () => {
+        if (!selectedBeneficiary) {
+            toast({
+                variant: 'destructive',
+                title: "No Receiver Selected",
+                description: "Please select or add a receiver to proceed.",
+            });
+            return;
+        }
+
+        const params = new URLSearchParams({
+            sendAmount,
+            receiveAmount,
+            exchangeRate: EXCHANGE_RATE.toString(),
+            fee: TRANSACTION_FEE.toString(),
+            beneficiaryName: selectedBeneficiary.name,
+            beneficiaryDetails: selectedBeneficiary.details,
+            deliveryMethod: selectedBeneficiary.type,
+        });
+
+        router.push(`/dashboard/international-transfer/confirmation?${params.toString()}`);
+    }
     
     const renderAddReceiver = () => (
-        <div className="border border-dashed rounded-xl p-3 flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-gray-50">
+        <Link href={getAddReceiverLink()} className="border border-dashed rounded-xl p-3 flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-gray-50">
             <div className="bg-gray-200 rounded-full p-1">
                 <Plus className="h-5 w-5 text-gray-600" />
             </div>
             <p className="text-sm font-semibold text-center text-gray-600">Add Receiver</p>
-        </div>
+        </Link>
     );
+
+    const filteredBeneficiaries = beneficiaries.filter(b => b.type === deliveryMethod);
 
     return (
         <main className="flex justify-center bg-gray-100">
@@ -137,7 +178,10 @@ export default function InternationalTransferPage() {
                 
                 <div className="flex flex-col flex-grow p-4 space-y-2">
                      {/* Delivery Method Tabs */}
-                     <Tabs value={deliveryMethod} onValueChange={(value) => setDeliveryMethod(value as DeliveryMethod)} className="w-full">
+                     <Tabs value={deliveryMethod} onValueChange={(value) => {
+                        setDeliveryMethod(value as DeliveryMethod);
+                        setSelectedBeneficiary(null);
+                     }} className="w-full">
                         <TabsList className="grid w-full grid-cols-3 bg-gray-200">
                             <TabsTrigger value="bank" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white rounded-md">Bank transfer</TabsTrigger>
                             <TabsTrigger value="upi" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white rounded-md">UPI</TabsTrigger>
@@ -201,53 +245,39 @@ export default function InternationalTransferPage() {
                             placeholder="0.00"
                         />
                     </div>
-
-                    {deliveryMethod === 'bank' && (
-                        <div className="space-y-2 pt-2">
-                            <h2 className="text-md font-bold text-gray-800">Choose Receiver</h2>
-                            <div className="grid grid-cols-2 gap-2">
-                                <div className="border-2 border-[#00bf63] rounded-xl p-3 flex flex-col justify-between cursor-pointer">
-                                    <div>
-                                        <p className="font-bold text-sm">Mohammed Tanveer</p>
-                                        <p className="text-xs text-muted-foreground mt-1">SBI A/c # 20155798945</p>
-                                        <p className="text-xs text-muted-foreground">IFSC - SBIN0015643</p>
-                                    </div>
-                                </div>
-                                {renderAddReceiver()}
-                            </div>
-                        </div>
-                    )}
-
-                    {deliveryMethod === 'upi' && (
-                        <div className="space-y-2 pt-2">
-                            <h2 className="text-md font-bold text-gray-800">Choose Receiver</h2>
-                            <div className="grid grid-cols-2 gap-2">
-                                 <div className="border-2 border-[#00bf63] rounded-xl p-3 flex flex-col justify-between cursor-pointer">
-                                    <div>
-                                        <p className="font-bold text-sm">Mohammed Tanveer</p>
-                                        <p className="text-xs text-muted-foreground mt-1 truncate">mohammedtanveer005@ybl</p>
-                                    </div>
-                                </div>
-                                {renderAddReceiver()}
-                            </div>
-                        </div>
-                    )}
                     
-                    {deliveryMethod === 'cash' && (
-                        <div className="space-y-2 pt-2">
-                            <h2 className="text-md font-bold text-gray-800">Choose Receiver</h2>
-                            <div className="grid grid-cols-2 gap-2">
-                                {renderAddReceiver()}
-                            </div>
+                    <div className="space-y-2 pt-2">
+                        <h2 className="text-md font-bold text-gray-800">Choose Receiver</h2>
+                        <div className="grid grid-cols-2 gap-2">
+                            {filteredBeneficiaries.map((beneficiary) => (
+                                <div 
+                                    key={beneficiary.details}
+                                    onClick={() => setSelectedBeneficiary(beneficiary)}
+                                    className={`border-2 rounded-xl p-3 flex flex-col justify-between cursor-pointer ${selectedBeneficiary?.details === beneficiary.details ? 'border-[#00bf63]' : 'border-gray-200'}`}
+                                >
+                                    <div>
+                                        <p className="font-bold text-sm">{beneficiary.name}</p>
+                                        <p className="text-xs text-muted-foreground mt-1 truncate">{beneficiary.details}</p>
+                                        {beneficiary.type === 'bank' && <p className="text-xs text-muted-foreground">IFSC - SBIN0015643</p>}
+                                    </div>
+                                </div>
+                            ))}
+                             {deliveryMethod === 'cash' ? (
+                                <div className="col-span-2">
+                                    {renderAddReceiver()}
+                                </div>
+                            ) : (
+                                renderAddReceiver()
+                            )}
                         </div>
-                    )}
+                    </div>
                     
                     <div className="pt-4 text-center mt-auto pb-20">
-                        <Button asChild size="lg" className="w-full bg-[#00bf63] text-white text-lg font-bold hover:bg-[#00bf63]/90 h-12">
-                            <Link href={getContinueLink()} className="flex items-center justify-center">
+                        <Button onClick={handleSendMoney} size="lg" className="w-full bg-[#00bf63] text-white text-lg font-bold hover:bg-[#00bf63]/90 h-12">
+                            <div className="flex items-center justify-center">
                                 Send money
                                 <Rocket className="ml-2 h-5 w-5" />
-                            </Link>
+                            </div>
                         </Button>
                         <p className="text-xs text-muted-foreground mt-2 flex items-center justify-center">
                             Powered by 
