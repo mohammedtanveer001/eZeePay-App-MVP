@@ -26,16 +26,16 @@ export default function LoginPage() {
           </Button>
         </header>
 
-       <div className="flex flex-col flex-grow w-full max-w-sm mx-auto px-4">
-        <div className="text-center pt-8">
+       <div className="flex flex-col flex-grow w-full max-w-sm mx-auto px-4 pt-8">
+        <div className="text-center">
             <h1 className="text-2xl font-semibold text-white">Welcome to</h1>
             <h2 className="text-5xl font-bold text-white my-4">eZeePay</h2>
         </div>
 
-        <div className="flex flex-col items-center justify-start pt-16 p-4">
-          <p className="text-sm text-gray-300 mb-4">Enter your registered mobile number</p>
+        <div className="flex flex-col items-center justify-start pt-16 p-4 space-y-4">
+          <p className="text-sm text-gray-300">Enter your registered mobile number</p>
           
-          <div className="w-full flex items-center gap-2 mb-4 max-w-xs">
+          <div className="w-full flex items-center gap-2 max-w-xs">
               <Button variant="outline" className="bg-white text-[#0e1a64] h-12 w-32 flex items-center justify-between">
                 <UaeFlagIcon />
                 <span>+971</span>
@@ -48,7 +48,7 @@ export default function LoginPage() {
               />
           </div>
 
-          <p className="text-sm text-white">
+          <p className="text-sm text-white pt-2">
             New User?{' '}
             <Link href="/register" className="font-semibold text-[#00bf63] underline">
               Register Now
@@ -57,7 +57,7 @@ export default function LoginPage() {
         </div>
        </div>
 
-      <div className="w-full max-w-sm p-4 pb-8 mx-auto mt-auto">
+      <div className="w-full max-w-sm p-6 mx-auto mt-auto">
         <Button size="lg" className="w-full bg-[#fcd739] text-[#0e1a64] text-lg font-bold hover:bg-[#fcd739]/90">
           Continue
           <ArrowRight className="ml-2 h-5 w-5" />
