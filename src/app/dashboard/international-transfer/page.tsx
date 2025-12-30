@@ -1,18 +1,12 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
-import { ChevronLeft, Landmark, Banknote, Users } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select"
 import { useToast } from '@/hooks/use-toast';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const UaeFlagIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="24" viewBox="0 0 4 3" className="rounded-sm">
@@ -36,11 +30,13 @@ const EXCHANGE_RATE = 24.5;
 const TRANSACTION_FEE = 15; // AED
 const MIN_SEND_AMOUNT_AED = 10;
 
+type DeliveryMethod = 'bank' | 'upi' | 'cash';
+
 export default function InternationalTransferPage() {
     const [sendAmount, setSendAmount] = useState('1000.00');
     const [receiveAmount, setReceiveAmount] = useState('24500.00');
-    const [lastEdited, setLastEdited] = useState<'send' | 'receive'>('send');
     const [sendAmountError, setSendAmountError] = useState('');
+    const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>('bank');
     const { toast } = useToast();
 
     const formatAmount = (num: number) => {
@@ -50,11 +46,10 @@ export default function InternationalTransferPage() {
     
     const handleSendAmountChange = (value: string) => {
         setSendAmount(value);
-        setLastEdited('send');
 
         const amount = parseFloat(value);
 
-        if (amount < MIN_SEND_AMOUNT_AED) {
+        if (value && amount < MIN_SEND_AMOUNT_AED) {
             setSendAmountError(`Minimum amount to send is AED ${MIN_SEND_AMOUNT_AED}.`);
         } else {
             setSendAmountError('');
@@ -70,8 +65,7 @@ export default function InternationalTransferPage() {
 
     const handleReceiveAmountChange = (value: string) => {
         setReceiveAmount(value);
-        setLastEdited('receive');
-
+        
         const amount = parseFloat(value);
         if (!isNaN(amount) && amount > 0) {
             const newSendAmount = amount / EXCHANGE_RATE;
@@ -91,14 +85,31 @@ export default function InternationalTransferPage() {
             const sendValue = parseFloat(sendAmount);
             if (!isNaN(sendValue)) {
                 handleSendAmountChange(formatAmount(sendValue));
+            } else if (sendAmount === '') {
+                handleSendAmountChange('0.00');
             }
         } else { // field === 'receive'
             const receiveValue = parseFloat(receiveAmount);
             if (!isNaN(receiveValue)){
                  handleReceiveAmountChange(formatAmount(receiveValue));
+            } else if (receiveAmount === '') {
+                 handleReceiveAmountChange('0.00');
             }
         }
     };
+
+    const getContinueLink = () => {
+        switch (deliveryMethod) {
+            case 'bank':
+                return '/dashboard/international-transfer/add-bank-details';
+            case 'upi':
+                return '/dashboard/international-transfer/upi-details';
+            case 'cash':
+                return '/dashboard/international-transfer/cash-pickup-details';
+            default:
+                return '#';
+        }
+    }
 
     return (
         <main className="flex justify-center bg-gray-100">
@@ -115,6 +126,16 @@ export default function InternationalTransferPage() {
                 </header>
                 
                 <div className="flex-grow p-6 space-y-4">
+                     {/* Delivery Method Tabs */}
+                     <Tabs value={deliveryMethod} onValueChange={(value) => setDeliveryMethod(value as DeliveryMethod)} className="w-full">
+                        <TabsList className="grid w-full grid-cols-3">
+                            <TabsTrigger value="bank">Bank transfer</TabsTrigger>
+                            <TabsTrigger value="upi">UPI</TabsTrigger>
+                            <TabsTrigger value="cash">Cash pickup</TabsTrigger>
+                        </TabsList>
+                    </Tabs>
+
+
                     {/* Send Box */}
                     <div className="border rounded-xl p-4 space-y-2">
                         <div className="flex justify-between items-center">
@@ -133,19 +154,19 @@ export default function InternationalTransferPage() {
                             className="text-3xl font-bold h-14 text-right border-none focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner"
                             placeholder="0.00"
                         />
-                         {sendAmountError && <p className="text-red-500 text-xs">{sendAmountError}</p>}
+                         {sendAmountError && <p className="text-red-500 text-xs mt-1">{sendAmountError}</p>}
                     </div>
 
                     {/* Conversion Details */}
-                    <div className="relative flex justify-center my-4">
-                        <div className="absolute left-0 top-0 bottom-0 w-px bg-gray-300 ml-4"></div>
-                        <div className="space-y-4 text-left text-sm relative pl-8">
+                    <div className="relative flex my-4 h-10 items-center">
+                        <div className="absolute left-4 top-0 bottom-0 w-px bg-gray-300"></div>
+                        <div className="space-y-2 text-left text-sm relative pl-8">
                            <div className="flex items-center">
-                               <div className="absolute left-[7px] w-2 h-2 rounded-full bg-blue-500"></div>
+                               <div className="absolute left-[11.5px] w-2 h-2 rounded-full bg-blue-500"></div>
                                <p className="text-muted-foreground ml-2">1 AED = {EXCHANGE_RATE.toFixed(2)} INR</p>
                            </div>
                            <div className="flex items-center">
-                               <div className="absolute left-[7px] w-2 h-2 rounded-full bg-red-500"></div>
+                               <div className="absolute left-[11.5px] w-2 h-2 rounded-full bg-red-500"></div>
                                <p className="text-muted-foreground ml-2">Fee: {TRANSACTION_FEE.toFixed(2)} AED</p>
                            </div>
                         </div>
@@ -170,42 +191,13 @@ export default function InternationalTransferPage() {
                             placeholder="0.00"
                         />
                     </div>
-
-                    {/* Delivery Method */}
-                    <div className="space-y-2 pt-4">
-                        <label className="text-sm font-medium text-muted-foreground">How would you like to send?</label>
-                        <Select defaultValue="bank">
-                            <SelectTrigger className="w-full h-14 text-base">
-                                <SelectValue placeholder="Select a delivery method" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="bank">
-                                    <div className="flex items-center gap-3">
-                                        <Landmark className="h-5 w-5 text-muted-foreground" />
-                                        <span>Bank Transfer</span>
-                                    </div>
-                                </SelectItem>
-                                <SelectItem value="upi">
-                                    <div className="flex items-center gap-3">
-                                        <Banknote className="h-5 w-5 text-muted-foreground" />
-                                        <span>UPI</span>
-                                    </div>
-                                </SelectItem>
-                                <SelectItem value="cash">
-                                    <div className="flex items-center gap-3">
-                                        <Users className="h-5 w-5 text-muted-foreground" />
-                                        <span>Cash Pickup</span>
-                                    </div>
-                                </SelectItem>
-                            </SelectContent>
-                        </Select>
-                    </div>
-
                 </div>
 
                 <div className="p-6 mt-auto">
-                    <Button size="lg" className="w-full bg-[#00bf63] text-white text-lg font-bold hover:bg-[#00bf63]/90 h-12">
-                        Continue
+                    <Button asChild size="lg" className="w-full bg-[#00bf63] text-white text-lg font-bold hover:bg-[#00bf63]/90 h-12">
+                        <Link href={getContinueLink()}>
+                            Continue
+                        </Link>
                     </Button>
                 </div>
             </div>
