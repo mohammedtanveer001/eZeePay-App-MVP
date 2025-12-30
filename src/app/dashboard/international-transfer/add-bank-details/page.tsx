@@ -218,10 +218,8 @@ export default function AddBankDetailsPage() {
                                 id="fullName" 
                                 placeholder="Enter full name" 
                                 value={fullName} 
-                                onChange={(e) => {
-                                    setFullName(e.target.value);
-                                    if(fullNameError) validateFullName(e.target.value);
-                                }}
+                                onChange={(e) => setFullName(e.target.value)}
+                                onBlur={(e) => validateFullName(e.target.value)}
                             />
                             {fullNameError && <p className="text-red-500 text-xs mt-1">{fullNameError}</p>}
                         </div>
