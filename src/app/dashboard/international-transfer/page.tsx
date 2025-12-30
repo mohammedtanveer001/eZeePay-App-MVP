@@ -90,7 +90,7 @@ export default function InternationalTransferPage() {
                     {/* Conversion Details */}
                     <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
                         <AccordionItem value="item-1" className="border-b-0">
-                            <div className="relative my-[-1rem]">
+                            <div className="relative my-[-1.5rem]">
                                 <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gray-300"></div>
                                 <div className="relative flex justify-center">
                                     <AccordionTrigger className="text-sm py-2 hover:no-underline justify-center gap-2 bg-white px-2">
@@ -99,8 +99,8 @@ export default function InternationalTransferPage() {
                                     </AccordionTrigger>
                                 </div>
                             </div>
-                            <AccordionContent>
-                                <div className="relative flex items-center justify-center h-20 -my-4">
+                            <AccordionContent className="pt-2">
+                                <div className="relative flex items-center justify-center h-16">
                                     <div className="w-px h-full bg-gray-300 absolute left-1/2 -translate-x-1/2" />
                                     <div className="absolute left-0 w-full flex flex-col justify-around h-full pl-[calc(50%-0.5rem)]">
                                         <div className="flex items-center">
