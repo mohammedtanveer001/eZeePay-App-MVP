@@ -22,6 +22,7 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
   } from "@/components/ui/alert-dialog";
+import { cn } from '@/lib/utils';
 
 type Step = 'ifsc' | 'details' | 'purpose';
 
@@ -55,6 +56,8 @@ const IndiaFlagIcon = () => (
 export default function AddBankDetailsPage() {
     const [step, setStep] = useState<Step>('ifsc');
     const [ifscCode, setIfscCode] = useState('');
+    const [fullName, setFullName] = useState('');
+    const [fullNameError, setFullNameError] = useState('');
     const [selectedBank, setSelectedBank] = useState<BankName | ''>('');
     const [selectedBranch, setSelectedBranch] = useState('');
     const [foundIfsc, setFoundIfsc] = useState('');
@@ -65,6 +68,17 @@ export default function AddBankDetailsPage() {
         ifsc: 33,
         details: 66,
         purpose: 100,
+    };
+
+    const validateFullName = (name: string): boolean => {
+        const trimmedName = name.trim();
+        const isValid = trimmedName.includes(' ') && trimmedName.split(' ').filter(n => n).length >= 2;
+        if (!isValid) {
+            setFullNameError('Please enter a valid full name with a space between first and last name.');
+        } else {
+            setFullNameError('');
+        }
+        return isValid;
     };
     
     const handleNext = () => {
@@ -79,7 +93,11 @@ export default function AddBankDetailsPage() {
                 })
             }
         }
-        else if (step === 'details') setStep('purpose');
+        else if (step === 'details') {
+            if(validateFullName(fullName)) {
+                setStep('purpose');
+            }
+        }
     };
 
     const handlePrevious = () => {
@@ -180,7 +198,7 @@ export default function AddBankDetailsPage() {
                 );
             case 'details':
                 return (
-                    <div className="space-y-4">
+                    <div className="space-y-3">
                         <div className="space-y-2">
                             <Label htmlFor="relationship">Relationship</Label>
                              <Select>
@@ -196,7 +214,16 @@ export default function AddBankDetailsPage() {
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="fullName">Receiver's Full Name</Label>
-                            <Input id="fullName" placeholder="Enter full name" />
+                            <Input 
+                                id="fullName" 
+                                placeholder="Enter full name" 
+                                value={fullName} 
+                                onChange={(e) => {
+                                    setFullName(e.target.value);
+                                    if(fullNameError) validateFullName(e.target.value);
+                                }}
+                            />
+                            {fullNameError && <p className="text-red-500 text-xs mt-1">{fullNameError}</p>}
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="mobile">Receiver's Mobile Number</Label>
@@ -214,7 +241,7 @@ export default function AddBankDetailsPage() {
                         </div>
                         <div className="space-y-2">
                             <Label>IFSC Code</Label>
-                            <div className="p-3 bg-gray-100 rounded-md text-left font-mono font-bold">
+                            <div className="p-3 bg-gray-100 rounded-md text-left font-mono font-bold text-sm">
                                 {ifscCode}
                             </div>
                         </div>
@@ -276,7 +303,7 @@ export default function AddBankDetailsPage() {
                     </h1>
                 </header>
                 
-                <div className="flex-grow p-6">
+                <div className={cn("flex-grow p-4", step !== 'details' && "p-6")}>
                     <Card>
                         <CardHeader>
                             <CardTitle>New Bank Receiver</CardTitle>
