@@ -2,9 +2,22 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, ChevronDown, ChevronRight, Landmark, Banknote, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import {
+    Accordion,
+    AccordionContent,
+    AccordionItem,
+    AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select"
 
 const UaeFlagIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="24" viewBox="0 0 4 3" className="rounded-sm">
@@ -75,19 +88,29 @@ export default function InternationalTransferPage() {
                     </div>
 
                     {/* Conversion Details */}
-                    <div className="relative flex items-center justify-center h-20">
-                      <div className="w-px h-full bg-gray-300 absolute" />
-                      <div className="absolute left-0 w-full flex flex-col justify-around h-full">
-                          <div className="flex items-center">
-                              <div className="w-2 h-2 bg-blue-500 rounded-full z-10"></div>
-                              <p className="text-xs text-muted-foreground ml-3">1 AED = {EXCHANGE_RATE.toFixed(2)} INR</p>
-                          </div>
-                          <div className="flex items-center">
-                              <div className="w-2 h-2 bg-red-500 rounded-full z-10"></div>
-                              <p className="text-xs text-muted-foreground ml-3">Fee: {TRANSACTION_FEE.toFixed(2)} AED</p>
-                          </div>
-                      </div>
-                    </div>
+                    <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
+                        <AccordionItem value="item-1" className="border-b-0">
+                            <AccordionTrigger className="text-sm py-2 hover:no-underline justify-center gap-2">
+                                <span className="text-muted-foreground">Transaction Details</span>
+                                <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 text-muted-foreground" />
+                            </AccordionTrigger>
+                            <AccordionContent>
+                                <div className="relative flex items-center justify-center h-20">
+                                    <div className="w-px h-full bg-gray-300 absolute" />
+                                    <div className="absolute left-0 w-full flex flex-col justify-around h-full">
+                                        <div className="flex items-center">
+                                            <div className="w-2 h-2 bg-blue-500 rounded-full z-10"></div>
+                                            <p className="text-xs text-muted-foreground ml-3">1 AED = {EXCHANGE_RATE.toFixed(2)} INR</p>
+                                        </div>
+                                        <div className="flex items-center">
+                                            <div className="w-2 h-2 bg-red-500 rounded-full z-10"></div>
+                                            <p className="text-xs text-muted-foreground ml-3">Fee: {TRANSACTION_FEE.toFixed(2)} AED</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </AccordionContent>
+                        </AccordionItem>
+                    </Accordion>
                     
                     {/* Receive Box */}
                     <div className="border rounded-xl p-4 space-y-2">
@@ -102,6 +125,37 @@ export default function InternationalTransferPage() {
                           {receiveAmount}
                         </div>
                     </div>
+
+                    {/* Delivery Method */}
+                    <div className="space-y-2 pt-4">
+                        <label className="text-sm font-medium text-muted-foreground">How would you like to send?</label>
+                        <Select defaultValue="bank">
+                            <SelectTrigger className="w-full h-14 text-base">
+                                <SelectValue placeholder="Select a delivery method" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="bank">
+                                    <div className="flex items-center gap-3">
+                                        <Landmark className="h-5 w-5 text-muted-foreground" />
+                                        <span>Bank Transfer</span>
+                                    </div>
+                                </SelectItem>
+                                <SelectItem value="upi">
+                                    <div className="flex items-center gap-3">
+                                        <Banknote className="h-5 w-5 text-muted-foreground" />
+                                        <span>UPI</span>
+                                    </div>
+                                </SelectItem>
+                                <SelectItem value="cash">
+                                    <div className="flex items-center gap-3">
+                                        <Users className="h-5 w-5 text-muted-foreground" />
+                                        <span>Cash Pickup</span>
+                                    </div>
+                                </SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+
                 </div>
 
                 <div className="p-6 mt-auto">
