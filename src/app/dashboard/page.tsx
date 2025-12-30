@@ -192,7 +192,7 @@ export default function DashboardPage() {
               <div>
                   <div className="flex items-center gap-2">
                       <p className="font-semibold">Send money to India</p>
-                      <Badge className="bg-primary text-primary-foreground hover:bg-primary/90">Best Rate</Badge>
+                      <Badge className="bg-primary text-[#0e1a64] hover:bg-primary/90">Best Rate</Badge>
                   </div>
                   <div className="flex items-center gap-2 mt-1">
                       <UaeFlagIcon />
@@ -320,5 +320,3 @@ export default function DashboardPage() {
     </main>
   );
 }
-
-    
