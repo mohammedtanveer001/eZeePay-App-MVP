@@ -1,9 +1,12 @@
+'use client';
 
 import { ArrowRightLeft, Briefcase, FileText, MessageCircle, Smartphone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Send } from 'lucide-react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
 
 const transactions = [
   { icon: 'Send', description: 'Sent to John Doe', amount: '- AED 250.00', time: '10:45 AM' },
@@ -53,21 +56,29 @@ export default function DashboardPage() {
               </Button>
             </header>
 
-            {/* Balance Cards */}
-            <div className="flex flex-col gap-4">
-                <Card className="bg-white text-[#0e1a64] shadow-lg rounded-xl">
+            {/* Balance Tabs */}
+            <Tabs defaultValue="account" className="w-full">
+              <TabsList className="grid w-full grid-cols-2 bg-blue-900/50">
+                <TabsTrigger value="account">Account</TabsTrigger>
+                <TabsTrigger value="savings">Savings</TabsTrigger>
+              </TabsList>
+              <TabsContent value="account">
+                <Card className="bg-white text-[#0e1a64] shadow-lg rounded-xl mt-4">
                     <CardContent className="p-4">
                     <p className="text-sm opacity-80">Account balance</p>
                     <p className="text-2xl font-bold">AED 1,200</p>
                     </CardContent>
                 </Card>
-                <Card className="bg-white text-[#0e1a64] shadow-lg rounded-xl">
+              </TabsContent>
+              <TabsContent value="savings">
+                <Card className="bg-white text-[#0e1a64] shadow-lg rounded-xl mt-4">
                     <CardContent className="p-4">
                     <p className="text-sm opacity-80">Savings balance</p>
                     <p className="text-2xl font-bold">AED 950</p>
                     </CardContent>
                 </Card>
-            </div>
+              </TabsContent>
+            </Tabs>
         </div>
 
         {/* Live Rate */}
