@@ -5,26 +5,26 @@ import { ArrowDownCircle, ArrowRightLeft, Briefcase, ChevronLeft, CreditCard, Fi
 import { Button } from '@/components/ui/button';
 
 const transactions = [
-    { icon: 'SalaryReceived', description: 'Salary Received', amount: '+ AED 5000.00', time: '01 Jul 2024' },
-    { icon: 'MTU', description: 'Etisalat Mobile Top-up (Fee: AED 1.00)', amount: '- AED 101.00', time: '02 Jul 2024' },
-    { icon: 'P2PSend', description: 'eZ to eZ Sent to Ahmed', amount: '- AED 150.00', time: '03 Jul 2024' },
-    { icon: 'OnlineTransaction', description: 'Amazon.ae Purchase', amount: '- AED 350.00', time: '04 Jul 2024' },
-    { icon: 'P2PReceive', description: 'eZ to eZ Received from Fatima', amount: '+ AED 200.00', time: '05 Jul 2024' },
-    { icon: 'MoneyTransfer', description: 'International Transfer to India (Fee: AED 15.00)', amount: '- AED 1015.00', time: '06 Jul 2024' },
-    { icon: 'SalaryAdvance', description: 'Salary Advance Taken (Fee: AED 50.00)', amount: '+ AED 500.00', time: '07 Jul 2024' },
-    { icon: 'CardTransaction', description: 'Carrefour Hypermarket', amount: '- AED 275.50', time: '08 Jul 2024' },
-    { icon: 'ILOE', description: 'ILOE Insurance Purchase', amount: '- AED 5.00', time: '09 Jul 2024' },
-    { icon: 'DeclineFee', description: 'ATM Cash Withdrawal Decline Fee', amount: '- AED 2.10', time: '10 Jul 2024' },
-    { icon: 'SubscriptionFee', description: 'Monthly Subscription Fee', amount: '- AED 5.25', time: '11 Jul 2024' },
-    { icon: 'P2PReceive', description: 'eZ to eZ Received from Omar', amount: '+ AED 50.00', time: '12 Jul 2024' },
-    { icon: 'MTU', description: 'Du Mobile Top-up (Fee: AED 1.00)', amount: '- AED 26.00', time: '13 Jul 2024' },
-    { icon: 'OnlineTransaction', description: 'Noon.com Purchase', amount: '- AED 120.75', time: '14 Jul 2024' },
-    { icon: 'MoneyTransfer', description: 'International Transfer to Pakistan (Fee: AED 15.00)', amount: '- AED 515.00', time: '15 Jul 2024' },
-    { icon: 'P2PSend', description: 'eZ to eZ Sent to Aisha', amount: '- AED 300.00', time: '16 Jul 2024' },
-    { icon: 'CardTransaction', description: 'Starbucks Coffee', amount: '- AED 25.00', time: '17 Jul 2024' },
-    { icon: 'DeclineFee', description: 'ATM Cash Withdrawal Decline Fee', amount: '- AED 2.10', time: '18 Jul 2024' },
-    { icon: 'P2PReceive', description: 'eZ to eZ Received from Yusuf', amount: '+ AED 100.00', time: '19 Jul 2024' },
-    { icon: 'OnlineTransaction', description: 'Talabat Order', amount: '- AED 85.00', time: '20 Jul 2024' },
+    { icon: 'SalaryReceived', description: 'Salary Received', subDescription: null, amount: '+ AED 5000.00', time: '01 Jul 2024' },
+    { icon: 'MTU', description: 'Etisalat Mobile Top-up', subDescription: 'Fee: AED 1.00', amount: '- AED 101.00', time: '02 Jul 2024' },
+    { icon: 'P2PSend', description: 'Sent to Ahmed', subDescription: 'eZ to eZ', amount: '- AED 150.00', time: '03 Jul 2024' },
+    { icon: 'OnlineTransaction', description: 'Amazon.ae Purchase', subDescription: null, amount: '- AED 350.00', time: '04 Jul 2024' },
+    { icon: 'P2PReceive', description: 'Received from Fatima', subDescription: 'eZ to eZ', amount: '+ AED 200.00', time: '05 Jul 2024' },
+    { icon: 'MoneyTransfer', description: 'International Transfer to India', subDescription: 'Fee: AED 15.00', amount: '- AED 1015.00', time: '06 Jul 2024' },
+    { icon: 'SalaryAdvance', description: 'Salary Advance Taken', subDescription: 'Fee: AED 50.00', amount: '+ AED 500.00', time: '07 Jul 2024' },
+    { icon: 'CardTransaction', description: 'Carrefour Hypermarket', subDescription: null, amount: '- AED 275.50', time: '08 Jul 2024' },
+    { icon: 'ILOE', description: 'ILOE Insurance Purchase', subDescription: null, amount: '- AED 5.00', time: '09 Jul 2024' },
+    { icon: 'DeclineFee', description: 'ATM Cash Withdrawal Decline Fee', subDescription: 'Fee: AED 2.10', amount: '- AED 2.10', time: '10 Jul 2024' },
+    { icon: 'SubscriptionFee', description: 'Monthly Subscription Fee', subDescription: null, amount: '- AED 5.25', time: '11 Jul 2024' },
+    { icon: 'P2PReceive', description: 'Received from Omar', subDescription: 'eZ to eZ', amount: '+ AED 50.00', time: '12 Jul 2024' },
+    { icon: 'MTU', description: 'Du Mobile Top-up', subDescription: 'Fee: AED 1.00', amount: '- AED 26.00', time: '13 Jul 2024' },
+    { icon: 'OnlineTransaction', description: 'Noon.com Purchase', subDescription: null, amount: '- AED 120.75', time: '14 Jul 2024' },
+    { icon: 'MoneyTransfer', description: 'International Transfer to Pakistan', subDescription: 'Fee: AED 15.00', amount: '- AED 515.00', time: '15 Jul 2024' },
+    { icon: 'P2PSend', description: 'Sent to Aisha', subDescription: 'eZ to eZ', amount: '- AED 300.00', time: '16 Jul 2024' },
+    { icon: 'CardTransaction', description: 'Starbucks Coffee', subDescription: null, amount: '- AED 25.00', time: '17 Jul 2024' },
+    { icon: 'DeclineFee', description: 'ATM Cash Withdrawal Decline Fee', subDescription: 'Fee: AED 2.10', amount: '- AED 2.10', time: '18 Jul 2024' },
+    { icon: 'P2PReceive', description: 'Received from Yusuf', subDescription: 'eZ to eZ', amount: '+ AED 100.00', time: '19 Jul 2024' },
+    { icon: 'OnlineTransaction', description: 'Talabat Order', subDescription: null, amount: '- AED 85.00', time: '20 Jul 2024' },
 ];
 
 const TransactionIcon = ({ icon }: { icon: string }) => {
@@ -81,6 +81,9 @@ export default function TransactionsPage() {
                                     </div>
                                     <div>
                                         <p className="font-semibold text-gray-700">{tx.description}</p>
+                                        {tx.subDescription && (
+                                            <p className="text-xs text-gray-500">{tx.subDescription}</p>
+                                        )}
                                         <p className="text-xs text-gray-500">{tx.time}</p>
                                     </div>
                                 </div>
