@@ -7,12 +7,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 
 export default function TransactionDetailPage({ params }: { params: { id: string } }) {
+    const { id } = params;
     const transaction = {
         amount: '- AED 101.00',
         description: 'Etisalat Mobile Top-up',
         status: 'Completed',
         date: '02 July 2024, 08:30 AM',
-        transactionId: `TXN${params.id}A9B8C7D6E5F4`,
+        transactionId: `TXN${id}A9B8C7D6E5F4`,
         from: 'Main Account (**** 1234)',
         to: '+971 50 123 4567',
         fee: 'AED 1.00',
