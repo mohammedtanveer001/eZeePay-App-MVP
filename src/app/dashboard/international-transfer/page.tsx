@@ -92,7 +92,7 @@ export default function InternationalTransferPage() {
                         <div className="absolute left-0 h-full w-20 flex justify-start">
                             <div className="w-px h-full bg-gray-300"/>
                         </div>
-                        <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
+                        <Accordion type="single" collapsible className="w-full">
                             <AccordionItem value="item-1" className="border-b-0">
                                 <div className="flex items-center gap-2 px-2 text-sm text-muted-foreground">
                                     <AccordionTrigger noChevron className="py-2 hover:no-underline [&[data-state=open]>svg]:rotate-180 w-auto p-0">
@@ -119,7 +119,7 @@ export default function InternationalTransferPage() {
                                 <span className="font-semibold">INR</span>
                             </div>
                         </div>
-                        <div className="text-3xl font-bold text-right h-14 flex items-center justify-end">
+                        <div className="text-3xl font-bold text-right h-14 flex items-center justify-end px-3">
                           {receiveAmount}
                         </div>
                     </div>
