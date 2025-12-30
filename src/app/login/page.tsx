@@ -27,7 +27,12 @@ export default function LoginPage() {
         </header>
 
        <div className="flex flex-col flex-grow w-full max-w-sm mx-auto px-4 pt-8 text-center">
-       <h1 className="text-6xl font-bold text-[#fcd739]" style={{ fontFamily: 'Inter, sans-serif' }}>eZeePay</h1>
+       <p className="text-xl text-white">Welcome to</p>
+       <h1 className="text-6xl font-bold text-[#fcd739]" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <span>e</span>
+          <span style={{ color: '#1400ff' }}>Z</span>
+          <span>eePay</span>
+        </h1>
         
         <div className="flex flex-col items-center justify-start pt-16 p-4 space-y-4">
           <p className="text-sm text-gray-300">Enter your registered mobile number</p>
