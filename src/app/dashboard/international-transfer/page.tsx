@@ -2,15 +2,9 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { ChevronLeft, ChevronDown, Landmark, Banknote, Users } from 'lucide-react';
+import { ChevronLeft, Landmark, Banknote, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@/components/ui/accordion";
 import {
     Select,
     SelectContent,
@@ -88,26 +82,12 @@ export default function InternationalTransferPage() {
                     </div>
 
                     {/* Conversion Details */}
-                    <div className="relative">
-                        <div className="absolute left-0 h-full w-20 flex justify-start">
-                            <div className="w-px h-full bg-gray-300"/>
+                    <div className="relative pl-8 my-4 h-8">
+                        <div className="absolute left-4 top-0 h-full w-px bg-gray-300"></div>
+                        <div className="space-y-1 text-left text-xs">
+                            <p className="text-muted-foreground">1 AED = {EXCHANGE_RATE.toFixed(2)} INR</p>
+                            <p className="text-muted-foreground">Fee: {TRANSACTION_FEE.toFixed(2)} AED</p>
                         </div>
-                        <Accordion type="single" collapsible className="w-full">
-                            <AccordionItem value="item-1" className="border-b-0">
-                                <AccordionTrigger className="py-2 hover:no-underline text-sm w-full justify-start gap-2 px-2">
-                                    <div className="flex items-center gap-2">
-                                      <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200" />
-                                      <span className="text-muted-foreground">Transaction Details</span>
-                                    </div>
-                                </AccordionTrigger>
-                                <AccordionContent>
-                                    <div className="space-y-2 text-left text-xs pl-8 pt-2">
-                                        <p className="text-muted-foreground">1 AED = {EXCHANGE_RATE.toFixed(2)} INR</p>
-                                        <p className="text-muted-foreground">Fee: {TRANSACTION_FEE.toFixed(2)} AED</p>
-                                    </div>
-                                </AccordionContent>
-                            </AccordionItem>
-                        </Accordion>
                     </div>
                     
                     {/* Receive Box */}
