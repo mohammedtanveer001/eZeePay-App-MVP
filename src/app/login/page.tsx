@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { EzeePayLogo } from '@/components/ezeepay-logo';
@@ -17,12 +17,20 @@ const UaeFlagIcon = () => (
 export default function LoginPage() {
 
   return (
-    <main className="flex flex-col items-center bg-[#0e1a64] text-white font-body flex-grow">
-       <div className="flex flex-col items-center justify-center text-center flex-grow w-full max-w-sm p-4">
+    <main className="flex justify-center bg-gray-200">
+      <div className="w-full max-w-sm min-h-screen bg-[#0e1a64] shadow-2xl flex flex-col">
+        <header className="flex justify-end p-4">
+          <Button variant="ghost" size="icon" asChild>
+            <Link href="/">
+              <X className="h-6 w-6 text-white" />
+            </Link>
+          </Button>
+        </header>
+       <div className="flex flex-col items-center justify-center text-center flex-grow w-full max-w-sm p-4 mx-auto">
         <div className="mb-8">
           <EzeePayLogo />
         </div>
-        <h1 className="text-2xl font-semibold mb-4">Welcome to eZeePay</h1>
+        <h1 className="text-2xl font-semibold mb-4 text-white">Welcome to eZeePay</h1>
         <p className="text-sm text-gray-300 mb-8">Enter registered mobile number</p>
         
         <div className="w-full flex items-center gap-2 mb-4">
@@ -38,7 +46,7 @@ export default function LoginPage() {
             />
         </div>
 
-        <p className="text-sm">
+        <p className="text-sm text-white">
           New User?{' '}
           <Link href="/register" className="font-semibold text-[#00bf63] underline">
             Register Now
@@ -46,11 +54,12 @@ export default function LoginPage() {
         </p>
       </div>
 
-      <div className="w-full max-w-sm p-4 pb-8">
+      <div className="w-full max-w-sm p-4 pb-8 mx-auto">
         <Button className="w-full h-12 bg-[#fcd739] text-[#0e1a64] text-lg font-bold hover:bg-[#fcd739]/90">
           Continue
           <ArrowRight className="ml-2 h-5 w-5" />
         </Button>
+      </div>
       </div>
     </main>
   );
