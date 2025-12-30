@@ -220,7 +220,7 @@ export default function DashboardPage() {
               <div className="bg-accent text-foreground rounded-xl p-4 flex items-center justify-between cursor-pointer">
                   <div>
                       <div className="flex items-center gap-2">
-                          <p className="font-semibold">International transfer</p>
+                          <p className="font-semibold">Send money to India</p>
                           <Badge className="bg-[#00bf63] text-[#0e1a64] hover:bg-[#00bf63]/90">Best Rate</Badge>
                       </div>
                       <div className="flex items-center gap-2 mt-1">
