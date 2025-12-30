@@ -1,3 +1,4 @@
+
 import { ArrowRightLeft, Briefcase, FileText, MessageCircle, Smartphone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -54,13 +55,13 @@ export default function DashboardPage() {
 
             {/* Balance Cards */}
             <div className="flex flex-col gap-4">
-                <Card className="bg-blue-900/80 text-white shadow-lg rounded-xl">
+                <Card className="bg-white text-[#0e1a64] shadow-lg rounded-xl">
                     <CardContent className="p-4">
                     <p className="text-sm opacity-80">Account balance</p>
                     <p className="text-2xl font-bold">AED 1,200</p>
                     </CardContent>
                 </Card>
-                <Card className="bg-blue-900/80 text-white shadow-lg rounded-xl">
+                <Card className="bg-white text-[#0e1a64] shadow-lg rounded-xl">
                     <CardContent className="p-4">
                     <p className="text-sm opacity-80">Savings balance</p>
                     <p className="text-2xl font-bold">AED 950</p>
