@@ -60,7 +60,7 @@ export default function LoginPage() {
       <div className="w-full max-w-sm p-6 mx-auto mt-auto">
         <Button size="lg" className="w-full bg-[#fcd739] text-[#0e1a64] text-lg font-bold hover:bg-[#fcd739]/90 h-14">
           Continue
-          <ChevronRight className="ml-2 h-5 w-5" />
+          <ChevronRight className="ml-2 h-6 w-6 stroke-[3]" />
         </Button>
       </div>
       </div>
