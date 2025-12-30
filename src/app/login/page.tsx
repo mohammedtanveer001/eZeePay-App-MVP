@@ -17,8 +17,8 @@ const UaeFlagIcon = () => (
 export default function LoginPage() {
 
   return (
-    <main className="flex min-h-screen flex-col items-center bg-[#0e1a64] p-4 text-white font-body">
-      <div className="flex flex-col items-center justify-center text-center flex-grow w-full max-w-sm">
+    <main className="flex flex-col items-center bg-[#0e1a64] text-white font-body flex-grow">
+       <div className="flex flex-col items-center justify-center text-center flex-grow w-full max-w-sm p-4">
         <div className="mb-8">
           <EzeePayLogo />
         </div>
@@ -46,7 +46,7 @@ export default function LoginPage() {
         </p>
       </div>
 
-      <div className="w-full max-w-sm pb-8">
+      <div className="w-full max-w-sm p-4 pb-8">
         <Button className="w-full h-12 bg-[#fcd739] text-[#0e1a64] text-lg font-bold hover:bg-[#fcd739]/90">
           Continue
           <ArrowRight className="ml-2 h-5 w-5" />
