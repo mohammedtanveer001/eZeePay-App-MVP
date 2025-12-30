@@ -224,14 +224,18 @@ export default function DashboardPage() {
             <Label htmlFor="amount-add" className="sr-only">
               Amount
             </Label>
-            <Input
-              id="amount-add"
-              type="number"
-              value={transferAmount}
-              onChange={(e) => setTransferAmount(e.target.value)}
-              placeholder="AED 0.00"
-              className="text-center text-3xl h-auto border-0 focus-visible:ring-0 shadow-none"
-            />
+            <div className="relative">
+                <span className="absolute inset-y-0 left-0 flex items-center pl-6 text-2xl text-muted-foreground">AED</span>
+                <Input
+                  id="amount-add"
+                  type="number"
+                  inputMode="decimal"
+                  value={transferAmount}
+                  onChange={(e) => setTransferAmount(e.target.value)}
+                  placeholder="0.00"
+                  className="text-center text-3xl h-20 w-full rounded-lg bg-gray-100 no-spinner"
+                />
+            </div>
           </div>
           <SheetFooter className="grid grid-cols-2 gap-2 w-full">
             <SheetClose asChild>
@@ -257,14 +261,18 @@ export default function DashboardPage() {
             <Label htmlFor="amount-withdraw" className="sr-only">
               Amount
             </Label>
-            <Input
-              id="amount-withdraw"
-              type="number"
-              value={transferAmount}
-              onChange={(e) => setTransferAmount(e.target.value)}
-              placeholder="AED 0.00"
-              className="text-center text-3xl h-auto border-0 focus-visible:ring-0 shadow-none"
-            />
+            <div className="relative">
+                <span className="absolute inset-y-0 left-0 flex items-center pl-6 text-2xl text-muted-foreground">AED</span>
+                <Input
+                  id="amount-withdraw"
+                  type="number"
+                  inputMode="decimal"
+                  value={transferAmount}
+                  onChange={(e) => setTransferAmount(e.target.value)}
+                  placeholder="0.00"
+                  className="text-center text-3xl h-20 w-full rounded-lg bg-gray-100 no-spinner"
+                />
+            </div>
           </div>
           <SheetFooter className="grid grid-cols-2 gap-2 w-full">
             <SheetClose asChild>
