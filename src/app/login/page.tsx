@@ -28,7 +28,7 @@ export default function LoginPage() {
 
        <div className="flex flex-col flex-grow w-full max-w-sm mx-auto px-4 pt-8 text-center">
        <p className="text-xl text-white">Welcome to</p>
-       <h1 className="text-6xl font-bold text-[#fcd739]" style={{ fontFamily: 'Inter, sans-serif' }}>
+       <h1 className="text-6xl font-bold text-[#fcd739]">
           e<span style={{ color: '#1400ff' }}>Z</span>eePay
         </h1>
         

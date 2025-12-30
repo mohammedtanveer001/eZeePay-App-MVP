@@ -16,7 +16,7 @@ export function EzeePayLogo() {
       <text
         x="0"
         y="60"
-        fontFamily="Inter, sans-serif"
+        
         fontWeight="bold"
         fontSize="50"
       >
@@ -33,7 +33,7 @@ export function EzeePayLogo() {
       <text
         x="125"
         y="37"
-        fontFamily="Inter, sans-serif"
+        
         fontWeight="bold"
         fontSize="40"
       >
@@ -42,7 +42,7 @@ export function EzeePayLogo() {
       <text
         x="125"
         y="77"
-        fontFamily="Inter, sans-serif"
+        
         fontWeight="bold"
         fontSize="40"
       >
