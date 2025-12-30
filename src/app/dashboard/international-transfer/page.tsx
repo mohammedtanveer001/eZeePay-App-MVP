@@ -93,10 +93,12 @@ function InternationalTransferContent() {
                 type: newBeneficiaryType as DeliveryMethod,
                 ifsc: newBeneficiaryIfsc || undefined,
             };
-
-            const updatedBeneficiaries = [...beneficiaries, newBeneficiary];
-            setBeneficiaries(updatedBeneficiaries);
-            sessionStorage.setItem('beneficiaries', JSON.stringify(updatedBeneficiaries));
+            
+            if (!beneficiaries.some(b => b.details === newBeneficiary.details)) {
+                const updatedBeneficiaries = [...beneficiaries, newBeneficiary];
+                setBeneficiaries(updatedBeneficiaries);
+                sessionStorage.setItem('beneficiaries', JSON.stringify(updatedBeneficiaries));
+            }
             
             // Clean up URL params
             const current = new URLSearchParams(Array.from(searchParams.entries()));
@@ -106,9 +108,10 @@ function InternationalTransferContent() {
             current.delete('newBeneficiaryIfsc');
             const search = current.toString();
             const query = search ? `?${search}` : "";
-            router.replace(`${router.pathname}${query}`);
+            router.replace(`/dashboard/international-transfer${query}`);
         }
-    }, [searchParams, router, beneficiaries]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [searchParams, beneficiaries, router]);
 
 
     const formatAmount = (num: number) => {
@@ -206,7 +209,8 @@ function InternationalTransferContent() {
         router.push(`/dashboard/international-transfer/confirmation?${params.toString()}`);
     }
 
-    const handleDeleteReceiver = (beneficiaryToDelete: Beneficiary) => {
+    const handleDeleteReceiver = (e: MouseEvent<HTMLButtonElement>, beneficiaryToDelete: Beneficiary) => {
+        e.stopPropagation();
         const updatedBeneficiaries = beneficiaries.filter(b => b.details !== beneficiaryToDelete.details);
         setBeneficiaries(updatedBeneficiaries);
         sessionStorage.setItem('beneficiaries', JSON.stringify(updatedBeneficiaries));
@@ -217,10 +221,6 @@ function InternationalTransferContent() {
             title: 'Receiver Deleted',
             description: `${beneficiaryToDelete.name} has been removed from your list.`
         });
-    }
-
-    const handleTrashClick = (e: MouseEvent<HTMLButtonElement>) => {
-        e.stopPropagation();
     }
     
     const renderAddReceiver = () => (
@@ -328,7 +328,7 @@ function InternationalTransferContent() {
                             >
                                 <AlertDialog>
                                     <AlertDialogTrigger asChild>
-                                        <Button variant="ghost" size="icon" className="absolute top-1 right-1 h-6 w-6 text-gray-400 hover:bg-red-100 hover:text-red-600" onClick={handleTrashClick}>
+                                        <Button variant="ghost" size="icon" className="absolute top-1 right-1 h-6 w-6 text-gray-400 hover:bg-red-100 hover:text-red-600" onClick={(e) => e.stopPropagation()}>
                                             <Trash2 className="h-4 w-4" />
                                         </Button>
                                     </AlertDialogTrigger>
@@ -341,7 +341,7 @@ function InternationalTransferContent() {
                                         </AlertDialogHeader>
                                         <AlertDialogFooter className="grid grid-cols-2 gap-2">
                                             <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                            <AlertDialogAction onClick={() => handleDeleteReceiver(beneficiary)} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
+                                            <AlertDialogAction onClick={(e) => handleDeleteReceiver(e, beneficiary)} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
                                         </AlertDialogFooter>
                                     </AlertDialogContent>
                                 </AlertDialog>
