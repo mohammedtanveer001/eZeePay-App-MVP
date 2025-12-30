@@ -58,7 +58,7 @@ export default function LoginPage() {
        </div>
 
       <div className="w-full max-w-sm p-4 pb-8 mx-auto mt-auto">
-        <Button className="w-full h-12 bg-[#fcd739] text-[#0e1a64] text-lg font-bold hover:bg-[#fcd739]/90">
+        <Button size="lg" className="w-full bg-[#fcd739] text-[#0e1a64] text-lg font-bold hover:bg-[#fcd739]/90">
           Continue
           <ArrowRight className="ml-2 h-5 w-5" />
         </Button>
