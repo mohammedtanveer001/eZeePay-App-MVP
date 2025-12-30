@@ -72,9 +72,11 @@ export default function PasswordPage() {
         </div>
 
         <div className="w-full max-w-sm p-6 mx-auto mt-auto">
-          <Button size="lg" className="w-full bg-[#fcd739] text-[#0e1a64] text-lg font-bold hover:bg-[#fcd739]/90 h-12">
-            Login
-            <ChevronRight className="ml-2 h-6 w-6 stroke-[3]" />
+          <Button asChild size="lg" className="w-full bg-[#fcd739] text-[#0e1a64] text-lg font-bold hover:bg-[#fcd739]/90 h-12">
+            <Link href="/dashboard">
+              Login
+              <ChevronRight className="ml-2 h-6 w-6 stroke-[3]" />
+            </Link>
           </Button>
         </div>
       </div>
