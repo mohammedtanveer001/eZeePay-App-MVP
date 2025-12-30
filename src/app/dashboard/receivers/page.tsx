@@ -3,7 +3,7 @@
 import { useState, useEffect, MouseEvent, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ChevronLeft, Plus, Trash2, Banknote, Landmark, Smartphone } from 'lucide-react';
+import { ChevronLeft, Plus, Trash2, Banknote, Landmark, Smartphone, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -97,15 +97,20 @@ function ReceiversContent() {
 
     return (
         <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
-            <header className="flex items-center p-4 bg-[#0e1a64] text-white">
+            <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
                 <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                     <Link href="/dashboard/international-transfer">
                         <ChevronLeft className="h-8 w-8 text-white" />
                     </Link>
                 </Button>
-                <h1 className="text-xl font-bold text-center flex-grow -ml-10">
+                <h1 className="text-xl font-bold">
                     All Receivers
                 </h1>
+                <Button variant="ghost" size="icon" asChild className="h-10 w-10">
+                    <Link href="/dashboard">
+                        <Home className="h-6 w-6 text-white" />
+                    </Link>
+                </Button>
             </header>
             
             <div className="flex flex-col flex-grow p-4 space-y-4">

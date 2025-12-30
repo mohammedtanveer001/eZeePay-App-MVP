@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ChevronLeft, Landmark, Search } from 'lucide-react';
+import { ChevronLeft, Landmark, Search, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -65,15 +65,20 @@ export default function AddBeneficiaryPage() {
     return (
         <main className="flex justify-center bg-gray-100">
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
-                <header className="flex items-center p-4 bg-[#0e1a64] text-white">
+                <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
                     <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                         <Link href="/dashboard/local-transfer">
                             <ChevronLeft className="h-8 w-8 text-white" />
                         </Link>
                     </Button>
-                    <h1 className="text-xl font-bold text-center flex-grow -ml-10">
+                    <h1 className="text-xl font-bold">
                         Add Beneficiary
                     </h1>
+                     <Button variant="ghost" size="icon" asChild className="h-10 w-10">
+                        <Link href="/dashboard">
+                            <Home className="h-6 w-6 text-white" />
+                        </Link>
+                    </Button>
                 </header>
                 
                 <div className="flex-grow p-4 space-y-4">
