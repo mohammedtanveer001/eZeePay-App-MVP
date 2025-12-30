@@ -98,7 +98,7 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
                             </div>
                             <Separator />
                             <div className="flex justify-between">
-                                <p className="text-muted-foreground">Transaction ID</p>
+                                <p className="text-muted-foreground">Reference Number</p>
                                 <p className="font-semibold text-gray-900 break-all text-right">{transaction.id}</p>
                             </div>
                              <Separator />
