@@ -322,10 +322,11 @@ function InternationalTransferContent() {
                     <div className="grid grid-cols-2 gap-2">
                         {filteredBeneficiaries.map((beneficiary, index) => (
                             <div 
-                                key={`${beneficiary.name}-${beneficiary.details}-${index}`}
+                                key={`${beneficiary.details}-${index}`}
                                 onClick={() => setSelectedBeneficiary(beneficiary)}
                                 className={`relative border-2 rounded-xl p-3 flex flex-col justify-between cursor-pointer ${selectedBeneficiary?.details === beneficiary.details ? 'border-[#00bf63]' : 'border-gray-200'}`}
                             >
+                                
                                 <AlertDialog>
                                     <AlertDialogTrigger asChild>
                                         <Button variant="ghost" size="icon" className="absolute top-1 right-1 h-6 w-6 text-gray-400 hover:bg-red-100 hover:text-red-600" onClick={handleTrashClick}>
