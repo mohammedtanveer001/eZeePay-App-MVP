@@ -7,14 +7,14 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-  DialogClose,
-} from "@/components/ui/dialog";
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetFooter,
+  SheetClose,
+} from "@/components/ui/sheet";
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
@@ -211,75 +211,71 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Add Money Dialog */}
-      <Dialog open={isAddMoneyOpen} onOpenChange={setIsAddMoneyOpen}>
-        <DialogContent className="sm:max-w-[425px]">
-          <DialogHeader>
-            <DialogTitle>Add Money to Savings</DialogTitle>
-            <DialogDescription>
+      {/* Add Money Sheet */}
+      <Sheet open={isAddMoneyOpen} onOpenChange={setIsAddMoneyOpen}>
+        <SheetContent side="bottom" className="w-full max-w-sm mx-auto rounded-t-2xl">
+          <SheetHeader className="text-left">
+            <SheetTitle>Add Money to Savings</SheetTitle>
+            <SheetDescription>
               Transfer money from your main account to your savings.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="grid gap-4 py-4">
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="amount-add" className="text-right">
-                Amount
-              </Label>
-              <Input
-                id="amount-add"
-                type="number"
-                value={transferAmount}
-                onChange={(e) => setTransferAmount(e.target.value)}
-                placeholder="AED 0.00"
-                className="col-span-3"
-              />
-            </div>
+            </SheetDescription>
+          </SheetHeader>
+          <div className="py-8">
+            <Label htmlFor="amount-add" className="sr-only">
+              Amount
+            </Label>
+            <Input
+              id="amount-add"
+              type="number"
+              value={transferAmount}
+              onChange={(e) => setTransferAmount(e.target.value)}
+              placeholder="AED 0.00"
+              className="text-center text-3xl h-auto border-0 focus-visible:ring-0 shadow-none"
+            />
           </div>
-          <DialogFooter>
-            <DialogClose asChild>
-              <Button type="button" variant="secondary" onClick={() => setTransferAmount('')}>
+          <SheetFooter className="grid grid-cols-2 gap-2 w-full">
+            <SheetClose asChild>
+              <Button type="button" variant="outline" size="lg" onClick={() => setTransferAmount('')}>
                 Cancel
               </Button>
-            </DialogClose>
-            <Button type="submit" onClick={handleAddMoney}>Transfer</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+            </SheetClose>
+            <Button type="submit" size="lg" onClick={handleAddMoney}>Transfer</Button>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
 
-      {/* Withdraw Money Dialog */}
-      <Dialog open={isWithdrawMoneyOpen} onOpenChange={setIsWithdrawMoneyOpen}>
-        <DialogContent className="sm:max-w-[425px]">
-          <DialogHeader>
-            <DialogTitle>Withdraw Money from Savings</DialogTitle>
-            <DialogDescription>
+      {/* Withdraw Money Sheet */}
+      <Sheet open={isWithdrawMoneyOpen} onOpenChange={setIsWithdrawMoneyOpen}>
+        <SheetContent side="bottom" className="w-full max-w-sm mx-auto rounded-t-2xl">
+          <SheetHeader className="text-left">
+            <SheetTitle>Withdraw Money from Savings</SheetTitle>
+            <SheetDescription>
               Transfer money from your savings to your main account.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="grid gap-4 py-4">
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="amount-withdraw" className="text-right">
-                Amount
-              </Label>
-              <Input
-                id="amount-withdraw"
-                type="number"
-                value={transferAmount}
-                onChange={(e) => setTransferAmount(e.target.value)}
-                placeholder="AED 0.00"
-                className="col-span-3"
-              />
-            </div>
+            </SheetDescription>
+          </SheetHeader>
+          <div className="py-8">
+            <Label htmlFor="amount-withdraw" className="sr-only">
+              Amount
+            </Label>
+            <Input
+              id="amount-withdraw"
+              type="number"
+              value={transferAmount}
+              onChange={(e) => setTransferAmount(e.target.value)}
+              placeholder="AED 0.00"
+              className="text-center text-3xl h-auto border-0 focus-visible:ring-0 shadow-none"
+            />
           </div>
-          <DialogFooter>
-            <DialogClose asChild>
-              <Button type="button" variant="secondary" onClick={() => setTransferAmount('')}>
+          <SheetFooter className="grid grid-cols-2 gap-2 w-full">
+            <SheetClose asChild>
+              <Button type="button" variant="outline" size="lg" onClick={() => setTransferAmount('')}>
                 Cancel
               </Button>
-            </DialogClose>
-            <Button type="submit" onClick={handleWithdrawMoney}>Withdraw</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+            </SheetClose>
+            <Button type="submit" size="lg" onClick={handleWithdrawMoney}>Withdraw</Button>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
     </main>
   );
 }
