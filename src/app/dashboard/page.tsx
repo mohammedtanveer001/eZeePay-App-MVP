@@ -89,14 +89,16 @@ export default function DashboardPage() {
 
   const [isCardLocked, setIsCardLocked] = useState(false);
   const [isCardOrdered, setIsCardOrdered] = useState(false);
+  const [isCardActivated, setIsCardActivated] = useState(false);
   
   // This would typically be driven by real data
   useEffect(() => {
     const cardStatus = sessionStorage.getItem('cardStatus');
     if (cardStatus) {
-        const { locked, ordered } = JSON.parse(cardStatus);
+        const { locked, ordered, activated } = JSON.parse(cardStatus);
         setIsCardLocked(locked);
         setIsCardOrdered(ordered);
+        setIsCardActivated(activated);
     }
   }, [])
 
@@ -239,7 +241,7 @@ export default function DashboardPage() {
           </div>
         
           {/* Activate Card */}
-          {isCardOrdered && (
+          {isCardOrdered && !isCardActivated && (
             <div className="p-4">
               <Card className="bg-red-50 border-red-200">
                 <CardContent className="p-4 flex flex-col items-start gap-3">
@@ -256,7 +258,7 @@ export default function DashboardPage() {
                   </div>
                   <Button
                     asChild
-                    className="bg-[#00bf63] hover:bg-[#00bf63]/90 text-white w-full"
+                    className="bg-[#00bf63] hover:bg-[#00bf63]/90 text-white w-full mt-2"
                   >
                     <Link href="/dashboard/activate-card">Activate</Link>
                   </Button>
@@ -266,7 +268,7 @@ export default function DashboardPage() {
           )}
 
           {/* Send Money Card */}
-          <div className="p-4 pt-0">
+          <div className="p-4">
             <Link href="/dashboard/international-transfer">
               <div className="bg-accent text-foreground rounded-xl p-4 flex items-center justify-between cursor-pointer">
                   <div>
