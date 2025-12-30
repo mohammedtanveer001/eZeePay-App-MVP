@@ -1,11 +1,23 @@
 'use client';
 
-import { ArrowRightLeft, Briefcase, FileText, MessageCircle, Smartphone } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRightLeft, Briefcase, FileText, MessageCircle, Smartphone, Send, Plus, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Send } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog";
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { useToast } from '@/hooks/use-toast';
 
 
 const transactions = [
@@ -36,6 +48,41 @@ const TransactionIcon = ({ icon }: { icon: string }) => {
 
 
 export default function DashboardPage() {
+  const [accountBalance, setAccountBalance] = useState(1200);
+  const [savingsBalance, setSavingsBalance] = useState(950);
+  const [isAddMoneyOpen, setIsAddMoneyOpen] = useState(false);
+  const [transferAmount, setTransferAmount] = useState('');
+  const { toast } = useToast();
+
+  const handleTransfer = () => {
+    const amount = parseFloat(transferAmount);
+    if (isNaN(amount) || amount <= 0) {
+      toast({
+        variant: 'destructive',
+        title: 'Invalid Amount',
+        description: 'Please enter a valid positive number.',
+      });
+      return;
+    }
+    if (amount > accountBalance) {
+      toast({
+        variant: 'destructive',
+        title: 'Insufficient Funds',
+        description: 'You do not have enough funds in your account.',
+      });
+      return;
+    }
+    setAccountBalance(accountBalance - amount);
+    setSavingsBalance(savingsBalance + amount);
+    toast({
+      title: 'Transfer Successful',
+      description: `AED ${amount.toFixed(2)} has been moved to your savings.`,
+    });
+    setTransferAmount('');
+    setIsAddMoneyOpen(false);
+  };
+
+
   return (
     <main className="flex justify-center bg-gray-100">
       <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
@@ -66,15 +113,21 @@ export default function DashboardPage() {
                 <Card className="bg-white text-[#0e1a64] shadow-lg rounded-xl mt-4">
                     <CardContent className="p-4">
                     <p className="text-sm opacity-80">Account balance</p>
-                    <p className="text-2xl font-bold">AED 1,200</p>
+                    <p className="text-2xl font-bold">AED {accountBalance.toFixed(2)}</p>
                     </CardContent>
                 </Card>
               </TabsContent>
               <TabsContent value="savings">
                 <Card className="bg-white text-[#0e1a64] shadow-lg rounded-xl mt-4">
-                    <CardContent className="p-4">
-                    <p className="text-sm opacity-80">Savings balance</p>
-                    <p className="text-2xl font-bold">AED 950</p>
+                    <CardContent className="p-4 space-y-3">
+                      <div>
+                        <p className="text-sm opacity-80">Savings balance</p>
+                        <p className="text-2xl font-bold">AED {savingsBalance.toFixed(2)}</p>
+                      </div>
+                      <Button onClick={() => setIsAddMoneyOpen(true)} className="w-full bg-primary/10 text-primary hover:bg-primary/20">
+                          <Plus className="h-5 w-5 mr-2" />
+                          Add Money
+                      </Button>
                     </CardContent>
                 </Card>
               </TabsContent>
@@ -122,8 +175,40 @@ export default function DashboardPage() {
                 ))}
             </div>
         </div>
-
       </div>
+      <Dialog open={isAddMoneyOpen} onOpenChange={setIsAddMoneyOpen}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>Add Money to Savings</DialogTitle>
+            <DialogDescription>
+              Transfer money from your main account to your savings.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="amount" className="text-right">
+                Amount
+              </Label>
+              <Input
+                id="amount"
+                type="number"
+                value={transferAmount}
+                onChange={(e) => setTransferAmount(e.target.value)}
+                placeholder="AED 0.00"
+                className="col-span-3"
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button type="button" variant="secondary">
+                Cancel
+              </Button>
+            </DialogClose>
+            <Button type="submit" onClick={handleTransfer}>Transfer</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </main>
   );
 }
