@@ -11,11 +11,43 @@ import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+  } from "@/components/ui/alert-dialog";
 
 type Step = 'ifsc' | 'beneficiary' | 'bank' | 'purpose';
 
+const mockIfscData = {
+    'State Bank of India': [
+        { branch: 'Mumbai Main Branch', ifsc: 'SBIN0000300' },
+        { branch: 'Delhi Connaught Place', ifsc: 'SBIN0000691' },
+    ],
+    'HDFC Bank': [
+        { branch: 'Bangalore - Koramangala', ifsc: 'HDFC0000563' },
+        { branch: 'Chennai - T Nagar', ifsc: 'HDFC0000005' },
+    ],
+    'ICICI Bank': [
+        { branch: 'Pune - Camp', ifsc: 'ICIC0000085' },
+        { branch: 'Kolkata - Salt Lake', ifsc: 'ICIC0000106' },
+    ],
+};
+
+type BankName = keyof typeof mockIfscData;
+
 export default function AddBankDetailsPage() {
     const [step, setStep] = useState<Step>('ifsc');
+    const [ifscCode, setIfscCode] = useState('');
+    const [selectedBank, setSelectedBank] = useState<BankName | ''>('');
+    const [selectedBranch, setSelectedBranch] = useState('');
+    const [foundIfsc, setFoundIfsc] = useState('');
     const router = useRouter();
     const { toast } = useToast();
 
@@ -27,14 +59,24 @@ export default function AddBankDetailsPage() {
     };
     
     const handleNext = () => {
-        if (step === 'ifsc') setStep('beneficiary');
+        if (step === 'ifsc') {
+            if (ifscCode.trim() !== '') {
+                setStep('beneficiary');
+            } else {
+                toast({
+                    variant: 'destructive',
+                    title: 'IFSC Code Required',
+                    description: 'Please enter or find an IFSC code to continue.',
+                })
+            }
+        }
         else if (step === 'beneficiary') setStep('bank');
         else if (step === 'bank') setStep('purpose');
     };
 
     const handlePrevious = () => {
         if (step === 'beneficiary') setStep('ifsc');
-        if (step === 'bank') setStep('beneficiary');
+        else if (step === 'bank') setStep('beneficiary');
         else if (step === 'purpose') setStep('bank');
     };
 
@@ -46,6 +88,18 @@ export default function AddBankDetailsPage() {
         router.push('/dashboard/international-transfer');
     }
 
+    const handleBranchChange = (branchIfsc: string) => {
+        const [branch, ifsc] = branchIfsc.split('|');
+        setSelectedBranch(branch);
+        setFoundIfsc(ifsc);
+    }
+
+    const handleUseIfscCode = () => {
+        if (foundIfsc) {
+            setIfscCode(foundIfsc);
+        }
+    }
+
     const renderStep = () => {
         switch (step) {
             case 'ifsc':
@@ -53,12 +107,66 @@ export default function AddBankDetailsPage() {
                     <div className="space-y-4">
                         <div className="space-y-2">
                             <Label htmlFor="ifsc">IFSC Code</Label>
-                            <Input id="ifsc" placeholder="Enter IFSC code" />
+                            <Input id="ifsc" placeholder="Enter IFSC code" value={ifscCode} onChange={(e) => setIfscCode(e.target.value)} />
                         </div>
                         <div className="text-center">
-                            <Button variant="link" className="text-primary p-0 h-auto">
-                                Find IFSC code
-                            </Button>
+                            <AlertDialog>
+                                <AlertDialogTrigger asChild>
+                                    <Button variant="link" className="text-primary p-0 h-auto">
+                                        Find IFSC code
+                                    </Button>
+                                </AlertDialogTrigger>
+                                <AlertDialogContent className="max-w-xs mx-auto">
+                                    <AlertDialogHeader>
+                                        <AlertDialogTitle>Find IFSC Code</AlertDialogTitle>
+                                        <AlertDialogDescription>
+                                            Select the bank and branch to find the IFSC code.
+                                        </AlertDialogDescription>
+                                    </AlertDialogHeader>
+                                    <div className="space-y-4 py-4">
+                                        <div className="space-y-2">
+                                            <Label>Bank Name</Label>
+                                            <Select onValueChange={(value) => setSelectedBank(value as BankName)}>
+                                                <SelectTrigger>
+                                                    <SelectValue placeholder="Select a bank" />
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    {Object.keys(mockIfscData).map(bank => (
+                                                        <SelectItem key={bank} value={bank}>{bank}</SelectItem>
+                                                    ))}
+                                                </SelectContent>
+                                            </Select>
+                                        </div>
+                                        {selectedBank && (
+                                            <div className="space-y-2">
+                                                <Label>Branch Name</Label>
+                                                <Select onValueChange={handleBranchChange}>
+                                                    <SelectTrigger>
+                                                        <SelectValue placeholder="Select a branch" />
+                                                    </SelectTrigger>
+                                                    <SelectContent>
+                                                        {mockIfscData[selectedBank].map(b => (
+                                                            <SelectItem key={b.ifsc} value={`${b.branch}|${b.ifsc}`}>{b.branch}</SelectItem>
+                                                        ))}
+                                                    </SelectContent>
+                                                </Select>
+                                            </div>
+                                        )}
+                                        {foundIfsc && (
+                                            <div className="space-y-2 pt-4">
+                                                <Label className="font-bold">IFSC Code</Label>
+                                                <div className="p-3 bg-gray-100 rounded-md text-center font-mono font-bold text-lg tracking-widest">
+                                                    {foundIfsc}
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+                                    <AlertDialogFooter className="grid grid-cols-2 gap-2">
+                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                        <AlertDialogAction onClick={handleUseIfscCode} disabled={!foundIfsc}>Use this IFSC</AlertDialogAction>
+                                    </AlertDialogFooter>
+                                </AlertDialogContent>
+                            </AlertDialog>
                         </div>
                         <Button onClick={handleNext} className="w-full">Continue</Button>
                     </div>
