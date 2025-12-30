@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Progress } from '@/components/ui/progress';
+import { LocalBeneficiary } from '../page';
 
 const uaeBanks = [
     { name: 'First Abu Dhabi Bank (FAB)', branch: 'Main Branch, Abu Dhabi' },
@@ -51,6 +52,20 @@ export default function AddBeneficiaryPage() {
             return;
         }
 
+        const newBeneficiary: LocalBeneficiary = {
+            name: fullName,
+            bankName: bankDetails.name,
+            iban: iban,
+        };
+
+        const existingBeneficiaries: LocalBeneficiary[] = JSON.parse(sessionStorage.getItem('localBeneficiaries') || '[]');
+        const isDuplicate = existingBeneficiaries.some(b => b.iban === newBeneficiary.iban);
+
+        if (!isDuplicate) {
+            const updatedBeneficiaries = [newBeneficiary, ...existingBeneficiaries];
+            sessionStorage.setItem('localBeneficiaries', JSON.stringify(updatedBeneficiaries));
+        }
+        
         const params = new URLSearchParams({
             amount,
             beneficiaryName: fullName,
@@ -58,7 +73,13 @@ export default function AddBeneficiaryPage() {
             bankName: bankDetails.name,
         });
 
-        router.push(`/dashboard/local-transfer/confirmation?${params.toString()}`);
+        // Decide whether to go to confirmation or back to transfer page
+        const transferAmount = parseFloat(amount);
+        if (transferAmount > 0) {
+             router.push(`/dashboard/local-transfer/confirmation?${params.toString()}`);
+        } else {
+             router.push(`/dashboard/local-transfer?${params.toString()}`);
+        }
     }
 
 

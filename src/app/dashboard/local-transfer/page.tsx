@@ -1,16 +1,26 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { ChevronLeft, Landmark, Home } from 'lucide-react';
+import { useRouter, useSearchParams, Suspense } from 'next/navigation';
+import { ChevronLeft, Landmark, Home, User, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
+import { useToast } from '@/hooks/use-toast';
 
 const TRANSACTION_FEE = 10;
+
+export type LocalBeneficiary = {
+    name: string;
+    bankName: string;
+    iban: string;
+};
+
+const defaultLocalBeneficiaries: LocalBeneficiary[] = [
+    { name: 'John Doe', bankName: 'Emirates NBD', iban: 'AE070331234567890123456' },
+];
 
 const UaeFlagIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="28" height="21" viewBox="0 0 4 3" className="rounded-sm">
@@ -21,14 +31,78 @@ const UaeFlagIcon = () => (
     </svg>
 );
 
-export default function LocalTransferPage() {
+function LocalTransferContent() {
     const [amount, setAmount] = useState('100.00');
+    const [beneficiaries, setBeneficiaries] = useState<LocalBeneficiary[]>([]);
+    const [selectedBeneficiary, setSelectedBeneficiary] = useState<LocalBeneficiary | null>(null);
     const router = useRouter();
+    const searchParams = useSearchParams();
+    const { toast } = useToast();
+
+    useEffect(() => {
+        const stored = sessionStorage.getItem('localBeneficiaries');
+        if (stored) {
+            setBeneficiaries(JSON.parse(stored));
+        } else {
+            sessionStorage.setItem('localBeneficiaries', JSON.stringify(defaultLocalBeneficiaries));
+            setBeneficiaries(defaultLocalBeneficiaries);
+        }
+    }, []);
+
+    useEffect(() => {
+        const beneficiaryName = searchParams.get('beneficiaryName');
+        const bankName = searchParams.get('bankName');
+        const beneficiaryIban = searchParams.get('beneficiaryIban');
+
+        if (beneficiaryName && bankName && beneficiaryIban) {
+            const newBeneficiary: LocalBeneficiary = {
+                name: beneficiaryName,
+                bankName: bankName,
+                iban: beneficiaryIban,
+            };
+
+            setBeneficiaries(prev => {
+                const exists = prev.some(b => b.iban === newBeneficiary.iban);
+                if (!exists) {
+                    const updated = [newBeneficiary, ...prev];
+                    sessionStorage.setItem('localBeneficiaries', JSON.stringify(updated));
+                    return updated;
+                }
+                return prev;
+            });
+            setSelectedBeneficiary(newBeneficiary);
+            
+            const current = new URLSearchParams(Array.from(searchParams.entries()));
+            current.delete('beneficiaryName');
+            current.delete('bankName');
+            current.delete('beneficiaryIban');
+            const search = current.toString();
+            const query = search ? `?${search}` : "";
+            router.replace(`/dashboard/local-transfer${query}`);
+        }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [searchParams]);
 
     const total = parseFloat(amount || '0') + TRANSACTION_FEE;
 
     const handleContinue = () => {
-        router.push(`/dashboard/local-transfer/add-beneficiary?amount=${amount}`);
+        if (!selectedBeneficiary) {
+            toast({
+                variant: 'destructive',
+                title: 'No Beneficiary Selected',
+                description: 'Please select a beneficiary to continue.',
+            });
+            return;
+        }
+
+        const params = new URLSearchParams({
+            amount,
+            beneficiaryName: selectedBeneficiary.name,
+            beneficiaryIban: selectedBeneficiary.iban,
+            bankName: selectedBeneficiary.bankName,
+        });
+
+        router.push(`/dashboard/local-transfer/confirmation?${params.toString()}`);
     }
 
     const handleAmountChange = (value: string) => {
@@ -98,13 +172,41 @@ export default function LocalTransferPage() {
                            </div>
                         </CardContent>
                     </Card>
+
+                    <div className="space-y-2">
+                        <CardHeader className="p-0 mb-2">
+                            <CardTitle className="text-lg">Choose Beneficiary</CardTitle>
+                        </CardHeader>
+                        <div className="space-y-2">
+                            {beneficiaries.map((b, i) => (
+                                <div key={i} onClick={() => setSelectedBeneficiary(b)} className={`border-2 p-3 rounded-lg cursor-pointer ${selectedBeneficiary?.iban === b.iban ? 'border-primary' : 'border-gray-200'}`}>
+                                    <p className="font-bold text-sm">{b.name}</p>
+                                    <p className="text-xs text-muted-foreground">{b.bankName}</p>
+                                    <p className="text-xs text-muted-foreground">IBAN: {b.iban}</p>
+                                </div>
+                            ))}
+                            <Link href={`/dashboard/local-transfer/add-beneficiary?amount=${amount}`} className="border border-dashed rounded-xl p-3 flex items-center justify-center gap-1 cursor-pointer hover:bg-gray-50 text-sm font-semibold text-primary">
+                                <Plus className="h-5 w-5" />
+                                Add New Beneficiary
+                            </Link>
+                        </div>
+                    </div>
+
                 </div>
                 <div className="p-4 mt-auto border-t bg-white">
-                    <Button onClick={handleContinue} size="lg" className="w-full" disabled={!amount || parseFloat(amount) <= 0}>
+                    <Button onClick={handleContinue} size="lg" className="w-full" disabled={!selectedBeneficiary || !amount || parseFloat(amount) <= 0}>
                         Continue
                     </Button>
                 </div>
             </div>
         </main>
+    );
+}
+
+export default function LocalTransferPage() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <LocalTransferContent />
+        </Suspense>
     );
 }
