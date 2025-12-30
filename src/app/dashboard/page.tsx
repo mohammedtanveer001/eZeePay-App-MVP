@@ -28,7 +28,7 @@ const transactions = [
 ];
 
 const actionItems = [
-    { icon: Rocket, label: 'International money transfer', href: '/dashboard/international-transfer' },
+    { icon: Rocket, label: 'International transfer', href: '/dashboard/international-transfer' },
     { icon: Smartphone, label: 'Mobile Top up', href: '#' },
     { icon: Briefcase, label: 'Salary Advance', href: '#' },
     { icon: FileText, label: 'ILOE Insurance', href: '#' },
