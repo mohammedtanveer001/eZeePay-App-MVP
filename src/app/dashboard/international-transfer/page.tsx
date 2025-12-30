@@ -113,7 +113,7 @@ export default function InternationalTransferPage() {
                     {/* Receive Box */}
                     <div className="border rounded-xl p-4 space-y-2">
                         <div className="flex justify-between items-center">
-                            <span className="text-muted-foreground">Recipient gets</span>
+                            <span className="text-muted-foreground">Receiver gets</span>
                             <div className="flex items-center gap-2">
                                 <IndiaFlagIcon />
                                 <span className="font-semibold">INR</span>
