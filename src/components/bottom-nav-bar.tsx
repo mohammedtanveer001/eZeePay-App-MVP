@@ -40,7 +40,7 @@ export function BottomNavBar() {
 
     if (item.isSheet) {
       return (
-        <Sheet>
+        <Sheet key={item.label}>
             <SheetTrigger asChild>
                 <button
                     className="flex flex-col items-center justify-center gap-1 text-xs text-gray-500 w-16"
@@ -100,7 +100,7 @@ export function BottomNavBar() {
   };
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 max-w-sm mx-auto h-20 bg-white border-t border-gray-200 flex items-center justify-between px-2 shadow-[0_-1px_10px_rgba(0,0,0,0.05)] z-50">
+    <nav className="fixed bottom-0 left-0 right-0 max-w-sm mx-auto h-20 bg-white border-t border-gray-200 flex items-center justify-around px-2 shadow-[0_-1px_10px_rgba(0,0,0,0.05)] z-50">
       {navItems.map(renderNavItem)}
     </nav>
   );
