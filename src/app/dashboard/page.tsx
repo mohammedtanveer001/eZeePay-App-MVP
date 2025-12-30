@@ -21,19 +21,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 import { BottomNavBar } from '@/components/bottom-nav-bar';
-
-const transactions = [
-    { id: '1', icon: 'SalaryReceived', description: 'Salary Received', subDescription: null, amount: '+ AED 1200.00', time: '01 Jul 2024' },
-    { id: '2', icon: 'MTU', description: 'Etisalat Mobile Top-up', subDescription: 'Fee: AED 1.00', amount: '- AED 101.00', time: '02 Jul 2024' },
-    { id: '3', icon: 'P2PSend', description: 'Sent to Ahmed', subDescription: 'eZ to eZ', amount: '- AED 150.00', time: '03 Jul 2024' },
-    { id: '4', icon: 'OnlineTransaction', description: 'Amazon.ae Purchase', subDescription: null, amount: '- AED 350.00', time: '04 Jul 2024' },
-    { id: '5', icon: 'P2PReceive', description: 'Received from Fatima', subDescription: 'eZ to eZ', amount: '+ AED 200.00', time: '05 Jul 2024' },
-    { id: '6', icon: 'MoneyTransfer', description: 'International Transfer', subDescription: 'Fee: AED 15.00', amount: '- AED 1015.00', time: '06 Jul 2024' },
-    { id: '7', icon: 'SalaryAdvance', description: 'Salary Advance Taken', subDescription: 'Fee: AED 50.00', amount: '+ AED 500.00', time: '07 Jul 2024' },
-    { id: '8', icon: 'CardTransaction', description: 'Carrefour Hypermarket', subDescription: null, amount: '- AED 275.50', time: '08 Jul 2024' },
-    { id: '9', icon: 'ILOE', description: 'ILOE Insurance Purchase', subDescription: null, amount: '- AED 5.00', time: '09 Jul 2024' },
-    { id: '10', icon: 'DeclineFee', description: 'ATM Cash Withdrawal Decline Fee', subDescription: 'Fee: AED 2.10', amount: '- AED 2.10', time: '10 Jul 2024' },
-];
+import { transactions } from '@/lib/transactions';
 
 const actionItems = [
     { icon: Rocket, label: 'International transfer', href: '/dashboard/international-transfer' },
