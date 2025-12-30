@@ -1,0 +1,64 @@
+'use client';
+
+import Link from 'next/link';
+import { useState } from 'react';
+import { ChevronLeft, ChevronRight, Lock, Eye, EyeOff } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+
+export default function PasswordPage() {
+  const [showPassword, setShowPassword] = useState(false);
+
+  return (
+    <main className="flex justify-center bg-gray-200">
+      <div className="w-full max-w-sm min-h-screen bg-[#0e1a64] shadow-2xl flex flex-col">
+        <header className="flex justify-start p-4">
+          <Button variant="ghost" size="icon" asChild className="h-12 w-12">
+            <Link href="/login">
+              <ChevronLeft className="h-10 w-10 text-white" />
+            </Link>
+          </Button>
+        </header>
+
+        <div className="flex flex-col flex-grow w-full max-w-sm mx-auto px-4 pt-8 text-center">
+          <p className="text-xl text-white">Welcome back</p>
+          <h1 className="text-6xl font-bold text-[#fcd739]" style={{ fontFamily: 'Inter, sans-serif' }}>
+            e<span style={{ color: '#1400ff' }}>Z</span>eePay
+          </h1>
+          
+          <div className="flex flex-col items-center justify-start pt-16 p-4 space-y-4">
+            <p className="text-sm text-gray-300">Enter your password</p>
+            
+            <div className="relative w-full max-w-xs flex items-center">
+              <Lock className="absolute left-3 h-5 w-5 text-gray-400" />
+              <Input
+                type={showPassword ? 'text' : 'password'}
+                placeholder="XXXXXX"
+                className="h-12 bg-white text-lg text-gray-500 text-center flex-1 pl-10 pr-10"
+              />
+              <Button
+                variant="ghost"
+                size="icon"
+                className="absolute right-1 h-10 w-10 text-gray-400 hover:text-gray-600"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+              </Button>
+            </div>
+
+            <Button variant="link" className="text-sm font-semibold text-white/80 h-auto p-0">
+              Forgot Password?
+            </Button>
+          </div>
+        </div>
+
+        <div className="w-full max-w-sm p-6 mx-auto mt-auto">
+          <Button size="lg" className="w-full bg-[#fcd739] text-[#0e1a64] text-lg font-bold hover:bg-[#fcd739]/90 h-12">
+            Login
+            <ChevronRight className="ml-2 h-6 w-6 stroke-[3]" />
+          </Button>
+        </div>
+      </div>
+    </main>
+  );
+}
