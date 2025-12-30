@@ -50,7 +50,7 @@ export default function InternationalTransferPage() {
     const [receiveAmount, setReceiveAmount] = useState('24500.00');
     const [sendAmountError, setSendAmountError] = useState('');
     const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>('bank');
-    const [selectedBeneficiary, setSelectedBeneficiary] = useState<Beneficiary | null>(beneficiaries[0]);
+    const [selectedBeneficiary, setSelectedBeneficiary] = useState<Beneficiary | null>(null);
 
     const { toast } = useToast();
     const router = useRouter();
@@ -273,7 +273,12 @@ export default function InternationalTransferPage() {
                     </div>
                     
                     <div className="pt-4 text-center mt-auto pb-20">
-                        <Button onClick={handleSendMoney} size="lg" className="w-full bg-[#00bf63] text-white text-lg font-bold hover:bg-[#00bf63]/90 h-12">
+                        <Button 
+                            onClick={handleSendMoney}
+                            size="lg" 
+                            className="w-full bg-[#00bf63] text-white text-lg font-bold hover:bg-[#00bf63]/90 h-12"
+                            disabled={!selectedBeneficiary}
+                        >
                             <div className="flex items-center justify-center">
                                 Send money
                                 <Rocket className="ml-2 h-5 w-5" />
