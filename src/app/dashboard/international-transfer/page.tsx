@@ -1,14 +1,27 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ChevronLeft, Plus, Rocket } from 'lucide-react';
+import { ChevronLeft, Plus, Rocket, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { BottomNavBar } from '@/components/bottom-nav-bar';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { Suspense } from 'react';
+
 
 const UaeFlagIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="28" height="21" viewBox="0 0 4 3" className="rounded-sm">
@@ -33,19 +46,21 @@ const TRANSACTION_FEE = 15; // AED
 const MIN_SEND_AMOUNT_AED = 10;
 
 type DeliveryMethod = 'bank' | 'upi' | 'cash';
-type Beneficiary = {
+export type Beneficiary = {
     name: string;
     details: string;
     type: DeliveryMethod;
+    ifsc?: string;
 };
 
-const beneficiaries: Beneficiary[] = [
-    { name: 'Mohammed Tanveer', details: 'SBI A/c # 20155798945', type: 'bank' },
+const defaultBeneficiaries: Beneficiary[] = [
+    { name: 'Mohammed Tanveer', details: 'SBI A/c # 20155798945', type: 'bank', ifsc: 'SBIN0015643' },
     { name: 'Mohammed Tanveer', details: 'mohammedtanveer005@ybl', type: 'upi'},
 ];
 
 
-export default function InternationalTransferPage() {
+function InternationalTransferContent() {
+    const [beneficiaries, setBeneficiaries] = useState<Beneficiary[]>([]);
     const [sendAmount, setSendAmount] = useState('1000.00');
     const [receiveAmount, setReceiveAmount] = useState('24500.00');
     const [sendAmountError, setSendAmountError] = useState('');
@@ -54,6 +69,46 @@ export default function InternationalTransferPage() {
 
     const { toast } = useToast();
     const router = useRouter();
+    const searchParams = useSearchParams();
+
+    useEffect(() => {
+        const storedBeneficiaries = sessionStorage.getItem('beneficiaries');
+        if (storedBeneficiaries) {
+            setBeneficiaries(JSON.parse(storedBeneficiaries));
+        } else {
+            setBeneficiaries(defaultBeneficiaries);
+        }
+    }, []);
+
+     useEffect(() => {
+        const newBeneficiaryName = searchParams.get('newBeneficiaryName');
+        const newBeneficiaryDetails = searchParams.get('newBeneficiaryDetails');
+        const newBeneficiaryType = searchParams.get('newBeneficiaryType');
+        const newBeneficiaryIfsc = searchParams.get('newBeneficiaryIfsc');
+
+        if (newBeneficiaryName && newBeneficiaryDetails && newBeneficiaryType) {
+            const newBeneficiary: Beneficiary = {
+                name: newBeneficiaryName,
+                details: newBeneficiaryDetails,
+                type: newBeneficiaryType as DeliveryMethod,
+                ifsc: newBeneficiaryIfsc || undefined,
+            };
+
+            const updatedBeneficiaries = [...beneficiaries, newBeneficiary];
+            setBeneficiaries(updatedBeneficiaries);
+            sessionStorage.setItem('beneficiaries', JSON.stringify(updatedBeneficiaries));
+            
+            // Clean up URL params
+            const current = new URLSearchParams(Array.from(searchParams.entries()));
+            current.delete('newBeneficiaryName');
+            current.delete('newBeneficiaryDetails');
+            current.delete('newBeneficiaryType');
+            current.delete('newBeneficiaryIfsc');
+            const search = current.toString();
+            const query = search ? `?${search}` : "";
+            router.replace(`${router.pathname}${query}`);
+        }
+    }, [searchParams, router, beneficiaries]);
 
 
     const formatAmount = (num: number) => {
@@ -150,6 +205,19 @@ export default function InternationalTransferPage() {
 
         router.push(`/dashboard/international-transfer/confirmation?${params.toString()}`);
     }
+
+    const handleDeleteReceiver = (beneficiaryToDelete: Beneficiary) => {
+        const updatedBeneficiaries = beneficiaries.filter(b => b.details !== beneficiaryToDelete.details);
+        setBeneficiaries(updatedBeneficiaries);
+        sessionStorage.setItem('beneficiaries', JSON.stringify(updatedBeneficiaries));
+        if (selectedBeneficiary?.details === beneficiaryToDelete.details) {
+            setSelectedBeneficiary(null);
+        }
+        toast({
+            title: 'Receiver Deleted',
+            description: `${beneficiaryToDelete.name} has been removed from your list.`
+        });
+    }
     
     const renderAddReceiver = () => (
         <Link href={getAddReceiverLink()} className="border border-dashed rounded-xl p-3 flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-gray-50">
@@ -163,140 +231,168 @@ export default function InternationalTransferPage() {
     const filteredBeneficiaries = beneficiaries.filter(b => b.type === deliveryMethod);
 
     return (
-        <main className="flex justify-center bg-gray-100">
-            <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
-                <header className="flex items-center p-4 bg-[#0e1a64] text-white">
-                    <Button variant="ghost" size="icon" asChild className="h-10 w-10">
-                        <Link href="/dashboard">
-                            <ChevronLeft className="h-8 w-8 text-white" />
-                        </Link>
-                    </Button>
-                    <h1 className="text-xl font-bold text-center flex-grow -ml-10">
-                        International Transfer
-                    </h1>
-                </header>
-                
-                <div className="flex flex-col flex-grow p-4 space-y-2">
-                     {/* Delivery Method Tabs */}
-                     <Tabs value={deliveryMethod} onValueChange={(value) => {
-                        setDeliveryMethod(value as DeliveryMethod);
-                        setSelectedBeneficiary(null);
-                     }} className="w-full">
-                        <TabsList className="grid w-full grid-cols-3 bg-gray-200">
-                            <TabsTrigger value="bank" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white rounded-md">Bank transfer</TabsTrigger>
-                            <TabsTrigger value="upi" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white rounded-md">UPI</TabsTrigger>
-                            <TabsTrigger value="cash" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white rounded-md">Cash pickup</TabsTrigger>
-                        </TabsList>
-                    </Tabs>
+        <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
+            <header className="flex items-center p-4 bg-[#0e1a64] text-white">
+                <Button variant="ghost" size="icon" asChild className="h-10 w-10">
+                    <Link href="/dashboard">
+                        <ChevronLeft className="h-8 w-8 text-white" />
+                    </Link>
+                </Button>
+                <h1 className="text-xl font-bold text-center flex-grow -ml-10">
+                    International Transfer
+                </h1>
+            </header>
+            
+            <div className="flex flex-col flex-grow p-4 space-y-2">
+                 {/* Delivery Method Tabs */}
+                 <Tabs value={deliveryMethod} onValueChange={(value) => {
+                    setDeliveryMethod(value as DeliveryMethod);
+                    setSelectedBeneficiary(null);
+                 }} className="w-full">
+                    <TabsList className="grid w-full grid-cols-3 bg-gray-200">
+                        <TabsTrigger value="bank" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white rounded-md">Bank transfer</TabsTrigger>
+                        <TabsTrigger value="upi" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white rounded-md">UPI</TabsTrigger>
+                        <TabsTrigger value="cash" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white rounded-md">Cash pickup</TabsTrigger>
+                    </TabsList>
+                </Tabs>
 
 
-                    {/* Send Box */}
-                    <div className="border rounded-xl p-3 space-y-1">
-                        <div className="flex justify-between items-center">
-                            <span className="text-muted-foreground text-sm">You send</span>
-                            <div className="flex items-center gap-2">
-                                <UaeFlagIcon />
-                                <span className="font-semibold">AED</span>
-                            </div>
-                        </div>
-                        <Input
-                            type="number"
-                            inputMode="decimal"
-                            value={sendAmount}
-                            onChange={(e) => handleSendAmountChange(e.target.value)}
-                            onBlur={() => handleBlur('send')}
-                            className="text-2xl font-bold h-10 text-right border-none focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner"
-                            placeholder="0.00"
-                        />
-                         {sendAmountError && <p className="text-red-500 text-xs mt-1">{sendAmountError}</p>}
-                    </div>
-
-                    {/* Conversion Details */}
-                    <div className="relative flex my-2 h-8 items-center">
-                        <div className="absolute left-3 top-0 bottom-0 w-px bg-gray-300"></div>
-                        <div className="space-y-1 text-left text-xs relative pl-6">
-                           <div className="flex items-center">
-                               <div className="absolute left-[7.5px] w-2 h-2 rounded-full bg-blue-500"></div>
-                               <p className="text-muted-foreground ml-2">1 AED = {EXCHANGE_RATE.toFixed(2)} INR</p>
-                           </div>
-                           <div className="flex items-center">
-                               <div className="absolute left-[7.5px] w-2 h-2 rounded-full bg-red-500"></div>
-                               <p className="text-muted-foreground ml-2">Fee: {TRANSACTION_FEE.toFixed(2)} AED</p>
-                           </div>
+                {/* Send Box */}
+                <div className="border rounded-xl p-3 space-y-1">
+                    <div className="flex justify-between items-center">
+                        <span className="text-muted-foreground text-sm">You send</span>
+                        <div className="flex items-center gap-2">
+                            <UaeFlagIcon />
+                            <span className="font-semibold">AED</span>
                         </div>
                     </div>
-                    
-                    {/* Receive Box */}
-                     <div className="border rounded-xl p-3 space-y-1">
-                        <div className="flex justify-between items-center">
-                            <span className="text-muted-foreground text-sm">Receiver gets</span>
-                            <div className="flex items-center gap-2">
-                                <IndiaFlagIcon />
-                                <span className="font-semibold">INR</span>
-                            </div>
-                        </div>
-                        <Input
-                            type="number"
-                            inputMode="decimal"
-                            value={receiveAmount}
-                            onChange={(e) => handleReceiveAmountChange(e.target.value)}
-                            onBlur={() => handleBlur('receive')}
-                            className="text-2xl font-bold h-10 text-right border-none focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner"
-                            placeholder="0.00"
-                        />
-                    </div>
-                    
-                    <div className="space-y-2 pt-2">
-                        <h2 className="text-md font-bold text-gray-800">Choose Receiver</h2>
-                        <div className="grid grid-cols-2 gap-2">
-                            {filteredBeneficiaries.map((beneficiary) => (
-                                <div 
-                                    key={beneficiary.details}
-                                    onClick={() => setSelectedBeneficiary(beneficiary)}
-                                    className={`border-2 rounded-xl p-3 flex flex-col justify-between cursor-pointer ${selectedBeneficiary?.details === beneficiary.details ? 'border-[#00bf63]' : 'border-gray-200'}`}
-                                >
-                                    <div>
-                                        <p className="font-bold text-sm">{beneficiary.name}</p>
-                                        <p className="text-xs text-muted-foreground mt-1 truncate">{beneficiary.details}</p>
-                                        {beneficiary.type === 'bank' && <p className="text-xs text-muted-foreground">IFSC - SBIN0015643</p>}
-                                    </div>
-                                </div>
-                            ))}
-                             {deliveryMethod === 'cash' ? (
-                                <div className="col-span-2">
-                                    {renderAddReceiver()}
-                                </div>
-                            ) : (
-                                renderAddReceiver()
-                            )}
-                        </div>
-                    </div>
-                    
-                    <div className="pt-4 text-center mt-auto pb-20">
-                        <Button 
-                            onClick={handleSendMoney}
-                            size="lg" 
-                            className="w-full bg-[#00bf63] text-white text-lg font-bold hover:bg-[#00bf63]/90 h-12"
-                            disabled={!selectedBeneficiary}
-                        >
-                            <div className="flex items-center justify-center">
-                                Send money
-                                <Rocket className="ml-2 h-5 w-5" />
-                            </div>
-                        </Button>
-                        <p className="text-xs text-muted-foreground mt-2 flex items-center justify-center">
-                            Powered by 
-                            <span className="ml-1 px-1.5 py-0.5 bg-[#0e1a64] text-white rounded-md text-xs">
-                                ABC
-                            </span>
-                        </p>
-                    </div>
-
+                    <Input
+                        type="number"
+                        inputMode="decimal"
+                        value={sendAmount}
+                        onChange={(e) => handleSendAmountChange(e.target.value)}
+                        onBlur={() => handleBlur('send')}
+                        className="text-2xl font-bold h-10 text-right border-none focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner"
+                        placeholder="0.00"
+                    />
+                     {sendAmountError && <p className="text-red-500 text-xs mt-1">{sendAmountError}</p>}
                 </div>
 
-                <BottomNavBar />
+                {/* Conversion Details */}
+                <div className="relative flex my-2 h-8 items-center">
+                    <div className="absolute left-3 top-0 bottom-0 w-px bg-gray-300"></div>
+                    <div className="space-y-1 text-left text-xs relative pl-6">
+                       <div className="flex items-center">
+                           <div className="absolute left-[7.5px] w-2 h-2 rounded-full bg-blue-500"></div>
+                           <p className="text-muted-foreground ml-2">1 AED = {EXCHANGE_RATE.toFixed(2)} INR</p>
+                       </div>
+                       <div className="flex items-center">
+                           <div className="absolute left-[7.5px] w-2 h-2 rounded-full bg-red-500"></div>
+                           <p className="text-muted-foreground ml-2">Fee: {TRANSACTION_FEE.toFixed(2)} AED</p>
+                       </div>
+                    </div>
+                </div>
+                
+                {/* Receive Box */}
+                 <div className="border rounded-xl p-3 space-y-1">
+                    <div className="flex justify-between items-center">
+                        <span className="text-muted-foreground text-sm">Receiver gets</span>
+                        <div className="flex items-center gap-2">
+                            <IndiaFlagIcon />
+                            <span className="font-semibold">INR</span>
+                        </div>
+                    </div>
+                    <Input
+                        type="number"
+                        inputMode="decimal"
+                        value={receiveAmount}
+                        onChange={(e) => handleReceiveAmountChange(e.target.value)}
+                        onBlur={() => handleBlur('receive')}
+                        className="text-2xl font-bold h-10 text-right border-none focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner"
+                        placeholder="0.00"
+                    />
+                </div>
+                
+                <div className="space-y-2 pt-2">
+                    <h2 className="text-md font-bold text-gray-800">Choose Receiver</h2>
+                    <div className="grid grid-cols-2 gap-2">
+                        {filteredBeneficiaries.map((beneficiary) => (
+                            <div 
+                                key={beneficiary.details}
+                                onClick={() => setSelectedBeneficiary(beneficiary)}
+                                className={`relative border-2 rounded-xl p-3 flex flex-col justify-between cursor-pointer ${selectedBeneficiary?.details === beneficiary.details ? 'border-[#00bf63]' : 'border-gray-200'}`}
+                            >
+                                <AlertDialog>
+                                    <AlertDialogTrigger asChild>
+                                        <Button variant="ghost" size="icon" className="absolute top-1 right-1 h-6 w-6 text-gray-400 hover:bg-red-100 hover:text-red-600">
+                                            <Trash2 className="h-4 w-4" />
+                                        </Button>
+                                    </AlertDialogTrigger>
+                                    <AlertDialogContent className="max-w-xs mx-auto">
+                                        <AlertDialogHeader>
+                                            <AlertDialogTitle>Delete Receiver?</AlertDialogTitle>
+                                            <AlertDialogDescription>
+                                                Are you sure you want to delete {beneficiary.name}? This action cannot be undone.
+                                            </AlertDialogDescription>
+                                        </AlertDialogHeader>
+                                        <AlertDialogFooter className="grid grid-cols-2 gap-2">
+                                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                            <AlertDialogAction onClick={() => handleDeleteReceiver(beneficiary)} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
+                                        </AlertDialogFooter>
+                                    </AlertDialogContent>
+                                </AlertDialog>
+
+                                <div>
+                                    <p className="font-bold text-sm pr-6">{beneficiary.name}</p>
+                                    <p className="text-xs text-muted-foreground mt-1 truncate">{beneficiary.details}</p>
+                                    {beneficiary.ifsc && <p className="text-xs text-muted-foreground">IFSC - {beneficiary.ifsc}</p>}
+                                </div>
+                            </div>
+                        ))}
+                         {deliveryMethod === 'cash' ? (
+                            <div className="col-span-2">
+                                {renderAddReceiver()}
+                            </div>
+                        ) : (
+                            renderAddReceiver()
+                        )}
+                    </div>
+                </div>
+                
+                <div className="pt-4 text-center mt-auto pb-20">
+                    <Button 
+                        onClick={handleSendMoney}
+                        size="lg" 
+                        className="w-full bg-[#00bf63] text-white text-lg font-bold hover:bg-[#00bf63]/90 h-12"
+                        disabled={!selectedBeneficiary || !!sendAmountError}
+                    >
+                        <div className="flex items-center justify-center">
+                            Send money
+                            <Rocket className="ml-2 h-5 w-5" />
+                        </div>
+                    </Button>
+                    <p className="text-xs text-muted-foreground mt-2 flex items-center justify-center">
+                        Powered by 
+                        <span className="ml-1 px-1.5 py-0.5 bg-[#0e1a64] text-white rounded-md text-xs">
+                            ABC
+                        </span>
+                    </p>
+                </div>
 
             </div>
+
+            <BottomNavBar />
+        </div>
+    );
+}
+
+
+export default function InternationalTransferPage() {
+    return (
+        <main className="flex justify-center bg-gray-100">
+            <Suspense fallback={<div>Loading...</div>}>
+                <InternationalTransferContent />
+            </Suspense>
         </main>
     );
 }

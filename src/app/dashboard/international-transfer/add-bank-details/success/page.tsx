@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { CheckCircle, ChevronLeft } from 'lucide-react';
@@ -17,20 +17,24 @@ function SuccessContent() {
     const ifscCode = searchParams.get('ifscCode');
 
     const handleContinue = () => {
-        // In a real app, you'd likely use a global state for transfer amount.
-        // For now, we'll use some default values.
-        const defaultTransferParams = new URLSearchParams({
-            sendAmount: '1000.00',
-            receiveAmount: '24500.00',
-            exchangeRate: '24.5',
-            fee: '15.00',
-            beneficiaryName: fullName || 'N/A',
-            beneficiaryDetails: `A/c # ${accountNumber?.slice(-4)}`,
-            deliveryMethod: 'bank',
+        const transferParams = new URLSearchParams({
+            newBeneficiaryName: fullName || '',
+            newBeneficiaryDetails: `A/c # ${accountNumber}`,
+            newBeneficiaryType: 'bank',
+            newBeneficiaryIfsc: ifscCode || '',
         });
 
-        router.push(`/dashboard/international-transfer/confirmation?${defaultTransferParams.toString()}`);
+        router.push(`/dashboard/international-transfer?${transferParams.toString()}`);
     }
+    
+    // Automatically continue after a delay
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            handleContinue();
+        }, 3000);
+        return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     return (
         <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">

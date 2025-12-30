@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ChevronLeft } from 'lucide-react';
@@ -13,13 +14,30 @@ import { useToast } from '@/hooks/use-toast';
 export default function CashPickupDetailsPage() {
     const router = useRouter();
     const { toast } = useToast();
+    const [fullName, setFullName] = useState('');
+    const [mobile, setMobile] = useState('');
 
      const handleAddReceiver = () => {
+         if (!fullName || !mobile) {
+            toast({
+                variant: 'destructive',
+                title: 'Missing Information',
+                description: 'Please fill out all fields.',
+            });
+            return;
+        }
+        
+        const transferParams = new URLSearchParams({
+            newBeneficiaryName: fullName,
+            newBeneficiaryDetails: `Mobile: ${mobile}`,
+            newBeneficiaryType: 'cash',
+        });
+
         toast({
             title: 'Receiver Added',
             description: 'The new cash pickup receiver has been saved.',
         });
-        router.push('/dashboard/international-transfer');
+        router.push(`/dashboard/international-transfer?${transferParams.toString()}`);
     }
 
     return (
@@ -45,7 +63,7 @@ export default function CashPickupDetailsPage() {
                         <CardContent className="space-y-4">
                             <div className="space-y-2">
                                 <Label htmlFor="fullName">Receiver's Full Name</Label>
-                                <Input id="fullName" placeholder="As per government ID" />
+                                <Input id="fullName" placeholder="As per government ID" value={fullName} onChange={e => setFullName(e.target.value)} />
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="address">Receiver's Full Address</Label>
@@ -53,7 +71,7 @@ export default function CashPickupDetailsPage() {
                             </div>
                              <div className="space-y-2">
                                 <Label htmlFor="mobile">Receiver's Mobile Number</Label>
-                                <Input id="mobile" type="tel" placeholder="+91 XXXX XXXX" />
+                                <Input id="mobile" type="tel" placeholder="+91 XXXX XXXX" value={mobile} onChange={e => setMobile(e.target.value)} />
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="relationship">Relationship with Receiver</Label>

@@ -14,13 +14,31 @@ import { useToast } from '@/hooks/use-toast';
 export default function UpiDetailsPage() {
     const router = useRouter();
     const { toast } = useToast();
+    const [fullName, setFullName] = useState('');
+    const [upiId, setUpiId] = useState('');
+
 
     const handleAddReceiver = () => {
+        if (!fullName || !upiId) {
+            toast({
+                variant: 'destructive',
+                title: 'Missing Information',
+                description: 'Please fill out all fields.',
+            });
+            return;
+        }
+
+        const transferParams = new URLSearchParams({
+            newBeneficiaryName: fullName,
+            newBeneficiaryDetails: upiId,
+            newBeneficiaryType: 'upi',
+        });
+
         toast({
             title: 'Receiver Added',
             description: 'The new UPI receiver has been saved.',
         });
-        router.push('/dashboard/international-transfer');
+        router.push(`/dashboard/international-transfer?${transferParams.toString()}`);
     }
 
     return (
@@ -46,11 +64,11 @@ export default function UpiDetailsPage() {
                         <CardContent className="space-y-4">
                             <div className="space-y-2">
                                 <Label htmlFor="fullName">Receiver's Full Name</Label>
-                                <Input id="fullName" placeholder="Enter full name" />
+                                <Input id="fullName" placeholder="Enter full name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="upiId">UPI ID (VPA)</Label>
-                                <Input id="upiId" placeholder="e.g., example@okhdfcbank" />
+                                <Input id="upiId" placeholder="e.g., example@okhdfcbank" value={upiId} onChange={(e) => setUpiId(e.target.value)} />
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="relationship">Relationship with Receiver</Label>
