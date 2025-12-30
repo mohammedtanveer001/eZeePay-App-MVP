@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, MouseEvent } from 'react';
+import { useState, useEffect, MouseEvent, Suspense } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, Plus, Rocket, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -20,7 +20,6 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Suspense } from 'react';
 
 
 const UaeFlagIcon = () => (
@@ -85,6 +84,7 @@ function InternationalTransferContent() {
         const newBeneficiaryDetails = searchParams.get('newBeneficiaryDetails');
         const newBeneficiaryType = searchParams.get('newBeneficiaryType');
         const newBeneficiaryIfsc = searchParams.get('newBeneficiaryIfsc');
+        const fromSuccess = searchParams.get('fromSuccess');
 
         if (newBeneficiaryName && newBeneficiaryDetails && newBeneficiaryType) {
             const newBeneficiary: Beneficiary = {
@@ -94,24 +94,39 @@ function InternationalTransferContent() {
                 ifsc: newBeneficiaryIfsc || undefined,
             };
             
+            let updatedBeneficiaries = [...beneficiaries];
             if (!beneficiaries.some(b => b.details === newBeneficiary.details)) {
-                const updatedBeneficiaries = [...beneficiaries, newBeneficiary];
+                updatedBeneficiaries = [...beneficiaries, newBeneficiary];
                 setBeneficiaries(updatedBeneficiaries);
                 sessionStorage.setItem('beneficiaries', JSON.stringify(updatedBeneficiaries));
             }
             
-            // Clean up URL params
-            const current = new URLSearchParams(Array.from(searchParams.entries()));
-            current.delete('newBeneficiaryName');
-            current.delete('newBeneficiaryDetails');
-            current.delete('newBeneficiaryType');
-            current.delete('newBeneficiaryIfsc');
-            const search = current.toString();
-            const query = search ? `?${search}` : "";
-            router.replace(`/dashboard/international-transfer${query}`);
+            if (fromSuccess === 'true') {
+                 const params = new URLSearchParams({
+                    sendAmount: sendAmount || '0',
+                    receiveAmount: receiveAmount || '0',
+                    exchangeRate: EXCHANGE_RATE.toString(),
+                    fee: TRANSACTION_FEE.toString(),
+                    beneficiaryName: newBeneficiary.name,
+                    beneficiaryDetails: newBeneficiary.details,
+                    deliveryMethod: newBeneficiary.type,
+                });
+                router.push(`/dashboard/international-transfer/confirmation?${params.toString()}`);
+            } else {
+                // Clean up URL params if not redirecting
+                const current = new URLSearchParams(Array.from(searchParams.entries()));
+                current.delete('newBeneficiaryName');
+                current.delete('newBeneficiaryDetails');
+                current.delete('newBeneficiaryType');
+                current.delete('newBeneficiaryIfsc');
+                current.delete('fromSuccess');
+                const search = current.toString();
+                const query = search ? `?${search}` : "";
+                router.replace(`/dashboard/international-transfer${query}`);
+            }
         }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [searchParams, beneficiaries, router]);
+    }, [searchParams, router]);
 
 
     const formatAmount = (num: number) => {

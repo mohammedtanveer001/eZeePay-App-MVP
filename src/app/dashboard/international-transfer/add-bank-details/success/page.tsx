@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { CheckCircle, ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 
 function SuccessContent() {
@@ -15,19 +15,19 @@ function SuccessContent() {
     const fullName = searchParams.get('fullName');
     const accountNumber = searchParams.get('accountNumber');
     const ifscCode = searchParams.get('ifscCode');
-
+    
     const handleContinue = () => {
-        const transferParams = new URLSearchParams({
+        const params = new URLSearchParams({
             newBeneficiaryName: fullName || '',
             newBeneficiaryDetails: `A/c # ${accountNumber}`,
             newBeneficiaryType: 'bank',
             newBeneficiaryIfsc: ifscCode || '',
+            fromSuccess: 'true',
         });
 
-        router.push(`/dashboard/international-transfer?${transferParams.toString()}`);
+        router.push(`/dashboard/international-transfer?${params.toString()}`);
     }
     
-    // Automatically continue after a delay
     useEffect(() => {
         const timer = setTimeout(() => {
             handleContinue();
