@@ -239,15 +239,23 @@ export default function DashboardPage() {
           </div>
 
           {/* Action Icons */}
-          <div className="grid grid-cols-4 gap-4 p-4 text-center">
-              {actionItems.map((item) => (
-                  <Link href={item.href} key={item.label} className="flex flex-col items-center gap-2 cursor-pointer">
-                      <Button variant="outline" size="icon" className="h-14 w-14 rounded-full bg-blue-50 border-blue-200">
-                          <item.icon className="h-7 w-7 text-blue-800" />
-                      </Button>
-                      <p className="text-xs font-medium text-gray-700 text-center">{item.label}</p>
+          <div className="p-4">
+            <div className="flex justify-between items-center mb-2">
+                  <h2 className="text-lg font-bold text-gray-800">All Features</h2>
+                  <Link href="/dashboard/all-features" className="text-sm font-semibold text-[#00bf63]">
+                      See All
                   </Link>
-              ))}
+              </div>
+            <div className="grid grid-cols-4 gap-4 text-center">
+                {actionItems.map((item) => (
+                    <Link href={item.href} key={item.label} className="flex flex-col items-center gap-2 cursor-pointer">
+                        <Button variant="outline" size="icon" className="h-14 w-14 rounded-full bg-blue-50 border-blue-200">
+                            <item.icon className="h-7 w-7 text-blue-800" />
+                        </Button>
+                        <p className="text-xs font-medium text-gray-700 text-center">{item.label}</p>
+                    </Link>
+                ))}
+            </div>
           </div>
 
           {/* Recent Transactions */}
@@ -259,7 +267,7 @@ export default function DashboardPage() {
                   </Link>
               </div>
               <div className="space-y-4">
-                  {transactions.map((tx, index) => (
+                  {transactions.slice(0, 10).map((tx, index) => (
                       <div key={index} className="flex items-center justify-between">
                           <div className="flex items-center gap-4">
                               <div className="p-2 bg-gray-100 rounded-full">
