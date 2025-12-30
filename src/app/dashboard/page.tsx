@@ -209,9 +209,14 @@ export default function DashboardPage() {
                       <p className="text-sm opacity-80">Account balance</p>
                       <p className="text-2xl font-bold">AED {accountBalance.toFixed(2)}</p>
                       {isCardLocked && (
-                          <div className="mt-2 flex items-center gap-2 text-red-600 bg-red-100 p-2 rounded-lg">
-                            <Lock className="h-5 w-5" />
-                            <p className="text-sm font-semibold">Your card is locked.</p>
+                          <div className="mt-2 flex items-center justify-between gap-2 text-red-600 bg-red-100 p-2 rounded-lg">
+                            <div className="flex items-center gap-2">
+                                <Lock className="h-5 w-5" />
+                                <p className="text-sm font-semibold">Your card is locked.</p>
+                            </div>
+                            <Button asChild variant="link" className="text-red-600 h-auto p-0 font-bold">
+                                <Link href="/dashboard/card-controls">Manage</Link>
+                            </Button>
                           </div>
                       )}
                       </CardContent>
@@ -241,34 +246,34 @@ export default function DashboardPage() {
           </div>
         
           {/* Activate Card */}
-          {isCardOrdered && !isCardActivated && (
-            <div className="p-4">
-              <Card className="bg-red-50 border-red-200">
-                <CardContent className="p-4 flex flex-col items-start gap-3">
-                  <div className="flex items-center gap-3">
-                    <ShieldCheck className="h-8 w-8 text-red-600" />
-                    <div>
-                      <h3 className="font-bold text-red-800">
-                        When your new card has arrived!
-                      </h3>
-                      <p className="text-sm text-red-700">
-                        Activate it to start using it.
-                      </p>
+          <div className={cn(!isCardOrdered || isCardActivated ? "p-2" : "p-4")}>
+            {isCardOrdered && !isCardActivated && (
+                <Card className="bg-red-50 border-red-200">
+                    <CardContent className="p-4 flex flex-col items-start gap-3">
+                    <div className="flex items-center gap-3">
+                        <ShieldCheck className="h-8 w-8 text-red-600" />
+                        <div>
+                        <h3 className="font-bold text-red-800">
+                            When your new card has arrived!
+                        </h3>
+                        <p className="text-sm text-red-700">
+                            Activate it to start using it.
+                        </p>
+                        </div>
                     </div>
-                  </div>
-                  <Button
-                    asChild
-                    className="bg-[#00bf63] hover:bg-[#00bf63]/90 text-white w-full mt-2"
-                  >
-                    <Link href="/dashboard/activate-card">Activate</Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            </div>
-          )}
+                    <Button
+                        asChild
+                        className="bg-[#00bf63] hover:bg-[#00bf63]/90 text-white w-full mt-2"
+                    >
+                        <Link href="/dashboard/activate-card">Activate</Link>
+                    </Button>
+                    </CardContent>
+                </Card>
+            )}
+          </div>
 
           {/* Send Money Card */}
-          <div className="p-4">
+          <div className="px-4">
             <Link href="/dashboard/international-transfer">
               <div className="bg-accent text-foreground rounded-xl p-4 flex items-center justify-between cursor-pointer">
                   <div>
@@ -427,5 +432,3 @@ export default function DashboardPage() {
     </main>
   );
 }
-
-    
