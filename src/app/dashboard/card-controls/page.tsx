@@ -8,16 +8,36 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Switch } from '@/components/ui/switch';
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+  } from "@/components/ui/alert-dialog";
+import { useToast } from '@/hooks/use-toast';
+import { Separator } from '@/components/ui/separator';
 
-const controlOptions = [
-    { label: 'Lock Card', icon: Lock, action: () => console.log('Lock Card') },
-    { label: 'Unlock Card', icon: Unlock, action: () => console.log('Unlock Card') },
-    { label: 'Apply for New Card', icon: CreditCard, action: () => console.log('Apply New Card') },
-    { label: 'Set/Reset PIN', icon: KeyRound, action: () => console.log('Set PIN') },
-];
+const CARD_FEE = 28.50;
+const VAT_RATE = 0.05;
 
 export default function CardControlsPage() {
     const [isCardLocked, setIsCardLocked] = useState(false);
+    const { toast } = useToast();
+
+    const vatAmount = CARD_FEE * VAT_RATE;
+    const totalAmount = CARD_FEE + vatAmount;
+
+    const handleApplyForNewCard = () => {
+        toast({
+            title: "Application Submitted",
+            description: "Your new card application has been received.",
+        });
+    }
 
     return (
         <main className="flex justify-center bg-gray-100">
@@ -54,11 +74,42 @@ export default function CardControlsPage() {
                                 </div>
                                 <Switch checked={isCardLocked} onCheckedChange={setIsCardLocked} />
                            </div>
+                            <AlertDialog>
+                               <AlertDialogTrigger asChild>
+                                    <Button variant="outline" className="w-full justify-start gap-3">
+                                        <CreditCard />
+                                        Apply for a New Card
+                                    </Button>
+                               </AlertDialogTrigger>
+                               <AlertDialogContent className="max-w-xs mx-auto">
+                                    <AlertDialogHeader>
+                                        <AlertDialogTitle>Confirm New Card Application</AlertDialogTitle>
+                                        <AlertDialogDescription>
+                                            A fee will be charged for the new card. Please review the details below.
+                                        </AlertDialogDescription>
+                                    </AlertDialogHeader>
+                                    <div className="space-y-2 text-sm">
+                                        <div className="flex justify-between">
+                                            <span className="text-muted-foreground">Card Fee</span>
+                                            <span className="font-medium">AED {CARD_FEE.toFixed(2)}</span>
+                                        </div>
+                                        <div className="flex justify-between">
+                                            <span className="text-muted-foreground">5% VAT</span>
+                                            <span className="font-medium">AED {vatAmount.toFixed(2)}</span>
+                                        </div>
+                                        <Separator />
+                                        <div className="flex justify-between font-bold text-base">
+                                            <span>Total Amount</span>
+                                            <span>AED {totalAmount.toFixed(2)}</span>
+                                        </div>
+                                    </div>
+                                    <AlertDialogFooter className="grid grid-cols-2 gap-2">
+                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                        <AlertDialogAction onClick={handleApplyForNewCard}>Confirm</AlertDialogAction>
+                                    </AlertDialogFooter>
+                               </AlertDialogContent>
+                            </AlertDialog>
 
-                           <Button variant="outline" className="w-full justify-start gap-3">
-                                <CreditCard />
-                                Apply for a New Card
-                           </Button>
                            <Button variant="outline" className="w-full justify-start gap-3">
                                 <KeyRound />
                                 Set / Reset PIN
