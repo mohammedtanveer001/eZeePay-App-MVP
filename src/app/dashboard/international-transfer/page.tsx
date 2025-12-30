@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { ChevronLeft, ChevronDown, ChevronRight, Landmark, Banknote, Users } from 'lucide-react';
+import { ChevronLeft, ChevronDown, Landmark, Banknote, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -90,20 +90,25 @@ export default function InternationalTransferPage() {
                     {/* Conversion Details */}
                     <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
                         <AccordionItem value="item-1" className="border-b-0">
-                            <AccordionTrigger className="text-sm py-2 hover:no-underline justify-center gap-2">
-                                <span className="text-muted-foreground">Transaction Details</span>
-                                <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 text-muted-foreground" />
-                            </AccordionTrigger>
+                            <div className="relative my-[-1rem]">
+                                <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gray-300"></div>
+                                <div className="relative flex justify-center">
+                                    <AccordionTrigger className="text-sm py-2 hover:no-underline justify-center gap-2 bg-white px-2">
+                                        <span className="text-muted-foreground">Transaction Details</span>
+                                        <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 text-muted-foreground" />
+                                    </AccordionTrigger>
+                                </div>
+                            </div>
                             <AccordionContent>
-                                <div className="relative flex items-center justify-center h-20">
-                                    <div className="w-px h-full bg-gray-300 absolute" />
-                                    <div className="absolute left-0 w-full flex flex-col justify-around h-full">
+                                <div className="relative flex items-center justify-center h-20 -my-4">
+                                    <div className="w-px h-full bg-gray-300 absolute left-1/2 -translate-x-1/2" />
+                                    <div className="absolute left-0 w-full flex flex-col justify-around h-full pl-[calc(50%-0.5rem)]">
                                         <div className="flex items-center">
-                                            <div className="w-2 h-2 bg-blue-500 rounded-full z-10"></div>
+                                            <div className="w-2 h-2 bg-blue-500 rounded-full z-10 -ml-1"></div>
                                             <p className="text-xs text-muted-foreground ml-3">1 AED = {EXCHANGE_RATE.toFixed(2)} INR</p>
                                         </div>
                                         <div className="flex items-center">
-                                            <div className="w-2 h-2 bg-red-500 rounded-full z-10"></div>
+                                            <div className="w-2 h-2 bg-red-500 rounded-full z-10 -ml-1"></div>
                                             <p className="text-xs text-muted-foreground ml-3">Fee: {TRANSACTION_FEE.toFixed(2)} AED</p>
                                         </div>
                                     </div>
