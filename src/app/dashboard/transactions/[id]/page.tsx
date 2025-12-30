@@ -1,13 +1,14 @@
 'use client';
 
 import Link from 'next/link';
+import { use } from 'react';
 import { ChevronLeft, CheckCircle, HelpCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 
-export default function TransactionDetailPage({ params }: { params: { id: string } }) {
-    const { id } = params;
+export default function TransactionDetailPage({ params }: { params: Promise<{ id: string }> }) {
+    const { id } = use(params);
     const transaction = {
         amount: '- AED 101.00',
         description: 'Etisalat Mobile Top-up',
@@ -85,9 +86,11 @@ export default function TransactionDetailPage({ params }: { params: { id: string
                     </Card>
 
                     <div className="pt-6">
-                        <Button variant="outline" className="w-full justify-center gap-2">
-                           <HelpCircle className="h-5 w-5" />
-                           Need Help?
+                        <Button variant="outline" className="w-full justify-center gap-2" asChild>
+                            <Link href="/dashboard/chat">
+                                <HelpCircle className="h-5 w-5" />
+                                Need Help?
+                            </Link>
                         </Button>
                     </div>
 

@@ -23,16 +23,16 @@ import { Badge } from '@/components/ui/badge';
 import { BottomNavBar } from '@/components/bottom-nav-bar';
 
 const transactions = [
-    { icon: 'SalaryReceived', description: 'Salary Received', subDescription: null, amount: '+ AED 1200.00', time: '01 Jul 2024' },
-    { icon: 'MTU', description: 'Etisalat Mobile Top-up', subDescription: 'Fee: AED 1.00', amount: '- AED 101.00', time: '02 Jul 2024' },
-    { icon: 'P2PSend', description: 'Sent to Ahmed', subDescription: 'eZ to eZ', amount: '- AED 150.00', time: '03 Jul 2024' },
-    { icon: 'OnlineTransaction', description: 'Amazon.ae Purchase', subDescription: null, amount: '- AED 350.00', time: '04 Jul 2024' },
-    { icon: 'P2PReceive', description: 'Received from Fatima', subDescription: 'eZ to eZ', amount: '+ AED 200.00', time: '05 Jul 2024' },
-    { icon: 'MoneyTransfer', description: 'International Transfer', subDescription: 'Fee: AED 15.00', amount: '- AED 1015.00', time: '06 Jul 2024' },
-    { icon: 'SalaryAdvance', description: 'Salary Advance Taken', subDescription: 'Fee: AED 50.00', amount: '+ AED 500.00', time: '07 Jul 2024' },
-    { icon: 'CardTransaction', description: 'Carrefour Hypermarket', subDescription: null, amount: '- AED 275.50', time: '08 Jul 2024' },
-    { icon: 'ILOE', description: 'ILOE Insurance Purchase', subDescription: null, amount: '- AED 5.00', time: '09 Jul 2024' },
-    { icon: 'DeclineFee', description: 'ATM Cash Withdrawal Decline Fee', subDescription: 'Fee: AED 2.10', amount: '- AED 2.10', time: '10 Jul 2024' },
+    { id: '1', icon: 'SalaryReceived', description: 'Salary Received', subDescription: null, amount: '+ AED 1200.00', time: '01 Jul 2024' },
+    { id: '2', icon: 'MTU', description: 'Etisalat Mobile Top-up', subDescription: 'Fee: AED 1.00', amount: '- AED 101.00', time: '02 Jul 2024' },
+    { id: '3', icon: 'P2PSend', description: 'Sent to Ahmed', subDescription: 'eZ to eZ', amount: '- AED 150.00', time: '03 Jul 2024' },
+    { id: '4', icon: 'OnlineTransaction', description: 'Amazon.ae Purchase', subDescription: null, amount: '- AED 350.00', time: '04 Jul 2024' },
+    { id: '5', icon: 'P2PReceive', description: 'Received from Fatima', subDescription: 'eZ to eZ', amount: '+ AED 200.00', time: '05 Jul 2024' },
+    { id: '6', icon: 'MoneyTransfer', description: 'International Transfer', subDescription: 'Fee: AED 15.00', amount: '- AED 1015.00', time: '06 Jul 2024' },
+    { id: '7', icon: 'SalaryAdvance', description: 'Salary Advance Taken', subDescription: 'Fee: AED 50.00', amount: '+ AED 500.00', time: '07 Jul 2024' },
+    { id: '8', icon: 'CardTransaction', description: 'Carrefour Hypermarket', subDescription: null, amount: '- AED 275.50', time: '08 Jul 2024' },
+    { id: '9', icon: 'ILOE', description: 'ILOE Insurance Purchase', subDescription: null, amount: '- AED 5.00', time: '09 Jul 2024' },
+    { id: '10', icon: 'DeclineFee', description: 'ATM Cash Withdrawal Decline Fee', subDescription: 'Fee: AED 2.10', amount: '- AED 2.10', time: '10 Jul 2024' },
 ];
 
 const actionItems = [
@@ -169,11 +169,13 @@ export default function DashboardPage() {
                   </Avatar>
                   <p className="font-bold text-lg">Hi Mariam!</p>
                 </div>
-                <Button variant="ghost" size="icon">
-                  <div className="relative h-8 w-8">
-                    <MessageSquare className="absolute -left-1 -top-1 h-10 w-10 text-white" />
-                    <MessageSquare className="absolute left-1 top-1 h-10 w-10 text-white/50 fill-white/50" />
-                  </div>
+                <Button variant="ghost" size="icon" asChild>
+                  <Link href="/dashboard/chat">
+                    <div className="relative h-8 w-8">
+                      <MessageSquare className="absolute -left-1 -top-1 h-10 w-10 text-white" />
+                      <MessageSquare className="absolute left-1 top-1 h-10 w-10 text-white/50 fill-white/50" />
+                    </div>
+                  </Link>
                 </Button>
               </header>
 
@@ -267,8 +269,8 @@ export default function DashboardPage() {
                   </Link>
               </div>
               <div className="space-y-4">
-                  {transactions.slice(0, 10).map((tx, index) => (
-                      <div key={index} className="flex items-center justify-between">
+                  {transactions.slice(0, 10).map((tx) => (
+                      <Link href={`/dashboard/transactions/${tx.id}`} key={tx.id} className="flex items-center justify-between cursor-pointer hover:bg-gray-50 p-1 rounded-lg">
                           <div className="flex items-center gap-4">
                               <div className="p-2 bg-gray-100 rounded-full">
                                   <TransactionIcon icon={tx.icon} />
@@ -286,7 +288,7 @@ export default function DashboardPage() {
                           <p className={`font-bold text-sm ml-4 whitespace-nowrap ${tx.amount.startsWith('-') ? 'text-red-500' : 'text-green-500'}`}>
                               {tx.amount}
                           </p>
-                      </div>
+                      </Link>
                   ))}
               </div>
           </div>
