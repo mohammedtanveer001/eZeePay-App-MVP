@@ -25,35 +25,38 @@ export default function LoginPage() {
             </Link>
           </Button>
         </header>
-       <div className="flex flex-col items-center justify-center text-center flex-grow w-full max-w-sm p-4 mx-auto">
-        <div className="mb-8">
-            <h1 className="text-2xl font-semibold mb-4 text-white">Welcome to</h1>
-        </div>
-        
-        <p className="text-sm text-gray-300 mb-8">Enter registered mobile number</p>
-        
-        <div className="w-full flex items-center gap-2 mb-4">
-            <Button variant="outline" className="bg-white text-[#0e1a64] h-12 w-32 flex items-center justify-between">
-              <UaeFlagIcon />
-              <span>+971</span>
-              <ChevronDown className="h-4 w-4" />
-            </Button>
-            <Input
-              type="tel"
-              placeholder="50 100 1234"
-              className="h-12 bg-white text-lg text-gray-500 text-center"
-            />
+
+       <div className="flex flex-col flex-grow w-full max-w-sm mx-auto">
+        <div className="text-center pt-8">
+            <h1 className="text-2xl font-semibold text-white">Welcome to</h1>
         </div>
 
-        <p className="text-sm text-white">
-          New User?{' '}
-          <Link href="/register" className="font-semibold text-[#00bf63] underline">
-            Register Now
-          </Link>
-        </p>
-      </div>
+        <div className="flex-grow flex flex-col items-center justify-center p-4">
+          <p className="text-sm text-gray-300 mb-4">Enter registered mobile number</p>
+          
+          <div className="w-full flex items-center gap-2 mb-4 max-w-xs">
+              <Button variant="outline" className="bg-white text-[#0e1a64] h-12 w-32 flex items-center justify-between">
+                <UaeFlagIcon />
+                <span>+971</span>
+                <ChevronDown className="h-4 w-4" />
+              </Button>
+              <Input
+                type="tel"
+                placeholder="50 100 1234"
+                className="h-12 bg-white text-lg text-gray-500 text-center"
+              />
+          </div>
 
-      <div className="w-full max-w-sm p-4 pb-8 mx-auto">
+          <p className="text-sm text-white">
+            New User?{' '}
+            <Link href="/register" className="font-semibold text-[#00bf63] underline">
+              Register Now
+            </Link>
+          </p>
+        </div>
+       </div>
+
+      <div className="w-full max-w-sm p-4 pb-8 mx-auto mt-auto">
         <Button className="w-full h-12 bg-[#fcd739] text-[#0e1a64] text-lg font-bold hover:bg-[#fcd739]/90">
           Continue
           <ArrowRight className="ml-2 h-5 w-5" />
