@@ -94,12 +94,12 @@ export default function InternationalTransferPage() {
                         </div>
                         <Accordion type="single" collapsible className="w-full">
                             <AccordionItem value="item-1" className="border-b-0">
-                                <div className="flex items-center gap-2 px-2 text-sm">
-                                    <AccordionTrigger noChevron className="py-2 hover:no-underline [&[data-state=open]>svg]:rotate-180 w-auto p-0">
-                                        <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200" />
-                                    </AccordionTrigger>
-                                    <span className="text-muted-foreground">Transaction Details</span>
-                                </div>
+                                <AccordionTrigger className="py-2 hover:no-underline text-sm w-full justify-start gap-2 px-2">
+                                    <div className="flex items-center gap-2">
+                                      <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200" />
+                                      <span className="text-muted-foreground">Transaction Details</span>
+                                    </div>
+                                </AccordionTrigger>
                                 <AccordionContent>
                                     <div className="space-y-2 text-left text-xs pl-8 pt-2">
                                         <p className="text-muted-foreground">1 AED = {EXCHANGE_RATE.toFixed(2)} INR</p>
