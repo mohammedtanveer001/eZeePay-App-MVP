@@ -18,6 +18,7 @@ export default function ActivateCardPage() {
     const [pin, setPin] = useState<string[]>(['', '', '', '']);
     const [confirmPin, setConfirmPin] = useState<string[]>(['', '', '', '']);
     const [showPin, setShowPin] = useState(false);
+    const [error, setError] = useState('');
     const { toast } = useToast();
     const router = useRouter();
     const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -30,6 +31,7 @@ export default function ActivateCardPage() {
     };
 
     const handleNext = () => {
+        setError(''); // Reset error on each action
         if (step === 'enterDigits') {
             if (last4.join('').length === 4 && /^\d{4}$/.test(last4.join(''))) {
                 inputRefs.current = [];
@@ -50,7 +52,7 @@ export default function ActivateCardPage() {
                 sessionStorage.setItem('cardStatus', JSON.stringify({ locked: false, ordered: false, activated: true }));
                 setStep('success');
             } else {
-                toast({ variant: 'destructive', title: 'PINs Do Not Match', description: 'Please re-enter your PIN.' });
+                setError('PINs do not match. Please re-enter your PIN.');
                 setConfirmPin(['', '', '', '']);
                 setPin(['', '', '', '']);
                 inputRefs.current = [];
@@ -133,6 +135,7 @@ export default function ActivateCardPage() {
                         <CardHeader>
                             <CardTitle>Set Your PIN</CardTitle>
                             <CardDescription>Choose a 4-digit PIN for your card.</CardDescription>
+                            {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
                         </CardHeader>
                         <CardContent className="space-y-4">
                             {renderPinInputs(pin, setPin)}
