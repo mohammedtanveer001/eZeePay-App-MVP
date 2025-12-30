@@ -75,15 +75,17 @@ export default function TransactionsPage() {
                                     <div className="p-2 bg-gray-100 rounded-full">
                                         <TransactionIcon icon={tx.icon} />
                                     </div>
-                                    <div>
-                                        <p className="font-semibold text-gray-700">{tx.description}</p>
-                                        {tx.subDescription && (
-                                            <p className="text-xs text-gray-500">{tx.subDescription}</p>
-                                        )}
-                                        <p className="text-xs text-gray-500">{tx.time}</p>
+                                    <div className="flex-grow">
+                                        <p className="font-semibold text-gray-700 text-sm leading-tight">{tx.description}</p>
+                                        <div className="flex justify-between text-xs text-gray-500 leading-tight">
+                                            <span>{tx.time}</span>
+                                            {tx.subDescription && (
+                                                <span className="font-medium">{tx.subDescription}</span>
+                                            )}
+                                        </div>
                                     </div>
                                 </div>
-                                <p className={`font-bold ${tx.amount.startsWith('-') ? 'text-red-500' : 'text-green-500'}`}>
+                                <p className={`font-bold text-sm ml-4 whitespace-nowrap ${tx.amount.startsWith('-') ? 'text-red-500' : 'text-green-500'}`}>
                                     {tx.amount}
                                 </p>
                             </div>

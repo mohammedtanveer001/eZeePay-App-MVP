@@ -23,16 +23,16 @@ import { Badge } from '@/components/ui/badge';
 import { BottomNavBar } from '@/components/bottom-nav-bar';
 
 const transactions = [
-    { icon: 'SalaryReceived', description: 'Salary Received', amount: '+ AED 1200.00', time: '01 Jul 2024' },
-    { icon: 'MTU', description: 'Etisalat Mobile Top-up', amount: '- AED 101.00', time: '02 Jul 2024' },
-    { icon: 'P2PSend', description: 'Sent to Ahmed', amount: '- AED 150.00', time: '03 Jul 2024' },
-    { icon: 'OnlineTransaction', description: 'Amazon.ae Purchase', amount: '- AED 350.00', time: '04 Jul 2024' },
-    { icon: 'P2PReceive', description: 'Received from Fatima', amount: '+ AED 200.00', time: '05 Jul 2024' },
-    { icon: 'MoneyTransfer', description: 'International Transfer', amount: '- AED 1015.00', time: '06 Jul 2024' },
-    { icon: 'SalaryAdvance', description: 'Salary Advance Taken', amount: '+ AED 500.00', time: '07 Jul 2024' },
-    { icon: 'CardTransaction', description: 'Carrefour Hypermarket', amount: '- AED 275.50', time: '08 Jul 2024' },
-    { icon: 'ILOE', description: 'ILOE Insurance Purchase', amount: '- AED 5.00', time: '09 Jul 2024' },
-    { icon: 'DeclineFee', description: 'ATM Cash Withdrawal Decline Fee', amount: '- AED 2.10', time: '10 Jul 2024' },
+    { icon: 'SalaryReceived', description: 'Salary Received', subDescription: null, amount: '+ AED 1200.00', time: '01 Jul 2024' },
+    { icon: 'MTU', description: 'Etisalat Mobile Top-up', subDescription: 'Fee: AED 1.00', amount: '- AED 101.00', time: '02 Jul 2024' },
+    { icon: 'P2PSend', description: 'Sent to Ahmed', subDescription: 'eZ to eZ', amount: '- AED 150.00', time: '03 Jul 2024' },
+    { icon: 'OnlineTransaction', description: 'Amazon.ae Purchase', subDescription: null, amount: '- AED 350.00', time: '04 Jul 2024' },
+    { icon: 'P2PReceive', description: 'Received from Fatima', subDescription: 'eZ to eZ', amount: '+ AED 200.00', time: '05 Jul 2024' },
+    { icon: 'MoneyTransfer', description: 'International Transfer', subDescription: 'Fee: AED 15.00', amount: '- AED 1015.00', time: '06 Jul 2024' },
+    { icon: 'SalaryAdvance', description: 'Salary Advance Taken', subDescription: 'Fee: AED 50.00', amount: '+ AED 500.00', time: '07 Jul 2024' },
+    { icon: 'CardTransaction', description: 'Carrefour Hypermarket', subDescription: null, amount: '- AED 275.50', time: '08 Jul 2024' },
+    { icon: 'ILOE', description: 'ILOE Insurance Purchase', subDescription: null, amount: '- AED 5.00', time: '09 Jul 2024' },
+    { icon: 'DeclineFee', description: 'ATM Cash Withdrawal Decline Fee', subDescription: 'Fee: AED 2.10', amount: '- AED 2.10', time: '10 Jul 2024' },
 ];
 
 const actionItems = [
@@ -265,12 +265,17 @@ export default function DashboardPage() {
                               <div className="p-2 bg-gray-100 rounded-full">
                                   <TransactionIcon icon={tx.icon} />
                               </div>
-                              <div>
-                                  <p className="font-semibold text-gray-700">{tx.description}</p>
-                                  <p className="text-xs text-gray-500">{tx.time}</p>
-                              </div>
+                              <div className="flex-grow">
+                                <p className="font-semibold text-gray-700 text-sm leading-tight">{tx.description}</p>
+                                <div className="flex justify-between text-xs text-gray-500 leading-tight">
+                                    <span>{tx.time}</span>
+                                    {tx.subDescription && (
+                                        <span className="font-medium">{tx.subDescription}</span>
+                                    )}
+                                </div>
+                            </div>
                           </div>
-                          <p className={`font-bold ${tx.amount.startsWith('-') ? 'text-red-500' : 'text-green-500'}`}>
+                          <p className={`font-bold text-sm ml-4 whitespace-nowrap ${tx.amount.startsWith('-') ? 'text-red-500' : 'text-green-500'}`}>
                               {tx.amount}
                           </p>
                       </div>
