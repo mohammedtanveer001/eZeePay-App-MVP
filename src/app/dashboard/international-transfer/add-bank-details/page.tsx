@@ -142,10 +142,18 @@ export default function AddBankDetailsPage() {
             ifscCode,
         });
 
-        if (sendAmount) params.set('sendAmount', sendAmount);
-        if (receiveAmount) params.set('receiveAmount', receiveAmount);
+        if (sendAmount && parseFloat(sendAmount) > 0) {
+            params.set('sendAmount', sendAmount);
+        }
+        if (receiveAmount && parseFloat(receiveAmount) > 0) {
+            params.set('receiveAmount', receiveAmount);
+        }
 
-        router.push(`/dashboard/international-transfer/add-bank-details/success?${params.toString()}`);
+        if (params.get('sendAmount')) {
+             router.push(`/dashboard/international-transfer/add-bank-details/success?${params.toString()}`);
+        } else {
+            router.push('/dashboard/receivers');
+        }
     }
 
     const handleBranchChange = (branchIfsc: string) => {
