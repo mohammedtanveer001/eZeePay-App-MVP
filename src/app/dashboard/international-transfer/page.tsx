@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, Landmark, Banknote, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -12,6 +12,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select"
+import { useToast } from '@/hooks/use-toast';
 
 const UaeFlagIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="24" viewBox="0 0 4 3" className="rounded-sm">
@@ -32,20 +33,80 @@ const IndiaFlagIcon = () => (
 );
 
 const EXCHANGE_RATE = 24.5;
-const TRANSACTION_FEE = 15;
+const TRANSACTION_FEE = 15; // AED
+const MIN_SEND_AMOUNT_AED = 10;
 
 export default function InternationalTransferPage() {
-    const [sendAmount, setSendAmount] = useState('1000');
+    const [sendAmount, setSendAmount] = useState('1000.00');
+    const [receiveAmount, setReceiveAmount] = useState('24132.50');
+    const [lastEdited, setLastEdited] = useState<'send' | 'receive'>('send');
+    const { toast } = useToast();
 
-    const receiveAmount = useMemo(() => {
-        const amount = parseFloat(sendAmount);
-        if (isNaN(amount) || amount <= 0) {
-            return '0.00';
+    const formatAmount = (num: number) => {
+        if (isNaN(num) || num < 0) return '0.00';
+        return num.toFixed(2);
+    }
+    
+    const minReceiveAmountINR = (MIN_SEND_AMOUNT_AED - TRANSACTION_FEE) > 0 ? (MIN_SEND_AMOUNT_AED - TRANSACTION_FEE) * EXCHANGE_RATE : 0;
+
+
+    const handleSendAmountChange = (value: string) => {
+        setSendAmount(value);
+        setLastEdited('send');
+
+        const amount = parseFloat(value);
+        if (!isNaN(amount) && amount > 0) {
+            const amountAfterFee = amount - TRANSACTION_FEE;
+            const newReceiveAmount = amountAfterFee > 0 ? amountAfterFee * EXCHANGE_RATE : 0;
+            setReceiveAmount(formatAmount(newReceiveAmount));
+        } else {
+            setReceiveAmount('0.00');
         }
-        const amountAfterFee = amount - TRANSACTION_FEE;
-        if(amountAfterFee < 0) return '0.00'
-        return (amountAfterFee * EXCHANGE_RATE).toFixed(2);
-    }, [sendAmount]);
+    };
+
+    const handleReceiveAmountChange = (value: string) => {
+        setReceiveAmount(value);
+        setLastEdited('receive');
+
+        const amount = parseFloat(value);
+        if (!isNaN(amount) && amount > 0) {
+            const newSendAmount = (amount / EXCHANGE_RATE) + TRANSACTION_FEE;
+            setSendAmount(formatAmount(newSendAmount));
+        } else {
+            setSendAmount(formatAmount(TRANSACTION_FEE));
+        }
+    };
+
+    const handleBlur = (field: 'send' | 'receive') => {
+        if (field === 'send') {
+            const sendValue = parseFloat(sendAmount);
+            if (!isNaN(sendValue) && sendValue < MIN_SEND_AMOUNT_AED) {
+                toast({
+                    title: 'Minimum Amount',
+                    description: `The minimum amount to send is AED ${MIN_SEND_AMOUNT_AED}.`,
+                    variant: 'destructive',
+                });
+                handleSendAmountChange(formatAmount(MIN_SEND_AMOUNT_AED));
+            } else {
+                handleSendAmountChange(formatAmount(sendValue));
+            }
+        } else { // field === 'receive'
+            const receiveValue = parseFloat(receiveAmount);
+            const sendValue = (receiveValue / EXCHANGE_RATE) + TRANSACTION_FEE;
+
+            if (!isNaN(sendValue) && sendValue < MIN_SEND_AMOUNT_AED) {
+                 toast({
+                    title: 'Minimum Amount',
+                    description: `The amount is less than the minimum transfer of AED ${MIN_SEND_AMOUNT_AED}.`,
+                    variant: 'destructive',
+                });
+                const minReceive = (MIN_SEND_AMOUNT_AED - TRANSACTION_FEE) * EXCHANGE_RATE;
+                handleReceiveAmountChange(formatAmount(minReceive > 0 ? minReceive : 0));
+            } else {
+                handleReceiveAmountChange(formatAmount(receiveValue));
+            }
+        }
+    };
 
     return (
         <main className="flex justify-center bg-gray-100">
@@ -75,15 +136,16 @@ export default function InternationalTransferPage() {
                             type="number"
                             inputMode="decimal"
                             value={sendAmount}
-                            onChange={(e) => setSendAmount(e.target.value)}
-                            className="text-3xl font-bold h-14 text-right border-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                            onChange={(e) => handleSendAmountChange(e.target.value)}
+                            onBlur={() => handleBlur('send')}
+                            className="text-3xl font-bold h-14 text-right border-none focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner"
                             placeholder="0.00"
                         />
                     </div>
 
                     {/* Conversion Details */}
                     <div className="relative pl-8 my-4">
-                        <div className="absolute left-4 top-0 h-full w-px bg-gray-300"></div>
+                        <div className="absolute left-4 top-0 bottom-0 w-px bg-gray-300"></div>
                         <div className="space-y-4 text-left text-sm relative">
                             <div className="flex items-center">
                                 <div className="absolute left-[-18px] w-2 h-2 rounded-full bg-blue-500"></div>
@@ -97,7 +159,7 @@ export default function InternationalTransferPage() {
                     </div>
                     
                     {/* Receive Box */}
-                    <div className="border rounded-xl p-4 space-y-2">
+                     <div className="border rounded-xl p-4 space-y-2">
                         <div className="flex justify-between items-center">
                             <span className="text-muted-foreground">Receiver gets</span>
                             <div className="flex items-center gap-2">
@@ -106,10 +168,12 @@ export default function InternationalTransferPage() {
                             </div>
                         </div>
                         <Input
-                            type="text"
+                            type="number"
+                            inputMode="decimal"
                             value={receiveAmount}
-                            readOnly
-                            className="text-3xl font-bold h-14 text-right border-none focus-visible:ring-0 focus-visible:ring-offset-0 bg-white"
+                            onChange={(e) => handleReceiveAmountChange(e.target.value)}
+                            onBlur={() => handleBlur('receive')}
+                            className="text-3xl font-bold h-14 text-right border-none focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner"
                             placeholder="0.00"
                         />
                     </div>
