@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowDownCircle, ArrowRightLeft, Briefcase, ChevronLeft, CreditCard, FileText, Send, Smartphone, Users, XCircle } from 'lucide-react';
+import { ArrowDownCircle, ArrowRightLeft, Briefcase, ChevronLeft, CreditCard, FileText, Rocket, Send, Smartphone, Users, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const transactions = [
@@ -10,7 +10,7 @@ const transactions = [
     { icon: 'P2PSend', description: 'Sent to Ahmed', subDescription: 'eZ to eZ', amount: '- AED 150.00', time: '03 Jul 2024' },
     { icon: 'OnlineTransaction', description: 'Amazon.ae Purchase', subDescription: null, amount: '- AED 350.00', time: '04 Jul 2024' },
     { icon: 'P2PReceive', description: 'Received from Fatima', subDescription: 'eZ to eZ', amount: '+ AED 200.00', time: '05 Jul 2024' },
-    { icon: 'MoneyTransfer', description: 'International Transfer to India', subDescription: 'Fee: AED 15.00', amount: '- AED 1015.00', time: '06 Jul 2024' },
+    { icon: 'MoneyTransfer', description: 'International Transfer', subDescription: 'Fee: AED 15.00', amount: '- AED 1015.00', time: '06 Jul 2024' },
     { icon: 'SalaryAdvance', description: 'Salary Advance Taken', subDescription: 'Fee: AED 50.00', amount: '+ AED 500.00', time: '07 Jul 2024' },
     { icon: 'CardTransaction', description: 'Carrefour Hypermarket', subDescription: null, amount: '- AED 275.50', time: '08 Jul 2024' },
     { icon: 'ILOE', description: 'ILOE Insurance Purchase', subDescription: null, amount: '- AED 5.00', time: '09 Jul 2024' },
@@ -41,7 +41,7 @@ const TransactionIcon = ({ icon }: { icon: string }) => {
         case 'OnlineTransaction':
             return <CreditCard className={`${className} text-purple-500`} />;
         case 'MoneyTransfer':
-            return <ArrowRightLeft className={`${className} text-orange-500`} />;
+            return <Rocket className={`${className} text-blue-500`} />;
         case 'SalaryAdvance':
             return <Briefcase className={`${className} text-yellow-600`} />;
         case 'CardTransaction':
