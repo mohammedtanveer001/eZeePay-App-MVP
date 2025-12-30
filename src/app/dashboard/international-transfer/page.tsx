@@ -38,7 +38,7 @@ const MIN_SEND_AMOUNT_AED = 10;
 
 export default function InternationalTransferPage() {
     const [sendAmount, setSendAmount] = useState('1000.00');
-    const [receiveAmount, setReceiveAmount] = useState('24132.50');
+    const [receiveAmount, setReceiveAmount] = useState('24500.00');
     const [lastEdited, setLastEdited] = useState<'send' | 'receive'>('send');
     const [sendAmountError, setSendAmountError] = useState('');
     const { toast } = useToast();
@@ -48,9 +48,6 @@ export default function InternationalTransferPage() {
         return num.toFixed(2);
     }
     
-    const minReceiveAmountINR = (MIN_SEND_AMOUNT_AED - TRANSACTION_FEE) > 0 ? (MIN_SEND_AMOUNT_AED - TRANSACTION_FEE) * EXCHANGE_RATE : 0;
-
-
     const handleSendAmountChange = (value: string) => {
         setSendAmount(value);
         setLastEdited('send');
@@ -64,8 +61,7 @@ export default function InternationalTransferPage() {
         }
 
         if (!isNaN(amount) && amount > 0) {
-            const amountAfterFee = amount - TRANSACTION_FEE;
-            const newReceiveAmount = amountAfterFee > 0 ? amountAfterFee * EXCHANGE_RATE : 0;
+            const newReceiveAmount = amount * EXCHANGE_RATE;
             setReceiveAmount(formatAmount(newReceiveAmount));
         } else {
             setReceiveAmount('0.00');
@@ -78,7 +74,7 @@ export default function InternationalTransferPage() {
 
         const amount = parseFloat(value);
         if (!isNaN(amount) && amount > 0) {
-            const newSendAmount = (amount / EXCHANGE_RATE) + TRANSACTION_FEE;
+            const newSendAmount = amount / EXCHANGE_RATE;
              if (newSendAmount < MIN_SEND_AMOUNT_AED) {
                 setSendAmountError(`Amount is less than the minimum transfer of AED ${MIN_SEND_AMOUNT_AED}.`);
             } else {
@@ -86,7 +82,7 @@ export default function InternationalTransferPage() {
             }
             setSendAmount(formatAmount(newSendAmount));
         } else {
-            setSendAmount(formatAmount(TRANSACTION_FEE));
+            setSendAmount('0.00');
         }
     };
 
