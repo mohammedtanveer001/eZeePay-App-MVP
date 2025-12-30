@@ -26,17 +26,10 @@ export default function LoginPage() {
           </Button>
         </header>
 
-       <div className="flex flex-col flex-grow w-full max-w-sm mx-auto px-4 pt-8">
-        <div className="text-center">
-            <h1 className="text-2xl font-semibold text-white">Welcome to</h1>
-            <div className="flex items-center justify-center font-bold my-4 font-body h-20">
-              <span className="text-5xl text-[#fcd739]">e</span>
-              <span className="text-8xl font-black text-[#1400ff] -mx-1 tracking-tighter">Z</span>
-              <div className="flex flex-col justify-between h-full py-1">
-                <span className="text-2xl text-[#fcd739]">ee</span>
-                <span className="text-2xl text-[#fcd739]">Pay</span>
-              </div>
-            </div>
+       <div className="flex flex-col flex-grow w-full max-w-sm mx-auto px-4 pt-8 text-center">
+        <h1 className="text-2xl font-semibold text-white">Welcome to</h1>
+        <div className="my-4">
+            <span className="text-6xl font-bold text-[#fcd739]">eZeePay</span>
         </div>
 
         <div className="flex flex-col items-center justify-start pt-16 p-4 space-y-4">
