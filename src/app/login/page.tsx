@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
@@ -29,7 +29,14 @@ export default function LoginPage() {
        <div className="flex flex-col flex-grow w-full max-w-sm mx-auto px-4 pt-8">
         <div className="text-center">
             <h1 className="text-2xl font-semibold text-white">Welcome to</h1>
-            <h2 className="text-5xl font-bold text-white my-4">eZeePay</h2>
+            <div className="flex items-center justify-center font-bold my-4 font-body h-20">
+              <span className="text-5xl text-[#fcd739]">e</span>
+              <span className="text-8xl font-black text-[#1400ff] -mx-1 tracking-tighter">Z</span>
+              <div className="flex flex-col justify-between h-full py-1">
+                <span className="text-2xl text-[#fcd739]">ee</span>
+                <span className="text-2xl text-[#fcd739]">Pay</span>
+              </div>
+            </div>
         </div>
 
         <div className="flex flex-col items-center justify-start pt-16 p-4 space-y-4">
@@ -39,7 +46,7 @@ export default function LoginPage() {
               <Button variant="outline" className="bg-white text-[#0e1a64] h-12 w-32 flex items-center justify-between">
                 <UaeFlagIcon />
                 <span>+971</span>
-                <ChevronDown className="h-4 w-4" />
+                <ChevronRight className="h-4 w-4 rotate-90" />
               </Button>
               <Input
                 type="tel"
