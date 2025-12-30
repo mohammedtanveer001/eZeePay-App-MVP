@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ChevronLeft, Plus } from 'lucide-react';
+import { ChevronLeft, Plus, Rocket } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
@@ -215,12 +215,14 @@ export default function InternationalTransferPage() {
 
                 </div>
 
-                <div className="p-6 mt-auto">
+                <div className="p-6 mt-auto text-center">
                     <Button asChild size="lg" className="w-full bg-[#00bf63] text-white text-lg font-bold hover:bg-[#00bf63]/90 h-12">
-                        <Link href={getContinueLink()}>
-                            Continue
+                        <Link href={getContinueLink()} className="flex items-center justify-center">
+                            Send money
+                            <Rocket className="ml-2 h-5 w-5" />
                         </Link>
                     </Button>
+                    <p className="text-xs text-muted-foreground mt-2">Powered by ABC</p>
                 </div>
             </div>
         </main>
