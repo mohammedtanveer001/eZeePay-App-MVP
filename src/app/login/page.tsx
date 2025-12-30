@@ -19,9 +19,9 @@ export default function LoginPage() {
     <main className="flex justify-center bg-gray-200">
       <div className="w-full max-w-sm min-h-screen bg-[#0e1a64] shadow-2xl flex flex-col">
         <header className="flex justify-start p-4">
-          <Button variant="ghost" size="icon" asChild>
+          <Button variant="ghost" size="icon" asChild className="h-12 w-12">
             <Link href="/">
-              <ChevronLeft className="h-8 w-8 text-white" />
+              <ChevronLeft className="h-10 w-10 text-white" />
             </Link>
           </Button>
         </header>
