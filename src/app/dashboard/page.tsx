@@ -187,7 +187,7 @@ export default function DashboardPage() {
 
         {/* Send Money Card */}
         <div className="p-4">
-          <div className="bg-[#fcd739] text-[#0e1a64] rounded-xl p-4 flex items-center justify-between">
+          <div className="bg-accent text-foreground rounded-xl p-4 flex items-center justify-between">
               <div>
                   <p className="font-semibold">Send money to India</p>
                   <div className="flex items-center gap-2 mt-1">
@@ -198,8 +198,8 @@ export default function DashboardPage() {
                       <IndiaFlagIcon />
                   </div>
               </div>
-              <Button variant="default" size="icon" className="h-14 w-14 rounded-full bg-[#0e1a64] text-white hover:bg-[#0e1a64]/90">
-                  <Rocket className="h-7 w-7" />
+              <Button variant="default" size="icon" className="h-14 w-14 rounded-full bg-primary hover:bg-primary/90">
+                  <Rocket className="h-7 w-7 text-[#0e1a64]" />
               </Button>
           </div>
         </div>
