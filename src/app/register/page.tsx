@@ -8,7 +8,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { FinVerseLogo } from '@/components/finverse-logo';
 
 export default function RegisterPage() {
   return (
@@ -22,7 +21,6 @@ export default function RegisterPage() {
         </Button>
         <Card className="shadow-2xl">
           <CardHeader className="items-center text-center space-y-2 pt-8">
-            <FinVerseLogo />
             <CardTitle className="text-2xl pt-4">Create your account</CardTitle>
             <CardDescription>
               This is the placeholder registration page.
