@@ -1,7 +1,6 @@
 'use client';
 
 import { Suspense, useEffect } from 'react';
-import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { CheckCircle, ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -51,10 +50,8 @@ function SuccessContent() {
     return (
         <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
             <header className="flex items-center p-4 bg-[#0e1a64] text-white">
-                <Button variant="ghost" size="icon" asChild className="h-10 w-10">
-                    <Link href="/dashboard/international-transfer">
-                        <ChevronLeft className="h-8 w-8 text-white" />
-                    </Link>
+                <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => router.push('/dashboard/international-transfer')}>
+                    <ChevronLeft className="h-8 w-8 text-white" />
                 </Button>
                 <h1 className="text-xl font-bold text-center flex-grow -ml-10">
                     Beneficiary Added

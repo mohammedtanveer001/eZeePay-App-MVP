@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -14,6 +14,7 @@ import { useToast } from '@/hooks/use-toast';
 export default function UpiDetailsPage() {
     const router = useRouter();
     const { toast } = useToast();
+    const searchParams = useSearchParams();
     const [fullName, setFullName] = useState('');
     const [upiId, setUpiId] = useState('');
 
@@ -28,12 +29,18 @@ export default function UpiDetailsPage() {
             return;
         }
 
+        const sendAmount = searchParams.get('sendAmount');
+        const receiveAmount = searchParams.get('receiveAmount');
+
         const transferParams = new URLSearchParams({
             newBeneficiaryName: fullName,
             newBeneficiaryDetails: upiId,
             newBeneficiaryType: 'upi',
         });
 
+        if (sendAmount) transferParams.set('sendAmount', sendAmount);
+        if (receiveAmount) transferParams.set('receiveAmount', receiveAmount);
+        
         toast({
             title: 'Receiver Added',
             description: 'The new UPI receiver has been saved.',
