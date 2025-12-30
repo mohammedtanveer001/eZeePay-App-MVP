@@ -83,20 +83,20 @@ export default function LocalReceiversPage() {
                         onClick={() => handleSelectReceiver(receiver)}
                         className="relative border rounded-xl p-3 flex items-center justify-between cursor-pointer hover:bg-gray-50"
                     >
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-3 overflow-hidden">
                             <div className="p-2 bg-gray-100 rounded-full">
                                 <Landmark className="h-5 w-5 text-blue-600" />
                             </div>
-                            <div>
-                                <p className="font-bold text-sm">{receiver.name}</p>
+                            <div className="flex-grow overflow-hidden">
+                                <p className="font-bold text-sm truncate">{receiver.name}</p>
                                 <p className="text-xs text-muted-foreground mt-1 truncate">{receiver.bankName}</p>
-                                <p className="text-xs text-muted-foreground">IBAN: {receiver.iban}</p>
+                                <p className="text-xs text-muted-foreground truncate">IBAN: {receiver.iban}</p>
                             </div>
                         </div>
 
                         <AlertDialog>
                             <AlertDialogTrigger asChild>
-                                <Button variant="ghost" size="icon" className="h-8 w-8 text-gray-400 hover:bg-red-100 hover:text-red-600" onClick={(e) => e.stopPropagation()}>
+                                <Button variant="ghost" size="icon" className="h-8 w-8 text-gray-400 hover:bg-red-100 hover:text-red-600 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
                                     <Trash2 className="h-4 w-4" />
                                 </Button>
                             </AlertDialogTrigger>
