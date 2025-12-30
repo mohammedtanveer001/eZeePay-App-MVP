@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRightLeft, Briefcase, FileText, MessageSquare, Smartphone, Send, Plus, Minus, Rocket, Users } from 'lucide-react';
+import { ArrowDownCircle, ArrowRightLeft, Briefcase, CreditCard, FileText, MessageSquare, Smartphone, Send, Plus, Minus, Rocket, Users, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -23,9 +23,16 @@ import { Badge } from '@/components/ui/badge';
 import { BottomNavBar } from '@/components/bottom-nav-bar';
 
 const transactions = [
-  { icon: 'SalaryReceived', description: 'Salary Received', amount: '+ AED 1200.00', time: '01 Jul 2024' },
-  { icon: 'MTU', description: 'Etisalat Mobile Top-up', amount: '- AED 101.00', time: '02 Jul 2024' },
-  { icon: 'P2PSend', description: 'Sent to Ahmed', amount: '- AED 150.00', time: '03 Jul 2024' },
+    { icon: 'SalaryReceived', description: 'Salary Received', amount: '+ AED 1200.00', time: '01 Jul 2024' },
+    { icon: 'MTU', description: 'Etisalat Mobile Top-up', amount: '- AED 101.00', time: '02 Jul 2024' },
+    { icon: 'P2PSend', description: 'Sent to Ahmed', amount: '- AED 150.00', time: '03 Jul 2024' },
+    { icon: 'OnlineTransaction', description: 'Amazon.ae Purchase', amount: '- AED 350.00', time: '04 Jul 2024' },
+    { icon: 'P2PReceive', description: 'Received from Fatima', amount: '+ AED 200.00', time: '05 Jul 2024' },
+    { icon: 'MoneyTransfer', description: 'International Transfer', amount: '- AED 1015.00', time: '06 Jul 2024' },
+    { icon: 'SalaryAdvance', description: 'Salary Advance Taken', amount: '+ AED 500.00', time: '07 Jul 2024' },
+    { icon: 'CardTransaction', description: 'Carrefour Hypermarket', amount: '- AED 275.50', time: '08 Jul 2024' },
+    { icon: 'ILOE', description: 'ILOE Insurance Purchase', amount: '- AED 5.00', time: '09 Jul 2024' },
+    { icon: 'DeclineFee', description: 'ATM Cash Withdrawal Decline Fee', amount: '- AED 2.10', time: '10 Jul 2024' },
 ];
 
 const actionItems = [
@@ -36,17 +43,31 @@ const actionItems = [
 ];
 
 const TransactionIcon = ({ icon }: { icon: string }) => {
+    const className = "h-6 w-6";
     switch (icon) {
-      case 'P2PSend':
-        return <Send className="h-6 w-6 text-red-500" />;
-      case 'MTU':
-        return <Smartphone className="h-6 w-6 text-blue-500" />;
-      case 'P2PReceive':
-        return <Users className="h-6 w-6 text-green-500" />;
-      case 'SalaryReceived':
-        return <ArrowRightLeft className="h-6 w-6 text-green-500" />;
-      default:
-        return null;
+        case 'SalaryReceived':
+            return <ArrowDownCircle className={`${className} text-green-500`} />;
+        case 'MTU':
+            return <Smartphone className={`${className} text-blue-500`} />;
+        case 'P2PSend':
+            return <Send className={`${className} text-red-500`} />;
+        case 'P2PReceive':
+            return <Users className={`${className} text-green-500`} />;
+        case 'OnlineTransaction':
+            return <CreditCard className={`${className} text-purple-500`} />;
+        case 'MoneyTransfer':
+            return <Rocket className={`${className} text-blue-500`} />;
+        case 'SalaryAdvance':
+            return <Briefcase className={`${className} text-yellow-600`} />;
+        case 'CardTransaction':
+            return <CreditCard className={`${className} text-indigo-500`} />;
+        case 'ILOE':
+            return <FileText className={`${className} text-cyan-500`} />;
+        case 'DeclineFee':
+        case 'SubscriptionFee':
+            return <XCircle className={`${className} text-red-500`} />;
+        default:
+            return null;
     }
   };
 
@@ -199,7 +220,7 @@ export default function DashboardPage() {
               <div className="bg-accent text-foreground rounded-xl p-4 flex items-center justify-between cursor-pointer">
                   <div>
                       <div className="flex items-center gap-2">
-                          <p className="font-semibold">Send money to India</p>
+                          <p className="font-semibold">International transfer</p>
                           <Badge className="bg-[#00bf63] text-[#0e1a64] hover:bg-[#00bf63]/90">Best Rate</Badge>
                       </div>
                       <div className="flex items-center gap-2 mt-1">
