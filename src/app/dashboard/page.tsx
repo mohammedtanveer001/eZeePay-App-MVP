@@ -53,7 +53,7 @@ export default function DashboardPage() {
             </header>
 
             {/* Balance Cards */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="flex flex-col gap-4">
                 <Card className="bg-blue-900/80 text-white shadow-lg rounded-xl">
                     <CardContent className="p-4">
                     <p className="text-sm opacity-80">Account balance</p>
