@@ -105,9 +105,13 @@ export default function InternationalTransferPage() {
                                 <span className="font-semibold">INR</span>
                             </div>
                         </div>
-                        <div className="text-3xl font-bold text-right h-14 flex items-center justify-end px-3">
-                          {receiveAmount}
-                        </div>
+                        <Input
+                            type="text"
+                            value={receiveAmount}
+                            readOnly
+                            className="text-3xl font-bold h-14 text-right border-none focus-visible:ring-0 focus-visible:ring-offset-0 bg-white"
+                            placeholder="0.00"
+                        />
                     </div>
 
                     {/* Delivery Method */}
