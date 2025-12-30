@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, List, Rocket, Bell, Apps } from 'lucide-react';
+import { Home, List, Rocket, Bell, LayoutGrid } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   Sheet,
@@ -18,7 +18,7 @@ const navItems = [
   { href: '/dashboard/transactions', icon: List, label: 'Transactions' },
   { href: '/dashboard/international-transfer', icon: Rocket, label: 'Send', isCenter: true },
   { href: '/dashboard/notifications', icon: Bell, label: 'Alerts' },
-  { href: '#', icon: Apps, label: 'All', isSheet: true },
+  { href: '#', icon: LayoutGrid, label: 'All', isSheet: true },
 ];
 
 const allFeatures = [
