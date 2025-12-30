@@ -198,8 +198,9 @@ export default function DashboardPage() {
                       <IndiaFlagIcon />
                   </div>
               </div>
-              <Button variant="default" size="icon" className="h-14 w-14 rounded-full bg-primary hover:bg-primary/90">
-                  <Rocket className="h-7 w-7 text-[#0e1a64]" />
+              <Button variant="default" size="icon" className="h-16 w-16 rounded-full bg-primary hover:bg-primary/90 flex flex-col items-center justify-center p-1">
+                  <span className="text-xs font-bold text-white">Best Rate</span>
+                  <Rocket className="h-6 w-6" fill="#0e1a64" stroke="#0e1a64" />
               </Button>
           </div>
         </div>
@@ -316,5 +317,3 @@ export default function DashboardPage() {
     </main>
   );
 }
-
-    
