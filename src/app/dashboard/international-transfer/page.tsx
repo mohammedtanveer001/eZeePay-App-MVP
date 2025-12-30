@@ -80,13 +80,13 @@ function InternationalTransferContent() {
     }, []);
 
      useEffect(() => {
-        if (searchParams.has('newBeneficiaryName')) {
-            const newBeneficiaryName = searchParams.get('newBeneficiaryName');
+        const newBeneficiaryName = searchParams.get('newBeneficiaryName');
+        if (newBeneficiaryName) {
             const newBeneficiaryDetails = searchParams.get('newBeneficiaryDetails');
             const newBeneficiaryType = searchParams.get('newBeneficiaryType');
             const newBeneficiaryIfsc = searchParams.get('newBeneficiaryIfsc');
 
-            if (newBeneficiaryName && newBeneficiaryDetails && newBeneficiaryType) {
+            if (newBeneficiaryDetails && newBeneficiaryType) {
                 const newBeneficiary: Beneficiary = {
                     name: newBeneficiaryName,
                     details: newBeneficiaryDetails,
@@ -103,7 +103,10 @@ function InternationalTransferContent() {
                     }
                     return prev;
                 });
-                setSelectedBeneficiary(newBeneficiary);
+
+                if (searchParams.get('fromSuccess') !== 'true') {
+                    setSelectedBeneficiary(newBeneficiary);
+                }
             }
 
             const current = new URLSearchParams(Array.from(searchParams.entries()));
