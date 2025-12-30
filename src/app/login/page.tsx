@@ -21,7 +21,7 @@ export default function LoginPage() {
         <header className="flex justify-start p-4">
           <Button variant="ghost" size="icon" asChild>
             <Link href="/">
-              <ChevronLeft className="h-6 w-6 text-white" />
+              <ChevronLeft className="h-8 w-8 text-white" />
             </Link>
           </Button>
         </header>
