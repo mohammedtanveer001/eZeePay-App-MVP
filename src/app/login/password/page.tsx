@@ -39,10 +39,11 @@ export default function PasswordPage() {
         </header>
 
         <div className="flex flex-col flex-grow w-full max-w-sm mx-auto px-4 pt-8 text-center">
-          <p className="text-xl text-white">Welcome back</p>
           <h1 className="text-6xl font-bold text-[#fcd739]" style={{ fontFamily: 'Inter, sans-serif' }}>
             e<span style={{ color: '#1400ff' }}>Z</span>eePay
           </h1>
+          <p className="text-xl text-white mt-2">Welcome back</p>
+          <p className="text-2xl text-white font-semibold">Mariam!</p>
           
           <div className="flex flex-col items-center justify-start pt-16 p-4 space-y-4">
             <p className="text-sm text-gray-300">Enter your password</p>
