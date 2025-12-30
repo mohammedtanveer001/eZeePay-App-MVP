@@ -82,11 +82,17 @@ export default function InternationalTransferPage() {
                     </div>
 
                     {/* Conversion Details */}
-                    <div className="relative pl-8 my-4 h-8">
+                    <div className="relative pl-8 my-4">
                         <div className="absolute left-4 top-0 h-full w-px bg-gray-300"></div>
-                        <div className="space-y-1 text-left text-xs">
-                            <p className="text-muted-foreground">1 AED = {EXCHANGE_RATE.toFixed(2)} INR</p>
-                            <p className="text-muted-foreground">Fee: {TRANSACTION_FEE.toFixed(2)} AED</p>
+                        <div className="space-y-4 text-left text-sm relative">
+                            <div className="flex items-center">
+                                <div className="absolute left-[-18px] w-2 h-2 rounded-full bg-blue-500"></div>
+                                <p className="text-muted-foreground">1 AED = {EXCHANGE_RATE.toFixed(2)} INR</p>
+                            </div>
+                            <div className="flex items-center">
+                                <div className="absolute left-[-18px] w-2 h-2 rounded-full bg-red-500"></div>
+                                <p className="text-muted-foreground">Fee: {TRANSACTION_FEE.toFixed(2)} AED</p>
+                            </div>
                         </div>
                     </div>
                     
