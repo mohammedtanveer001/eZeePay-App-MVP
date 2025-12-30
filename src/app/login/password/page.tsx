@@ -30,7 +30,7 @@ export default function PasswordPage() {
             <p className="text-sm text-gray-300">Enter your password</p>
             
             <div className="relative w-full max-w-xs flex items-center">
-              <Lock className="absolute left-3 h-6 w-6 text-[#1400ff]" />
+              <Lock className="absolute left-3 h-8 w-8 text-[#1400ff] fill-[#1400ff]" />
               <Input
                 type={showPassword ? 'text' : 'password'}
                 placeholder="XXXXXX"
@@ -42,7 +42,7 @@ export default function PasswordPage() {
                 className="absolute right-1 h-10 w-10 text-gray-400 hover:text-gray-600"
                 onClick={() => setShowPassword(!showPassword)}
               >
-                {showPassword ? <EyeOff className="h-6 w-6" /> : <Eye className="h-6 w-6" />}
+                {showPassword ? <EyeOff className="h-8 w-8" /> : <Eye className="h-8 w-8" />}
               </Button>
             </div>
 
