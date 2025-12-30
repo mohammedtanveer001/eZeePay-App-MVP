@@ -28,23 +28,28 @@ export default function LoginPage() {
 
        <div className="flex flex-col flex-grow w-full max-w-sm mx-auto px-4 pt-8 text-center">
         <h1 className="text-2xl font-semibold text-white">Welcome to</h1>
-        <div className="my-4">
-            <span className="text-6xl font-bold text-[#fcd739]">eZeePay</span>
+        <div className="my-4 flex items-center justify-center font-bold" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <span className="text-6xl" style={{ color: '#fcd739' }}>e</span>
+          <span className="text-9xl leading-none" style={{ color: '#1400ff' }}>Z</span>
+          <div className="flex flex-col items-start justify-between h-[84px] -ml-2">
+            <span className="text-4xl" style={{ color: '#fcd739' }}>ee</span>
+            <span className="text-4xl" style={{ color: '#fcd739' }}>Pay</span>
+          </div>
         </div>
 
         <div className="flex flex-col items-center justify-start pt-16 p-4 space-y-4">
           <p className="text-sm text-gray-300">Enter your registered mobile number</p>
           
           <div className="w-full flex items-center gap-2 max-w-xs">
-              <Button variant="outline" className="bg-white text-[#0e1a64] h-12 w-32 flex items-center justify-between">
+              <Button variant="outline" className="bg-white text-[#0e1a64] h-12 flex items-center justify-between w-auto">
                 <UaeFlagIcon />
-                <span>+971</span>
+                <span className="mx-2">+971</span>
                 <ChevronRight className="h-4 w-4 rotate-90" />
               </Button>
               <Input
                 type="tel"
                 placeholder="50 100 1234"
-                className="h-12 bg-white text-lg text-gray-500 text-center"
+                className="h-12 bg-white text-lg text-gray-500 text-center flex-1"
               />
           </div>
 
@@ -58,7 +63,7 @@ export default function LoginPage() {
        </div>
 
       <div className="w-full max-w-sm p-6 mx-auto mt-auto">
-        <Button size="lg" className="w-full bg-[#fcd739] text-[#0e1a64] text-lg font-bold hover:bg-[#fcd739]/90 h-14">
+        <Button size="lg" className="w-full bg-[#fcd739] text-[#0e1a64] text-lg font-bold hover:bg-[#fcd739]/90 h-12">
           Continue
           <ChevronRight className="ml-2 h-6 w-6 stroke-[3]" />
         </Button>
