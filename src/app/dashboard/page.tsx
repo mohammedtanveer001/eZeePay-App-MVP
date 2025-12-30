@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowRightLeft, Briefcase, FileText, MessageCircle, Smartphone, Send, Plus, Minus } from 'lucide-react';
+import { ArrowRightLeft, Briefcase, FileText, MessageCircle, Smartphone, Send, Plus, Minus, Rocket } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -18,7 +18,6 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-
 
 const transactions = [
   { icon: 'Send', description: 'Sent to John Doe', amount: '- AED 250.00', time: '10:45 AM' },
@@ -45,6 +44,24 @@ const TransactionIcon = ({ icon }: { icon: string }) => {
         return null;
     }
   };
+
+  const UaeFlagIcon = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 4 3" className="rounded-sm">
+        <rect width="1" height="3" fill="#F00" />
+        <rect width="3" height="1" x="1" fill="#00732F" />
+        <rect width="3" height="1" x="1" y="1" fill="#FFF" />
+        <rect width="3" height="1" x="1" y="2" fill="#000" />
+    </svg>
+  );
+  
+  const IndiaFlagIcon = () => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 9 6" className="rounded-sm">
+          <rect width="9" height="2" fill="#FF9933"/>
+          <rect width="9" height="2" y="2" fill="#FFFFFF"/>
+          <rect width="9" height="2" y="4" fill="#138808"/>
+          <circle cx="4.5" cy="3" r="0.8" fill="#000080"/>
+      </svg>
+  );
 
 
 export default function DashboardPage() {
@@ -168,11 +185,23 @@ export default function DashboardPage() {
             </Tabs>
         </div>
 
-        {/* Live Rate */}
-        <div className="p-3 bg-gray-200">
-            <div className="text-sm bg-white rounded-lg p-2 text-center text-gray-800">
-                Live Rate: <span className="font-bold">AED 1 = INR 24.5</span>
-            </div>
+        {/* Send Money Card */}
+        <div className="p-4">
+          <div className="bg-[#fcd739] text-[#0e1a64] rounded-xl p-4 flex items-center justify-between">
+              <div>
+                  <p className="font-semibold">Send money to India</p>
+                  <div className="flex items-center gap-2 mt-1">
+                      <UaeFlagIcon />
+                      <p className="font-bold text-sm">1 AED</p>
+                      <ArrowRightLeft className="h-4 w-4" />
+                      <p className="font-bold text-sm">24.5 INR</p>
+                      <IndiaFlagIcon />
+                  </div>
+              </div>
+              <Button variant="default" size="icon" className="h-14 w-14 rounded-full bg-[#0e1a64] text-white hover:bg-[#0e1a64]/90">
+                  <Rocket className="h-7 w-7" />
+              </Button>
+          </div>
         </div>
 
         {/* Action Icons */}
