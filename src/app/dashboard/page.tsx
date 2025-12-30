@@ -1,7 +1,8 @@
-import { ArrowRightLeft, Briefcase, FileText, MessageCircle, MobileIcon, Send, Smartphone, UserCircle } from 'lucide-react';
+import { ArrowRightLeft, Briefcase, FileText, MessageCircle, Smartphone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Send } from 'lucide-react';
 
 const transactions = [
   { icon: 'Send', description: 'Sent to John Doe', amount: '- AED 250.00', time: '10:45 AM' },
@@ -34,39 +35,45 @@ export default function DashboardPage() {
   return (
     <main className="flex justify-center bg-gray-100">
       <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
-        {/* Header */}
-        <header className="flex justify-between items-center p-4 bg-white">
-          <div className="flex items-center gap-2">
-            <Avatar>
-              <AvatarImage src="https://picsum.photos/seed/1/40/40" />
-              <AvatarFallback>M</AvatarFallback>
-            </Avatar>
-            <div>
-                <p className="text-sm text-gray-500">Welcome Back</p>
-                <p className="font-bold text-lg text-gray-800">Mariam!</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <Button variant="ghost" size="icon">
-              <MessageCircle className="h-6 w-6 text-gray-600" />
-            </Button>
-            <Button variant="ghost" size="icon">
-              <UserCircle className="h-7 w-7 text-gray-600" />
-            </Button>
-          </div>
-        </header>
-
-        {/* Balance Card */}
-        <div className="p-4">
-          <Card className="bg-blue-900 text-white shadow-lg rounded-xl">
-            <CardContent className="p-6">
-              <p className="text-sm opacity-80">Account Balance</p>
-              <p className="text-4xl font-bold">AED 12,345.67</p>
-              <div className="mt-4 text-sm bg-blue-800/70 rounded-lg p-2 text-center">
-                Live Rate: <span className="font-bold">AED 1 = INR 24.5</span>
+        
+        {/* Blue Header Section */}
+        <div className="bg-[#0e1a64] p-4 text-white">
+            {/* Header */}
+            <header className="flex justify-between items-center mb-4">
+              <div className="flex items-center gap-3">
+                <Avatar>
+                  <AvatarImage src="https://picsum.photos/seed/1/40/40" />
+                  <AvatarFallback>M</AvatarFallback>
+                </Avatar>
+                <p className="font-bold text-lg">Hi Mariam!</p>
               </div>
-            </CardContent>
-          </Card>
+              <Button variant="ghost" size="icon">
+                  <MessageCircle className="h-8 w-8 text-white" />
+              </Button>
+            </header>
+
+            {/* Balance Cards */}
+            <div className="grid grid-cols-2 gap-4">
+                <Card className="bg-blue-900/80 text-white shadow-lg rounded-xl">
+                    <CardContent className="p-4">
+                    <p className="text-sm opacity-80">Account balance</p>
+                    <p className="text-2xl font-bold">AED 1,200</p>
+                    </CardContent>
+                </Card>
+                <Card className="bg-blue-900/80 text-white shadow-lg rounded-xl">
+                    <CardContent className="p-4">
+                    <p className="text-sm opacity-80">Savings balance</p>
+                    <p className="text-2xl font-bold">AED 950</p>
+                    </CardContent>
+                </Card>
+            </div>
+        </div>
+
+        {/* Live Rate */}
+        <div className="p-3 bg-gray-200">
+            <div className="text-sm bg-white rounded-lg p-2 text-center text-gray-800">
+                Live Rate: <span className="font-bold">AED 1 = INR 24.5</span>
+            </div>
         </div>
 
         {/* Action Icons */}
