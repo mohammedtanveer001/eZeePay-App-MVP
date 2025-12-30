@@ -5,7 +5,7 @@ import { ChevronLeft, Lock, Unlock, CreditCard, KeyRound } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { BottomNavBar } from '@/components/bottom-nav-bar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { Switch } from '@/components/ui/switch';
 import {
@@ -29,15 +29,34 @@ export default function CardControlsPage() {
     const [isCardLocked, setIsCardLocked] = useState(false);
     const { toast } = useToast();
 
-    const vatAmount = CARD_FEE * VAT_RATE;
-    const totalAmount = CARD_FEE + vatAmount;
+    useEffect(() => {
+        const cardStatus = sessionStorage.getItem('cardStatus');
+        if (cardStatus) {
+            setIsCardLocked(JSON.parse(cardStatus).locked);
+        }
+    }, []);
+    
+    const handleLockChange = (locked: boolean) => {
+        setIsCardLocked(locked);
+        const currentStatus = JSON.parse(sessionStorage.getItem('cardStatus') || '{}');
+        sessionStorage.setItem('cardStatus', JSON.stringify({ ...currentStatus, locked }));
+        toast({
+            title: `Card ${locked ? 'Locked' : 'Unlocked'}`,
+            description: `Your card has been successfully ${locked ? 'locked' : 'unlocked'}.`,
+        });
+    }
 
     const handleApplyForNewCard = () => {
+         const currentStatus = JSON.parse(sessionStorage.getItem('cardStatus') || '{}');
+        sessionStorage.setItem('cardStatus', JSON.stringify({ ...currentStatus, ordered: true, activated: false }));
         toast({
             title: "Application Submitted",
             description: "Your new card application has been received.",
         });
     }
+
+    const vatAmount = CARD_FEE * VAT_RATE;
+    const totalAmount = CARD_FEE + vatAmount;
 
     return (
         <main className="flex justify-center bg-gray-100">
@@ -72,7 +91,7 @@ export default function CardControlsPage() {
                                     {isCardLocked ? <Lock className="h-6 w-6 text-red-500" /> : <Unlock className="h-6 w-6 text-green-500" />}
                                     <span className="font-medium">Lock Card</span>
                                 </div>
-                                <Switch checked={isCardLocked} onCheckedChange={setIsCardLocked} />
+                                <Switch checked={isCardLocked} onCheckedChange={handleLockChange} />
                            </div>
                             <AlertDialog>
                                <AlertDialogTrigger asChild>

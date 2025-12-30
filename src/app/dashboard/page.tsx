@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowDownCircle, ArrowRightLeft, Briefcase, CreditCard, FileText, MessageSquare, Smartphone, Send, Plus, Minus, Rocket, Users, XCircle, Bell } from 'lucide-react';
+import { ArrowDownCircle, ArrowRightLeft, Briefcase, CreditCard, FileText, MessageSquare, Smartphone, Send, Plus, Minus, Rocket, Users, XCircle, Bell, Lock, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -22,6 +22,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 import { BottomNavBar } from '@/components/bottom-nav-bar';
 import { transactions } from '@/lib/transactions';
+import { cn } from '@/lib/utils';
 
 const actionItems = [
     { icon: Rocket, label: 'International transfer', href: '/dashboard/international-transfer' },
@@ -85,6 +86,20 @@ export default function DashboardPage() {
   const [isWithdrawMoneyOpen, setIsWithdrawMoneyOpen] = useState(false);
   const [transferAmount, setTransferAmount] = useState('');
   const { toast } = useToast();
+
+  const [isCardLocked, setIsCardLocked] = useState(false);
+  const [isCardOrdered, setIsCardOrdered] = useState(false);
+  
+  // This would typically be driven by real data
+  useEffect(() => {
+    const cardStatus = sessionStorage.getItem('cardStatus');
+    if (cardStatus) {
+        const { locked, ordered } = JSON.parse(cardStatus);
+        setIsCardLocked(locked);
+        setIsCardOrdered(ordered);
+    }
+  }, [])
+
 
   const handleAddMoney = () => {
     const amount = parseFloat(transferAmount);
@@ -191,6 +206,12 @@ export default function DashboardPage() {
                       <CardContent className="p-4">
                       <p className="text-sm opacity-80">Account balance</p>
                       <p className="text-2xl font-bold">AED {accountBalance.toFixed(2)}</p>
+                      {isCardLocked && (
+                          <div className="mt-2 flex items-center gap-2 text-red-600 bg-red-100 p-2 rounded-lg">
+                            <Lock className="h-5 w-5" />
+                            <p className="text-sm font-semibold">Your card is locked.</p>
+                          </div>
+                      )}
                       </CardContent>
                   </Card>
                 </TabsContent>
@@ -216,9 +237,29 @@ export default function DashboardPage() {
                 </TabsContent>
               </Tabs>
           </div>
+        
+          {/* Activate Card */}
+          {isCardOrdered && (
+            <div className="p-4">
+                <Card className="bg-green-50 border-green-200">
+                    <CardContent className="p-4 flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                            <ShieldCheck className="h-8 w-8 text-green-600" />
+                            <div>
+                                <h3 className="font-bold text-green-800">Your new card has arrived!</h3>
+                                <p className="text-sm text-green-700">Activate it to start using it.</p>
+                            </div>
+                        </div>
+                        <Button asChild className="bg-green-600 hover:bg-green-700">
+                            <Link href="/dashboard/activate-card">Activate</Link>
+                        </Button>
+                    </CardContent>
+                </Card>
+            </div>
+          )}
 
           {/* Send Money Card */}
-          <div className="p-4">
+          <div className="p-4 pt-0">
             <Link href="/dashboard/international-transfer">
               <div className="bg-accent text-foreground rounded-xl p-4 flex items-center justify-between cursor-pointer">
                   <div>
