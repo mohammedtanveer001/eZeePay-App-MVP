@@ -20,6 +20,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
+import { BottomNavBar } from '@/components/bottom-nav-bar';
 
 const transactions = [
   { icon: 'SalaryReceived', description: 'Salary Received', amount: '+ AED 1200.00', time: '01 Jul 2024' },
@@ -135,126 +136,129 @@ export default function DashboardPage() {
   return (
     <main className="flex justify-center bg-gray-100">
       <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
-        
-        {/* Blue Header Section */}
-        <div className="bg-[#0e1a64] p-4 text-white">
-            {/* Header */}
-            <header className="flex justify-between items-center mb-4">
-              <div className="flex items-center gap-3">
-                <Avatar>
-                  <AvatarImage src="https://picsum.photos/seed/1/40/40" />
-                  <AvatarFallback>M</AvatarFallback>
-                </Avatar>
-                <p className="font-bold text-lg">Hi Mariam!</p>
-              </div>
-              <Button variant="ghost" size="icon">
-                <div className="relative h-8 w-8">
-                  <MessageSquare className="absolute -left-1 -top-1 h-10 w-10 text-white" />
-                  <MessageSquare className="absolute left-1 top-1 h-10 w-10 text-white/50 fill-white/50" />
+        <div className="flex-grow overflow-y-auto pb-24">
+          {/* Blue Header Section */}
+          <div className="bg-[#0e1a64] p-4 text-white">
+              {/* Header */}
+              <header className="flex justify-between items-center mb-4">
+                <div className="flex items-center gap-3">
+                  <Avatar>
+                    <AvatarImage src="https://picsum.photos/seed/1/40/40" />
+                    <AvatarFallback>M</AvatarFallback>
+                  </Avatar>
+                  <p className="font-bold text-lg">Hi Mariam!</p>
                 </div>
-              </Button>
-            </header>
-
-            {/* Balance Tabs */}
-            <Tabs defaultValue="account" className="w-full">
-              <TabsList className="grid w-full grid-cols-2 bg-blue-900/50">
-                <TabsTrigger value="account" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white">Account</TabsTrigger>
-                <TabsTrigger value="savings" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white">Savings</TabsTrigger>
-              </TabsList>
-              <TabsContent value="account">
-                <Card className="bg-white text-[#0e1a64] shadow-lg rounded-xl mt-4">
-                    <CardContent className="p-4">
-                    <p className="text-sm opacity-80">Account balance</p>
-                    <p className="text-2xl font-bold">AED {accountBalance.toFixed(2)}</p>
-                    </CardContent>
-                </Card>
-              </TabsContent>
-              <TabsContent value="savings">
-                <Card className="bg-white text-[#0e1a64] shadow-lg rounded-xl mt-4">
-                    <CardContent className="p-4 space-y-3">
-                      <div>
-                        <p className="text-sm opacity-80">Savings balance</p>
-                        <p className="text-2xl font-bold">AED {savingsBalance.toFixed(2)}</p>
-                      </div>
-                      <div className="flex gap-2">
-                        <Button onClick={() => setIsAddMoneyOpen(true)} className="w-full bg-primary/10 text-primary hover:bg-primary/20">
-                            <Plus className="h-5 w-5 mr-2" />
-                            Add Money
-                        </Button>
-                        <Button onClick={() => setIsWithdrawMoneyOpen(true)} className="w-full bg-destructive/10 text-destructive hover:bg-destructive/20">
-                            <Minus className="h-5 w-5 mr-2" />
-                            Withdraw
-                        </Button>
-                      </div>
-                    </CardContent>
-                </Card>
-              </TabsContent>
-            </Tabs>
-        </div>
-
-        {/* Send Money Card */}
-        <div className="p-4">
-          <Link href="/dashboard/international-transfer">
-            <div className="bg-accent text-foreground rounded-xl p-4 flex items-center justify-between cursor-pointer">
-                <div>
-                    <div className="flex items-center gap-2">
-                        <p className="font-semibold">Send money to India</p>
-                        <Badge className="bg-[#00bf63] text-[#0e1a64] hover:bg-[#00bf63]/90">Best Rate</Badge>
-                    </div>
-                    <div className="flex items-center gap-2 mt-1">
-                        <UaeFlagIcon />
-                        <p className="font-bold text-sm">1 AED</p>
-                        <ArrowRightLeft className="h-4 w-4" />
-                        <p className="font-bold text-sm">24.5 INR</p>
-                        <IndiaFlagIcon />
-                    </div>
-                </div>
-                <Button variant="default" size="icon" className="h-16 w-16 rounded-full bg-[#00bf63] hover:bg-[#00bf63]/90 flex flex-col items-center justify-center p-1">
-                    <Rocket className="h-8 w-8" fill="#0e1a64" stroke="#0e1a64" />
+                <Button variant="ghost" size="icon">
+                  <div className="relative h-8 w-8">
+                    <MessageSquare className="absolute -left-1 -top-1 h-10 w-10 text-white" />
+                    <MessageSquare className="absolute left-1 top-1 h-10 w-10 text-white/50 fill-white/50" />
+                  </div>
                 </Button>
-            </div>
-          </Link>
-        </div>
+              </header>
 
-        {/* Action Icons */}
-        <div className="grid grid-cols-4 gap-4 p-4 text-center">
-            {actionItems.map((item) => (
-                <Link href={item.href} key={item.label} className="flex flex-col items-center gap-2 cursor-pointer">
-                    <Button variant="outline" size="icon" className="h-14 w-14 rounded-full bg-blue-50 border-blue-200">
-                        <item.icon className="h-7 w-7 text-blue-800" />
-                    </Button>
-                    <p className="text-xs font-medium text-gray-700 text-center">{item.label}</p>
-                </Link>
-            ))}
-        </div>
-
-        {/* Recent Transactions */}
-        <div className="flex-grow p-4">
-            <div className="flex justify-between items-center mb-2">
-                <h2 className="text-lg font-bold text-gray-800">Recent Transactions</h2>
-                <Link href="/dashboard/transactions" className="text-sm font-semibold text-[#00bf63]">
-                    See All
-                </Link>
-            </div>
-            <div className="space-y-4">
-                {transactions.map((tx, index) => (
-                    <div key={index} className="flex items-center justify-between">
-                        <div className="flex items-center gap-4">
-                            <div className="p-2 bg-gray-100 rounded-full">
-                                <TransactionIcon icon={tx.icon} />
-                            </div>
-                            <div>
-                                <p className="font-semibold text-gray-700">{tx.description}</p>
-                                <p className="text-xs text-gray-500">{tx.time}</p>
-                            </div>
+              {/* Balance Tabs */}
+              <Tabs defaultValue="account" className="w-full">
+                <TabsList className="grid w-full grid-cols-2 bg-blue-900/50">
+                  <TabsTrigger value="account" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white">Account</TabsTrigger>
+                  <TabsTrigger value="savings" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white">Savings</TabsTrigger>
+                </TabsList>
+                <TabsContent value="account">
+                  <Card className="bg-white text-[#0e1a64] shadow-lg rounded-xl mt-4">
+                      <CardContent className="p-4">
+                      <p className="text-sm opacity-80">Account balance</p>
+                      <p className="text-2xl font-bold">AED {accountBalance.toFixed(2)}</p>
+                      </CardContent>
+                  </Card>
+                </TabsContent>
+                <TabsContent value="savings">
+                  <Card className="bg-white text-[#0e1a64] shadow-lg rounded-xl mt-4">
+                      <CardContent className="p-4 space-y-3">
+                        <div>
+                          <p className="text-sm opacity-80">Savings balance</p>
+                          <p className="text-2xl font-bold">AED {savingsBalance.toFixed(2)}</p>
                         </div>
-                        <p className={`font-bold ${tx.amount.startsWith('-') ? 'text-red-500' : 'text-green-500'}`}>
-                            {tx.amount}
-                        </p>
-                    </div>
-                ))}
-            </div>
+                        <div className="flex gap-2">
+                          <Button onClick={() => setIsAddMoneyOpen(true)} className="w-full bg-primary/10 text-primary hover:bg-primary/20">
+                              <Plus className="h-5 w-5 mr-2" />
+                              Add Money
+                          </Button>
+                          <Button onClick={() => setIsWithdrawMoneyOpen(true)} className="w-full bg-destructive/10 text-destructive hover:bg-destructive/20">
+                              <Minus className="h-5 w-5 mr-2" />
+                              Withdraw
+                          </Button>
+                        </div>
+                      </CardContent>
+                  </Card>
+                </TabsContent>
+              </Tabs>
+          </div>
+
+          {/* Send Money Card */}
+          <div className="p-4">
+            <Link href="/dashboard/international-transfer">
+              <div className="bg-accent text-foreground rounded-xl p-4 flex items-center justify-between cursor-pointer">
+                  <div>
+                      <div className="flex items-center gap-2">
+                          <p className="font-semibold">Send money to India</p>
+                          <Badge className="bg-[#00bf63] text-[#0e1a64] hover:bg-[#00bf63]/90">Best Rate</Badge>
+                      </div>
+                      <div className="flex items-center gap-2 mt-1">
+                          <UaeFlagIcon />
+                          <p className="font-bold text-sm">1 AED</p>
+                          <ArrowRightLeft className="h-4 w-4" />
+                          <p className="font-bold text-sm">24.5 INR</p>
+                          <IndiaFlagIcon />
+                      </div>
+                  </div>
+                  <Button variant="default" size="icon" className="h-16 w-16 rounded-full bg-[#00bf63] hover:bg-[#00bf63]/90 flex flex-col items-center justify-center p-1">
+                      <Rocket className="h-8 w-8" fill="#0e1a64" stroke="#0e1a64" />
+                  </Button>
+              </div>
+            </Link>
+          </div>
+
+          {/* Action Icons */}
+          <div className="grid grid-cols-4 gap-4 p-4 text-center">
+              {actionItems.map((item) => (
+                  <Link href={item.href} key={item.label} className="flex flex-col items-center gap-2 cursor-pointer">
+                      <Button variant="outline" size="icon" className="h-14 w-14 rounded-full bg-blue-50 border-blue-200">
+                          <item.icon className="h-7 w-7 text-blue-800" />
+                      </Button>
+                      <p className="text-xs font-medium text-gray-700 text-center">{item.label}</p>
+                  </Link>
+              ))}
+          </div>
+
+          {/* Recent Transactions */}
+          <div className="flex-grow p-4">
+              <div className="flex justify-between items-center mb-2">
+                  <h2 className="text-lg font-bold text-gray-800">Recent Transactions</h2>
+                  <Link href="/dashboard/transactions" className="text-sm font-semibold text-[#00bf63]">
+                      See All
+                  </Link>
+              </div>
+              <div className="space-y-4">
+                  {transactions.map((tx, index) => (
+                      <div key={index} className="flex items-center justify-between">
+                          <div className="flex items-center gap-4">
+                              <div className="p-2 bg-gray-100 rounded-full">
+                                  <TransactionIcon icon={tx.icon} />
+                              </div>
+                              <div>
+                                  <p className="font-semibold text-gray-700">{tx.description}</p>
+                                  <p className="text-xs text-gray-500">{tx.time}</p>
+                              </div>
+                          </div>
+                          <p className={`font-bold ${tx.amount.startsWith('-') ? 'text-red-500' : 'text-green-500'}`}>
+                              {tx.amount}
+                          </p>
+                      </div>
+                  ))}
+              </div>
+          </div>
         </div>
+
+        <BottomNavBar />
       </div>
 
       {/* Add Money Sheet */}

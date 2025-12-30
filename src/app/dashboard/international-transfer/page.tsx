@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { BottomNavBar } from '@/components/bottom-nav-bar';
 
 const UaeFlagIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="24" viewBox="0 0 4 3" className="rounded-sm">
@@ -115,17 +116,12 @@ export default function InternationalTransferPage() {
         <main className="flex justify-center bg-gray-100">
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
                 <header className="flex items-center p-4 bg-[#0e1a64] text-white">
-                    <Button variant="ghost" size="icon" asChild className="h-10 w-10">
-                        <Link href="/dashboard">
-                            <ChevronLeft className="h-8 w-8 text-white" />
-                        </Link>
-                    </Button>
-                    <h1 className="text-xl font-bold text-center flex-grow -ml-10">
+                    <h1 className="text-xl font-bold text-center flex-grow">
                         International Transfer
                     </h1>
                 </header>
                 
-                <div className="flex-grow p-6 space-y-4 overflow-y-auto">
+                <div className="flex-grow p-6 space-y-4 overflow-y-auto pb-24">
                      {/* Delivery Method Tabs */}
                      <Tabs value={deliveryMethod} onValueChange={(value) => setDeliveryMethod(value as DeliveryMethod)} className="w-full">
                         <TabsList className="grid w-full grid-cols-3 bg-gray-200">
@@ -212,23 +208,26 @@ export default function InternationalTransferPage() {
                             </div>
                         </div>
                     )}
+                    
+                    <div className="py-6 text-center">
+                        <Button asChild size="lg" className="w-full bg-[#00bf63] text-white text-lg font-bold hover:bg-[#00bf63]/90 h-12">
+                            <Link href={getContinueLink()} className="flex items-center justify-center">
+                                Send money
+                                <Rocket className="ml-2 h-5 w-5" />
+                            </Link>
+                        </Button>
+                        <p className="text-xs text-muted-foreground mt-2 flex items-center justify-center">
+                            Powered by 
+                            <span className="ml-1 px-1.5 py-0.5 bg-[#0e1a64] text-white rounded-md text-xs">
+                                ABC
+                            </span>
+                        </p>
+                    </div>
 
                 </div>
 
-                <div className="p-6 mt-auto text-center">
-                    <Button asChild size="lg" className="w-full bg-[#00bf63] text-white text-lg font-bold hover:bg-[#00bf63]/90 h-12">
-                        <Link href={getContinueLink()} className="flex items-center justify-center">
-                            Send money
-                            <Rocket className="ml-2 h-5 w-5" />
-                        </Link>
-                    </Button>
-                    <p className="text-xs text-muted-foreground mt-2 flex items-center justify-center">
-                        Powered by 
-                        <span className="ml-1 px-1.5 py-0.5 bg-[#0e1a64] text-white rounded-md text-xs">
-                            ABC
-                        </span>
-                    </p>
-                </div>
+                <BottomNavBar />
+
             </div>
         </main>
     );

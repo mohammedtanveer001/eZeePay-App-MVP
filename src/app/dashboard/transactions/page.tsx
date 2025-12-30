@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowDownCircle, ArrowRightLeft, Briefcase, ChevronLeft, CreditCard, FileText, Rocket, Send, Smartphone, Users, XCircle } from 'lucide-react';
+import { ArrowDownCircle, Briefcase, ChevronLeft, CreditCard, FileText, Rocket, Send, Smartphone, Users, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { BottomNavBar } from '@/components/bottom-nav-bar';
 
 const transactions = [
     { icon: 'SalaryReceived', description: 'Salary Received', subDescription: null, amount: '+ AED 1200.00', time: '01 Jul 2024' },
@@ -61,17 +62,12 @@ export default function TransactionsPage() {
         <main className="flex justify-center bg-gray-100">
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
                 <header className="flex items-center p-4 bg-[#0e1a64] text-white">
-                    <Button variant="ghost" size="icon" asChild className="h-10 w-10">
-                        <Link href="/dashboard">
-                            <ChevronLeft className="h-8 w-8 text-white" />
-                        </Link>
-                    </Button>
-                    <h1 className="text-xl font-bold text-center flex-grow -ml-10">
+                    <h1 className="text-xl font-bold text-center flex-grow">
                         All Transactions
                     </h1>
                 </header>
                 
-                <div className="flex-grow p-4 overflow-y-auto">
+                <div className="flex-grow p-4 overflow-y-auto pb-24">
                     <div className="space-y-4">
                         {transactions.map((tx, index) => (
                             <div key={index} className="flex items-center justify-between">
@@ -94,6 +90,7 @@ export default function TransactionsPage() {
                         ))}
                     </div>
                 </div>
+                 <BottomNavBar />
             </div>
         </main>
     );
