@@ -142,6 +142,10 @@ export default function DashboardPage() {
     setIsWithdrawMoneyOpen(false);
   };
 
+  const hasFee = (tx: typeof transactions[0]) => {
+    return tx.fee && parseFloat(tx.fee.replace('AED', '').trim()) > 0;
+  }
+
   return (
     <main className="flex justify-center bg-gray-100">
       <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
@@ -265,6 +269,9 @@ export default function DashboardPage() {
                               </div>
                               <div className="flex-grow">
                                 <p className="font-semibold text-gray-700 text-sm leading-tight">{tx.description}</p>
+                                {hasFee(tx) && (
+                                  <p className="text-xs text-gray-500 leading-tight">Fee: {tx.fee}</p>
+                                )}
                                 <div className="flex justify-between text-xs text-gray-500 leading-tight">
                                     <span>{tx.time}</span>
                                     {tx.subDescription && (
