@@ -116,19 +116,13 @@ export default function AddBankDetailsPage() {
             description: 'The new bank account receiver has been saved.',
         });
         
-        // This is a simplified navigation. In a real app, you'd pass beneficiary data.
-        // And likely use a global state management for the transfer details.
-        const defaultTransferParams = new URLSearchParams({
-            sendAmount: '1000.00',
-            receiveAmount: '24500.00',
-            exchangeRate: '24.5',
-            fee: '15.00',
-            beneficiaryName: fullName,
-            beneficiaryDetails: `SBI A/c # ${accountNumber.slice(-4)}`,
-            deliveryMethod: 'bank',
+        const params = new URLSearchParams({
+            fullName,
+            accountNumber,
+            ifscCode,
         });
 
-        router.push(`/dashboard/international-transfer/confirmation?${defaultTransferParams.toString()}`);
+        router.push(`/dashboard/international-transfer/add-bank-details/success?${params.toString()}`);
     }
 
     const handleBranchChange = (branchIfsc: string) => {
