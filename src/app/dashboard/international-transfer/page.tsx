@@ -220,7 +220,7 @@ export default function InternationalTransferPage() {
                                  <div className="border-2 border-[#00bf63] rounded-xl p-3 flex flex-col justify-between cursor-pointer">
                                     <div>
                                         <p className="font-bold text-sm">Mohammed Tanveer</p>
-                                        <p className="text-xs text-muted-foreground mt-1">mohammedtanveer005@ybl</p>
+                                        <p className="text-xs text-muted-foreground mt-1 truncate">mohammedtanveer005@ybl</p>
                                     </div>
                                 </div>
                                 {renderAddReceiver()}
