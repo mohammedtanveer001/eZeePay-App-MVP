@@ -23,7 +23,7 @@ import {
     AlertDialogTrigger,
   } from "@/components/ui/alert-dialog";
 
-type Step = 'ifsc' | 'beneficiary' | 'bank' | 'purpose';
+type Step = 'ifsc' | 'details' | 'purpose';
 
 const mockIfscData = {
     'State Bank of India': [
@@ -42,6 +42,16 @@ const mockIfscData = {
 
 type BankName = keyof typeof mockIfscData;
 
+const IndiaFlagIcon = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 9 6" className="rounded-sm">
+        <rect width="9" height="2" fill="#FF9933"/>
+        <rect width="9" height="2" y="2" fill="#FFFFFF"/>
+        <rect width="9" height="2" y="4" fill="#138808"/>
+        <circle cx="4.5" cy="3" r="0.8" fill="#000080"/>
+    </svg>
+);
+
+
 export default function AddBankDetailsPage() {
     const [step, setStep] = useState<Step>('ifsc');
     const [ifscCode, setIfscCode] = useState('');
@@ -52,32 +62,29 @@ export default function AddBankDetailsPage() {
     const { toast } = useToast();
 
     const progressValue = {
-        ifsc: 25,
-        beneficiary: 50,
-        bank: 75,
+        ifsc: 33,
+        details: 66,
         purpose: 100,
     };
     
     const handleNext = () => {
         if (step === 'ifsc') {
-            if (ifscCode.trim() !== '') {
-                setStep('beneficiary');
+            if (ifscCode.trim() !== '' && /^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifscCode.trim())) {
+                setStep('details');
             } else {
                 toast({
                     variant: 'destructive',
-                    title: 'IFSC Code Required',
-                    description: 'Please enter or find an IFSC code to continue.',
+                    title: 'Invalid IFSC Code',
+                    description: 'Please enter a valid 11-digit IFSC code.',
                 })
             }
         }
-        else if (step === 'beneficiary') setStep('bank');
-        else if (step === 'bank') setStep('purpose');
+        else if (step === 'details') setStep('purpose');
     };
 
     const handlePrevious = () => {
-        if (step === 'beneficiary') setStep('ifsc');
-        else if (step === 'bank') setStep('beneficiary');
-        else if (step === 'purpose') setStep('bank');
+        if (step === 'details') setStep('ifsc');
+        else if (step === 'purpose') setStep('details');
     };
 
     const handleAddReceiver = () => {
@@ -107,7 +114,7 @@ export default function AddBankDetailsPage() {
                     <div className="space-y-4">
                         <div className="space-y-2">
                             <Label htmlFor="ifsc">IFSC Code</Label>
-                            <Input id="ifsc" placeholder="Enter IFSC code" value={ifscCode} onChange={(e) => setIfscCode(e.target.value)} />
+                            <Input id="ifsc" placeholder="Enter IFSC code" value={ifscCode} onChange={(e) => setIfscCode(e.target.value.toUpperCase())} maxLength={11} />
                         </div>
                         <div className="text-center">
                             <AlertDialog>
@@ -171,34 +178,55 @@ export default function AddBankDetailsPage() {
                         <Button onClick={handleNext} className="w-full">Continue</Button>
                     </div>
                 );
-            case 'beneficiary':
+            case 'details':
                 return (
                     <div className="space-y-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="relationship">Relationship</Label>
+                             <Select>
+                                <SelectTrigger id="relationship">
+                                    <SelectValue placeholder="Select relationship" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="family">Family</SelectItem>
+                                    <SelectItem value="self">Self</SelectItem>
+                                    <SelectItem value="friend">Friend</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
                         <div className="space-y-2">
                             <Label htmlFor="fullName">Receiver's Full Name</Label>
                             <Input id="fullName" placeholder="Enter full name" />
                         </div>
-                         <div className="space-y-2">
-                            <Label htmlFor="address">Receiver's Address</Label>
-                            <Input id="address" placeholder="Enter address" />
-                        </div>
-                        <div className="grid grid-cols-2 gap-2">
-                            <Button onClick={handlePrevious} variant="outline">Back</Button>
-                            <Button onClick={handleNext}>Continue</Button>
-                        </div>
-                    </div>
-                );
-            case 'bank':
-                return (
-                    <div className="space-y-4">
                         <div className="space-y-2">
-                            <Label htmlFor="bankName">Bank Name</Label>
-                            <Input id="bankName" placeholder="e.g., State Bank of India" />
+                            <Label htmlFor="mobile">Receiver's Mobile Number</Label>
+                            <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-2 border rounded-md px-3 h-10 bg-gray-100">
+                                    <IndiaFlagIcon />
+                                    <span className="font-semibold">+91</span>
+                                </div>
+                                <Input id="mobile" type="tel" placeholder="Enter 10-digit number" className="flex-1" />
+                            </div>
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="accountNumber">Account Number</Label>
                             <Input id="accountNumber" placeholder="Enter account number" />
                         </div>
+                        <div className="space-y-2">
+                            <Label>IFSC Code</Label>
+                            <div className="p-3 bg-gray-100 rounded-md text-left font-mono font-bold">
+                                {ifscCode}
+                            </div>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 pt-2">
+                            <Button onClick={handlePrevious} variant="outline">Back</Button>
+                            <Button onClick={handleNext}>Continue</Button>
+                        </div>
+                    </div>
+                );
+            case 'purpose':
+                return (
+                     <div className="space-y-4">
                          <div className="space-y-2">
                             <Label htmlFor="accountType">Account Type</Label>
                             <Select>
@@ -208,29 +236,6 @@ export default function AddBankDetailsPage() {
                                 <SelectContent>
                                     <SelectItem value="savings">Savings</SelectItem>
                                     <SelectItem value="current">Current</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
-                        <div className="grid grid-cols-2 gap-2">
-                            <Button onClick={handlePrevious} variant="outline">Back</Button>
-                            <Button onClick={handleNext}>Continue</Button>
-                        </div>
-                    </div>
-                );
-            case 'purpose':
-                return (
-                     <div className="space-y-4">
-                        <div className="space-y-2">
-                            <Label htmlFor="relationship">Relationship with Receiver</Label>
-                            <Select>
-                                <SelectTrigger id="relationship">
-                                    <SelectValue placeholder="Select relationship" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="family">Family</SelectItem>
-                                    <SelectItem value="friend">Friend</SelectItem>
-                                    <SelectItem value="business">Business</SelectItem>
-                                    <SelectItem value="other">Other</SelectItem>
                                 </SelectContent>
                             </Select>
                         </div>
@@ -248,7 +253,7 @@ export default function AddBankDetailsPage() {
                                 </SelectContent>
                             </Select>
                         </div>
-                        <div className="grid grid-cols-2 gap-2">
+                        <div className="grid grid-cols-2 gap-2 pt-2">
                             <Button onClick={handlePrevious} variant="outline">Back</Button>
                             <Button onClick={handleAddReceiver}>Add Receiver</Button>
                         </div>
