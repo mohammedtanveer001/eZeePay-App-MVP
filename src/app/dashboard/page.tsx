@@ -228,7 +228,12 @@ export default function DashboardPage() {
 
         {/* Recent Transactions */}
         <div className="flex-grow p-4">
-            <h2 className="text-lg font-bold text-gray-800 mb-2">Recent Transactions</h2>
+            <div className="flex justify-between items-center mb-2">
+                <h2 className="text-lg font-bold text-gray-800">Recent Transactions</h2>
+                <Link href="/dashboard/transactions" className="text-sm font-semibold text-[#00bf63]">
+                    See All
+                </Link>
+            </div>
             <div className="space-y-4">
                 {transactions.map((tx, index) => (
                     <div key={index} className="flex items-center justify-between">

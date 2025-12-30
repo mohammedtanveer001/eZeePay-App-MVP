@@ -1,0 +1,97 @@
+'use client';
+
+import Link from 'next/link';
+import { ArrowDownCircle, ArrowRightLeft, ArrowUpCircle, Briefcase, ChevronLeft, CreditCard, FileText, Send, Smartphone, Users, XCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+
+const transactions = [
+    { icon: 'SalaryReceived', description: 'Salary Received', amount: '+ AED 5000.00', time: '01 Jul 2024' },
+    { icon: 'MTU', description: 'Etisalat Mobile Top-up', amount: '- AED 100.00', time: '02 Jul 2024' },
+    { icon: 'P2PSend', description: 'Sent to Ahmed', amount: '- AED 150.00', time: '03 Jul 2024' },
+    { icon: 'OnlineTransaction', description: 'Amazon.ae Purchase', amount: '- AED 350.00', time: '04 Jul 2024' },
+    { icon: 'P2PReceive', description: 'Received from Fatima', amount: '+ AED 200.00', time: '05 Jul 2024' },
+    { icon: 'MoneyTransfer', description: 'International Transfer to India', amount: '- AED 1000.00', time: '06 Jul 2024' },
+    { icon: 'SalaryAdvance', description: 'Salary Advance Taken', amount: '+ AED 500.00', time: '07 Jul 2024' },
+    { icon: 'CardTransaction', description: 'Carrefour Hypermarket', amount: '- AED 275.50', time: '08 Jul 2024' },
+    { icon: 'ILOE', description: 'ILOE Insurance Purchase', amount: '- AED 5.00', time: '09 Jul 2024' },
+    { icon: 'DeclineFee', description: 'Card Decline Fee', amount: '- AED 1.05', time: '10 Jul 2024' },
+    { icon: 'SubscriptionFee', description: 'Monthly Subscription Fee', amount: '- AED 5.25', time: '11 Jul 2024' },
+    { icon: 'P2PReceive', description: 'Received from Omar', amount: '+ AED 50.00', time: '12 Jul 2024' },
+    { icon: 'MTU', description: 'Du Mobile Top-up', amount: '- AED 25.00', time: '13 Jul 2024' },
+    { icon: 'OnlineTransaction', description: 'Noon.com Purchase', amount: '- AED 120.75', time: '14 Jul 2024' },
+    { icon: 'MoneyTransfer', description: 'International Transfer to Pakistan', amount: '- AED 500.00', time: '15 Jul 2024' },
+    { icon: 'P2PSend', description: 'Sent to Aisha', amount: '- AED 300.00', time: '16 Jul 2024' },
+    { icon: 'CardTransaction', description: 'Starbucks Coffee', amount: '- AED 25.00', time: '17 Jul 2024' },
+    { icon: 'DeclineFee', description: 'Insufficient Funds Fee', amount: '- AED 2.10', time: '18 Jul 2024' },
+    { icon: 'P2PReceive', description: 'Received from Yusuf', amount: '+ AED 100.00', time: '19 Jul 2024' },
+    { icon: 'OnlineTransaction', description: 'Talabat Order', amount: '- AED 85.00', time: '20 Jul 2024' },
+];
+
+const TransactionIcon = ({ icon }: { icon: string }) => {
+    const className = "h-6 w-6";
+    switch (icon) {
+        case 'SalaryReceived':
+            return <ArrowDownCircle className={`${className} text-green-500`} />;
+        case 'MTU':
+            return <Smartphone className={`${className} text-blue-500`} />;
+        case 'P2PSend':
+            return <Send className={`${className} text-red-500`} />;
+        case 'P2PReceive':
+            return <Users className={`${className} text-green-500`} />;
+        case 'OnlineTransaction':
+            return <CreditCard className={`${className} text-purple-500`} />;
+        case 'MoneyTransfer':
+            return <ArrowRightLeft className={`${className} text-orange-500`} />;
+        case 'SalaryAdvance':
+            return <Briefcase className={`${className} text-yellow-600`} />;
+        case 'CardTransaction':
+            return <CreditCard className={`${className} text-indigo-500`} />;
+        case 'ILOE':
+            return <FileText className={`${className} text-cyan-500`} />;
+        case 'DeclineFee':
+        case 'SubscriptionFee':
+            return <XCircle className={`${className} text-red-500`} />;
+        default:
+            return null;
+    }
+};
+
+export default function TransactionsPage() {
+    return (
+        <main className="flex justify-center bg-gray-100">
+            <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
+                <header className="flex items-center p-4 bg-[#0e1a64] text-white">
+                    <Button variant="ghost" size="icon" asChild className="h-10 w-10">
+                        <Link href="/dashboard">
+                            <ChevronLeft className="h-8 w-8 text-white" />
+                        </Link>
+                    </Button>
+                    <h1 className="text-xl font-bold text-center flex-grow -ml-10">
+                        All Transactions
+                    </h1>
+                </header>
+                
+                <div className="flex-grow p-4 overflow-y-auto">
+                    <div className="space-y-4">
+                        {transactions.map((tx, index) => (
+                            <div key={index} className="flex items-center justify-between">
+                                <div className="flex items-center gap-4">
+                                    <div className="p-2 bg-gray-100 rounded-full">
+                                        <TransactionIcon icon={tx.icon} />
+                                    </div>
+                                    <div>
+                                        <p className="font-semibold text-gray-700">{tx.description}</p>
+                                        <p className="text-xs text-gray-500">{tx.time}</p>
+                                    </div>
+                                </div>
+                                <p className={`font-bold ${tx.amount.startsWith('-') ? 'text-red-500' : 'text-green-500'}`}>
+                                    {tx.amount}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </main>
+    );
+}
