@@ -13,12 +13,10 @@ import { useSearchParams } from 'next/navigation';
 export default function TransactionDetailPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = use(params);
     const [transaction, setTransaction] = useState<Transaction | undefined>(undefined);
-    const [transactions, setTransactions] = useState<Transaction[]>([]);
 
     useEffect(() => {
         const storedTransactions = sessionStorage.getItem('transactions');
         const allTransactions = storedTransactions ? JSON.parse(storedTransactions) : defaultTransactions;
-        setTransactions(allTransactions);
         setTransaction(allTransactions.find((tx: Transaction) => tx.id === id));
     }, [id]);
 

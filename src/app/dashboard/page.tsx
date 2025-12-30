@@ -80,7 +80,7 @@ const TransactionIcon = ({ icon }: { icon: string }) => {
 
 
 export default function DashboardPage() {
-  const [accountBalance, setAccountBalance] = useState(1200);
+  const [accountBalance, setAccountBalance] = useState(0);
   const [savingsBalance, setSavingsBalance] = useState(950);
   const [isAddMoneyOpen, setIsAddMoneyOpen] = useState(false);
   const [isWithdrawMoneyOpen, setIsWithdrawMoneyOpen] = useState(false);
@@ -101,14 +101,19 @@ export default function DashboardPage() {
         setIsCardActivated(activated);
     }
     
-    // Reset and set the initial balance
-    const initialAccountBalance = 1200;
-    setAccountBalance(initialAccountBalance);
-    sessionStorage.setItem('accountBalance', String(initialAccountBalance));
+    // Set initial balances if not already in session storage
+    const storedAccountBalance = sessionStorage.getItem('accountBalance');
+    if (storedAccountBalance) {
+        setAccountBalance(parseFloat(storedAccountBalance));
+    } else {
+        const initialAccountBalance = 1200.00;
+        setAccountBalance(initialAccountBalance);
+        sessionStorage.setItem('accountBalance', String(initialAccountBalance));
+    }
 
-    const savings = sessionStorage.getItem('savingsBalance');
-    if (savings) {
-      setSavingsBalance(parseFloat(savings));
+    const storedSavingsBalance = sessionStorage.getItem('savingsBalance');
+    if (storedSavingsBalance) {
+      setSavingsBalance(parseFloat(storedSavingsBalance));
     } else {
       sessionStorage.setItem('savingsBalance', String(savingsBalance));
     }
