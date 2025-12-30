@@ -32,7 +32,7 @@ export type LocalReceiver = {
 };
 
 const defaultLocalReceivers: LocalReceiver[] = [
-    { name: 'John Doe', bankName: 'Emirates NBD', iban: 'AE070331234567890123456' },
+    { name: 'Mohammed Tanveer', bankName: 'Emirates NBD', iban: 'AE070331234567890123456' },
 ];
 
 const UaeFlagIcon = () => (
@@ -166,7 +166,7 @@ function LocalTransferContent() {
                     </Button>
                 </header>
                 
-                <div className="flex-grow p-4 space-y-4 overflow-y-auto pb-24">
+                <div className="flex-grow p-4 space-y-4 overflow-y-auto pb-36">
                     <Card>
                         <CardHeader>
                             <CardTitle>Enter Amount</CardTitle>
@@ -252,9 +252,9 @@ function LocalTransferContent() {
                             </Link>
                         </div>
                     </div>
-
                 </div>
-                <div className="p-4 mt-auto border-t bg-white">
+
+                <div className="fixed bottom-20 left-0 right-0 max-w-sm mx-auto p-4 border-t bg-white">
                     <Button onClick={handleContinue} size="lg" className="w-full" disabled={!selectedReceiver || !amount || parseFloat(amount) <= 0}>
                         Continue
                     </Button>
