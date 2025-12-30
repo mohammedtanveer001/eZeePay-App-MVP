@@ -145,7 +145,10 @@ export default function DashboardPage() {
                 <p className="font-bold text-lg">Hi Mariam!</p>
               </div>
               <Button variant="ghost" size="icon">
-                  <MessageSquare className="h-8 w-8 text-white" />
+                <div className="relative h-8 w-8">
+                  <MessageSquare className="absolute -left-1 -top-1 h-8 w-8 text-white" />
+                  <MessageSquare className="absolute left-1 top-1 h-8 w-8 text-white/50 fill-white/50" />
+                </div>
               </Button>
             </header>
 
@@ -192,7 +195,7 @@ export default function DashboardPage() {
               <div>
                   <div className="flex items-center gap-2">
                       <p className="font-semibold">Send money to India</p>
-                      <Badge className="bg-primary text-[#0e1a64] hover:bg-primary/90">Best Rate</Badge>
+                      <Badge className="bg-[#00bf63] text-[#0e1a64] hover:bg-[#00bf63]/90">Best Rate</Badge>
                   </div>
                   <div className="flex items-center gap-2 mt-1">
                       <UaeFlagIcon />
