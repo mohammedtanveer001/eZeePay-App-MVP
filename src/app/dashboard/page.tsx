@@ -241,16 +241,16 @@ export default function DashboardPage() {
           {/* Activate Card */}
           {isCardOrdered && (
             <div className="p-4">
-                <Card className="bg-green-50 border-green-200">
+                <Card className="bg-red-50 border-red-200">
                     <CardContent className="p-4 flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                            <ShieldCheck className="h-8 w-8 text-green-600" />
+                            <ShieldCheck className="h-8 w-8 text-red-600" />
                             <div>
-                                <h3 className="font-bold text-green-800">When your new card has arrived!</h3>
-                                <p className="text-sm text-green-700">Activate it to start using it.</p>
+                                <h3 className="font-bold text-red-800">When your new card has arrived!</h3>
+                                <p className="text-sm text-red-700">Activate it to start using it.</p>
                             </div>
                         </div>
-                        <Button asChild className="bg-green-600 hover:bg-green-700">
+                        <Button asChild className="bg-red-600 hover:bg-red-700 text-white">
                             <Link href="/dashboard/activate-card">Activate</Link>
                         </Button>
                     </CardContent>
