@@ -1,13 +1,20 @@
 import Link from 'next/link';
 import { ArrowRight, ChevronDown } from 'lucide-react';
-import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { EzeePayLogo } from '@/components/ezeepay-logo';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+
+const UaeFlagIcon = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 4 3" className="rounded-sm">
+        <rect width="1" height="3" fill="#F00" />
+        <rect width="3" height="1" x="1" fill="#00732F" />
+        <rect width="3" height="1" x="1" y="1" fill="#FFF" />
+        <rect width="3" height="1" x="1" y="2" fill="#000" />
+    </svg>
+);
+
 
 export default function LoginPage() {
-  const uaeFlag = PlaceHolderImages.find(p => p.id === 'uae-flag');
 
   return (
     <main className="flex min-h-screen flex-col items-center bg-[#0e1a64] p-4 text-white font-body">
@@ -20,16 +27,7 @@ export default function LoginPage() {
         
         <div className="w-full flex items-center gap-2 mb-4">
             <Button variant="outline" className="bg-white text-[#0e1a64] h-12 w-32 flex items-center justify-between">
-              {uaeFlag && (
-                <Image
-                  src={uaeFlag.imageUrl}
-                  alt="UAE Flag"
-                  width={24}
-                  height={18}
-                  className="rounded-sm"
-                  data-ai-hint={uaeFlag.imageHint}
-                />
-              )}
+              <UaeFlagIcon />
               <span>+971</span>
               <ChevronDown className="h-4 w-4" />
             </Button>
@@ -42,7 +40,7 @@ export default function LoginPage() {
 
         <p className="text-sm">
           New User?{' '}
-          <Link href="/register" className="font-semibold text-[#fcd739] underline">
+          <Link href="/register" className="font-semibold text-[#00bf63] underline">
             Register Now
           </Link>
         </p>

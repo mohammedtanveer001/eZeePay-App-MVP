@@ -23,7 +23,7 @@ export function LanguageSelector() {
       <header className="bg-[#fcd739] text-[#0e1a64] p-4 text-center font-semibold text-lg">
         Select your preferred language
       </header>
-      <div className="flex-grow p-6 sm:p-8">
+      <div className="flex-grow p-6 sm:p-8 flex items-center justify-center">
         <div className="grid grid-cols-3 gap-6 justify-items-center">
           {languages.map((lang) => (
             <div key={lang.name} className="relative">
