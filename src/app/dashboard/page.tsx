@@ -151,8 +151,8 @@ export default function DashboardPage() {
             {/* Balance Tabs */}
             <Tabs defaultValue="account" className="w-full">
               <TabsList className="grid w-full grid-cols-2 bg-blue-900/50">
-                <TabsTrigger value="account" className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground">Account</TabsTrigger>
-                <TabsTrigger value="savings" className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground">Savings</TabsTrigger>
+                <TabsTrigger value="account" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">Account</TabsTrigger>
+                <TabsTrigger value="savings" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">Savings</TabsTrigger>
               </TabsList>
               <TabsContent value="account">
                 <Card className="bg-white text-[#0e1a64] shadow-lg rounded-xl mt-4">
