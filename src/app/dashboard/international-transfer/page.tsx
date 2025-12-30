@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, MouseEvent } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, Plus, Rocket, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -218,6 +218,10 @@ function InternationalTransferContent() {
             description: `${beneficiaryToDelete.name} has been removed from your list.`
         });
     }
+
+    const handleTrashClick = (e: MouseEvent<HTMLButtonElement>) => {
+        e.stopPropagation();
+    }
     
     const renderAddReceiver = () => (
         <Link href={getAddReceiverLink()} className="border border-dashed rounded-xl p-3 flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-gray-50">
@@ -324,7 +328,7 @@ function InternationalTransferContent() {
                             >
                                 <AlertDialog>
                                     <AlertDialogTrigger asChild>
-                                        <Button variant="ghost" size="icon" className="absolute top-1 right-1 h-6 w-6 text-gray-400 hover:bg-red-100 hover:text-red-600">
+                                        <Button variant="ghost" size="icon" className="absolute top-1 right-1 h-6 w-6 text-gray-400 hover:bg-red-100 hover:text-red-600" onClick={handleTrashClick}>
                                             <Trash2 className="h-4 w-4" />
                                         </Button>
                                     </AlertDialogTrigger>
