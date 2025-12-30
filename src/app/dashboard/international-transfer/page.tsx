@@ -222,7 +222,12 @@ export default function InternationalTransferPage() {
                             <Rocket className="ml-2 h-5 w-5" />
                         </Link>
                     </Button>
-                    <p className="text-xs text-muted-foreground mt-2">Powered by ABC</p>
+                    <p className="text-xs text-muted-foreground mt-2 flex items-center justify-center">
+                        Powered by 
+                        <span className="ml-1 px-1.5 py-0.5 bg-[#0e1a64] text-white rounded-md text-xs">
+                            ABC
+                        </span>
+                    </p>
                 </div>
             </div>
         </main>
