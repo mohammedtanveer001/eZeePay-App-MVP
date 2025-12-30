@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
@@ -21,7 +21,7 @@ export default function LoginPage() {
         <header className="flex justify-start p-4">
           <Button variant="ghost" size="icon" asChild>
             <Link href="/">
-              <ArrowLeft className="h-6 w-6 text-white" />
+              <ChevronLeft className="h-6 w-6 text-white" />
             </Link>
           </Button>
         </header>
@@ -58,9 +58,9 @@ export default function LoginPage() {
        </div>
 
       <div className="w-full max-w-sm p-6 mx-auto mt-auto">
-        <Button size="lg" className="w-full bg-[#fcd739] text-[#0e1a64] text-lg font-bold hover:bg-[#fcd739]/90">
+        <Button size="lg" className="w-full bg-[#fcd739] text-[#0e1a64] text-lg font-bold hover:bg-[#fcd739]/90 h-14">
           Continue
-          <ArrowRight className="ml-2 h-5 w-5" />
+          <ChevronRight className="ml-2 h-5 w-5" />
         </Button>
       </div>
       </div>
