@@ -97,7 +97,7 @@ function InternationalTransferContent() {
                 setBeneficiaries(prev => {
                     const exists = prev.some(b => b.details === newBeneficiary.details);
                     if (!exists) {
-                        const updated = [...prev, newBeneficiary];
+                        const updated = [newBeneficiary, ...prev]; // Add to beginning to make it recent
                         sessionStorage.setItem('beneficiaries', JSON.stringify(updated));
                         return updated;
                     }
@@ -230,33 +230,15 @@ function InternationalTransferContent() {
             deliveryMethod: selectedBeneficiary.type,
         });
 
+        if (selectedBeneficiary.ifsc) {
+            params.set('newBeneficiaryIfsc', selectedBeneficiary.ifsc);
+        }
+
         router.push(`/dashboard/international-transfer/confirmation?${params.toString()}`);
     }
 
-    const handleDeleteReceiver = (e: MouseEvent<HTMLButtonElement>, beneficiaryToDelete: Beneficiary) => {
-        e.stopPropagation();
-        const updatedBeneficiaries = beneficiaries.filter(b => b.details !== beneficiaryToDelete.details);
-        setBeneficiaries(updatedBeneficiaries);
-        sessionStorage.setItem('beneficiaries', JSON.stringify(updatedBeneficiaries));
-        if (selectedBeneficiary?.details === beneficiaryToDelete.details) {
-            setSelectedBeneficiary(null);
-        }
-        toast({
-            title: 'Receiver Deleted',
-            description: `${beneficiaryToDelete.name} has been removed from your list.`
-        });
-    }
-    
-    const renderAddReceiver = () => (
-        <Link href={getAddReceiverLink()} className="border border-dashed rounded-xl p-3 flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-gray-50">
-            <div className="bg-gray-200 rounded-full p-1">
-                <Plus className="h-5 w-5 text-gray-600" />
-            </div>
-            <p className="text-sm font-semibold text-center text-gray-600">Add Receiver</p>
-        </Link>
-    );
-
     const filteredBeneficiaries = beneficiaries.filter(b => b.type === deliveryMethod);
+    const mostRecentBeneficiary = filteredBeneficiaries[0];
 
     return (
         <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
@@ -342,48 +324,32 @@ function InternationalTransferContent() {
                 </div>
                 
                 <div className="space-y-2 pt-2">
-                    <h2 className="text-md font-bold text-gray-800">Choose Receiver</h2>
-                    <div className="grid grid-cols-2 gap-2">
-                        {filteredBeneficiaries.map((beneficiary, index) => (
-                            <div 
-                                key={`${beneficiary.details}-${index}`}
-                                onClick={() => setSelectedBeneficiary(beneficiary)}
-                                className={`relative border-2 rounded-xl p-3 flex flex-col justify-between cursor-pointer ${selectedBeneficiary?.details === beneficiary.details ? 'border-[#00bf63]' : 'border-gray-200'}`}
-                            >
-                                <AlertDialog>
-                                    <AlertDialogTrigger asChild>
-                                        <Button variant="ghost" size="icon" className="absolute top-1 right-1 h-6 w-6 text-gray-400 hover:bg-red-100 hover:text-red-600" onClick={(e) => e.stopPropagation()}>
-                                            <Trash2 className="h-4 w-4" />
-                                        </Button>
-                                    </AlertDialogTrigger>
-                                    <AlertDialogContent className="max-w-xs mx-auto">
-                                        <AlertDialogHeader>
-                                            <AlertDialogTitle>Delete Receiver?</AlertDialogTitle>
-                                            <AlertDialogDescription>
-                                                Are you sure you want to delete {beneficiary.name}? This action cannot be undone.
-                                            </AlertDialogDescription>
-                                        </AlertDialogHeader>
-                                        <AlertDialogFooter className="grid grid-cols-2 gap-2">
-                                            <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                            <AlertDialogAction onClick={(e) => handleDeleteReceiver(e, beneficiary)} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
-                                        </AlertDialogFooter>
-                                    </AlertDialogContent>
-                                </AlertDialog>
+                    <div className="flex justify-between items-center">
+                        <h2 className="text-md font-bold text-gray-800">Choose Receiver</h2>
+                        <Link href="/dashboard/receivers" className="text-sm font-semibold text-[#00bf63]">
+                            See All
+                        </Link>
+                    </div>
 
+                    <div className="grid grid-cols-2 gap-2">
+                        {mostRecentBeneficiary && (
+                             <div 
+                                onClick={() => setSelectedBeneficiary(mostRecentBeneficiary)}
+                                className={`relative border-2 rounded-xl p-3 flex flex-col justify-between cursor-pointer ${selectedBeneficiary?.details === mostRecentBeneficiary.details ? 'border-[#00bf63]' : 'border-gray-200'}`}
+                            >
                                 <div>
-                                    <p className="font-bold text-sm pr-6">{beneficiary.name}</p>
-                                    <p className="text-xs text-muted-foreground mt-1 truncate">{beneficiary.details}</p>
-                                    {beneficiary.ifsc && <p className="text-xs text-muted-foreground">IFSC - {beneficiary.ifsc}</p>}
+                                    <p className="font-bold text-sm pr-6">{mostRecentBeneficiary.name}</p>
+                                    <p className="text-xs text-muted-foreground mt-1 truncate">{mostRecentBeneficiary.details}</p>
+                                    {mostRecentBeneficiary.ifsc && <p className="text-xs text-muted-foreground">IFSC - {mostRecentBeneficiary.ifsc}</p>}
                                 </div>
                             </div>
-                        ))}
-                         {deliveryMethod === 'cash' ? (
-                            <div className="col-span-2">
-                                {renderAddReceiver()}
-                            </div>
-                        ) : (
-                            renderAddReceiver()
                         )}
+                        <Link href={getAddReceiverLink()} className="border border-dashed rounded-xl p-3 flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-gray-50">
+                            <div className="bg-gray-200 rounded-full p-1">
+                                <Plus className="h-5 w-5 text-gray-600" />
+                            </div>
+                            <p className="text-sm font-semibold text-center text-gray-600">Add Receiver</p>
+                        </Link>
                     </div>
                 </div>
                 

@@ -372,7 +372,7 @@ export default function DashboardPage() {
                   </Link>
               </div>
               <div className="space-y-4">
-                  {transactions.slice(0, 10).map((tx) => (
+                  {transactions.slice(0, 5).map((tx) => (
                       <Link href={`/dashboard/transactions/${tx.id}`} key={tx.id} className="flex items-center justify-between cursor-pointer hover:bg-gray-50 p-1 rounded-lg">
                           <div className="flex items-center gap-4">
                               <div className="p-2 bg-gray-100 rounded-full">
