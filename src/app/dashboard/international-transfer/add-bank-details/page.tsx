@@ -263,7 +263,7 @@ export default function AddBankDetailsPage() {
                         </div>
                         <div className="grid grid-cols-2 gap-2 pt-2">
                             <Button onClick={handlePrevious} variant="outline">Back</Button>
-                            <Button onClick={handleNext}>Add Receiver &amp; Continue</Button>
+                            <Button onClick={handleNext}>Add Receiver</Button>
                         </div>
                     </div>
                 );
