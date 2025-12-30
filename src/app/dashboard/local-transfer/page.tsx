@@ -1,15 +1,26 @@
 'use client';
 
-import { useState, useEffect, Suspense } from 'react';
+import { useState, useEffect, Suspense, MouseEvent } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ChevronLeft, Home, Plus } from 'lucide-react';
+import { ChevronLeft, Home, Plus, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
 import { BottomNavBar } from '@/components/bottom-nav-bar';
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 const TRANSACTION_FEE = 10;
 
@@ -119,6 +130,20 @@ function LocalTransferContent() {
         }
     }
     
+    const handleDeleteReceiver = (e: MouseEvent<HTMLButtonElement>, receiverToDelete: LocalReceiver) => {
+        e.stopPropagation();
+        const updatedReceivers = receivers.filter(r => r.iban !== receiverToDelete.iban);
+        setReceivers(updatedReceivers);
+        sessionStorage.setItem('localReceivers', JSON.stringify(updatedReceivers));
+        if (selectedReceiver?.iban === receiverToDelete.iban) {
+            setSelectedReceiver(null);
+        }
+        toast({
+            title: 'Receiver Deleted',
+            description: `${receiverToDelete.name} has been removed from your list.`
+        });
+    };
+
     const mostRecentReceiver = receivers[0];
 
     return (
@@ -194,6 +219,25 @@ function LocalTransferContent() {
                                         <p className="text-xs text-muted-foreground mt-1 truncate">{mostRecentReceiver.bankName}</p>
                                         <p className="text-xs text-muted-foreground">IBAN: {mostRecentReceiver.iban}</p>
                                     </div>
+                                    <AlertDialog>
+                                        <AlertDialogTrigger asChild>
+                                            <Button variant="ghost" size="icon" className="absolute top-1 right-1 h-8 w-8 text-gray-400 hover:bg-red-100 hover:text-red-600 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
+                                                <Trash2 className="h-4 w-4" />
+                                            </Button>
+                                        </AlertDialogTrigger>
+                                        <AlertDialogContent className="max-w-xs mx-auto">
+                                            <AlertDialogHeader>
+                                                <AlertDialogTitle>Delete Receiver?</AlertDialogTitle>
+                                                <AlertDialogDescription>
+                                                    Are you sure you want to delete {mostRecentReceiver.name}? This action cannot be undone.
+                                                </AlertDialogDescription>
+                                            </AlertDialogHeader>
+                                            <AlertDialogFooter className="grid grid-cols-2 gap-2">
+                                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                                <AlertDialogAction onClick={(e) => handleDeleteReceiver(e, mostRecentReceiver)} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
+                                            </AlertDialogFooter>
+                                        </AlertDialogContent>
+                                    </AlertDialog>
                                 </div>
                             )}
                             <Link href={`/dashboard/local-transfer/add-receiver?amount=${amount}`} className="border border-dashed rounded-xl p-3 flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-gray-50">
