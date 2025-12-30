@@ -316,9 +316,9 @@ function InternationalTransferContent() {
                 <div className="space-y-2 pt-2">
                     <h2 className="text-md font-bold text-gray-800">Choose Receiver</h2>
                     <div className="grid grid-cols-2 gap-2">
-                        {filteredBeneficiaries.map((beneficiary) => (
+                        {filteredBeneficiaries.map((beneficiary, index) => (
                             <div 
-                                key={beneficiary.details}
+                                key={`${beneficiary.name}-${beneficiary.details}-${index}`}
                                 onClick={() => setSelectedBeneficiary(beneficiary)}
                                 className={`relative border-2 rounded-xl p-3 flex flex-col justify-between cursor-pointer ${selectedBeneficiary?.details === beneficiary.details ? 'border-[#00bf63]' : 'border-gray-200'}`}
                             >
