@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { EzeePayLogo } from '@/components/ezeepay-logo';
 
 const UaeFlagIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 4 3" className="rounded-sm">
@@ -29,6 +30,9 @@ export default function LoginPage() {
        <div className="flex flex-col flex-grow w-full max-w-sm mx-auto">
         <div className="text-center pt-8">
             <h1 className="text-2xl font-semibold text-white">Welcome to</h1>
+            <div className="flex justify-center my-4">
+              <EzeePayLogo />
+            </div>
         </div>
 
         <div className="flex-grow flex flex-col items-center justify-center p-4">
