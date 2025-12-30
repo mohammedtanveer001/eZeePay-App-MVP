@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { BottomNavBar } from '@/components/bottom-nav-bar';
 
 const UaeFlagIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="24" viewBox="0 0 4 3" className="rounded-sm">
+    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="21" viewBox="0 0 4 3" className="rounded-sm">
         <rect width="1" height="3" fill="#F00" />
         <rect width="3" height="1" x="1" fill="#00732F" />
         <rect width="3" height="1" x="1" y="1" fill="#FFF" />
@@ -19,7 +19,7 @@ const UaeFlagIcon = () => (
 );
   
 const IndiaFlagIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="24" viewBox="0 0 9 6" className="rounded-sm">
+    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="21" viewBox="0 0 9 6" className="rounded-sm">
         <rect width="9" height="2" fill="#FF9933"/>
         <rect width="9" height="2" y="2" fill="#FFFFFF"/>
         <rect width="9" height="2" y="4" fill="#138808"/>
@@ -121,7 +121,7 @@ export default function InternationalTransferPage() {
                     </h1>
                 </header>
                 
-                <div className="flex-grow p-6 space-y-4 overflow-y-auto pb-24">
+                <div className="flex flex-col flex-grow p-4 space-y-2">
                      {/* Delivery Method Tabs */}
                      <Tabs value={deliveryMethod} onValueChange={(value) => setDeliveryMethod(value as DeliveryMethod)} className="w-full">
                         <TabsList className="grid w-full grid-cols-3 bg-gray-200">
@@ -133,9 +133,9 @@ export default function InternationalTransferPage() {
 
 
                     {/* Send Box */}
-                    <div className="border rounded-xl p-4 space-y-2">
+                    <div className="border rounded-xl p-3 space-y-1">
                         <div className="flex justify-between items-center">
-                            <span className="text-muted-foreground">You send</span>
+                            <span className="text-muted-foreground text-sm">You send</span>
                             <div className="flex items-center gap-2">
                                 <UaeFlagIcon />
                                 <span className="font-semibold">AED</span>
@@ -147,31 +147,31 @@ export default function InternationalTransferPage() {
                             value={sendAmount}
                             onChange={(e) => handleSendAmountChange(e.target.value)}
                             onBlur={() => handleBlur('send')}
-                            className="text-3xl font-bold h-14 text-right border-none focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner"
+                            className="text-2xl font-bold h-10 text-right border-none focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner"
                             placeholder="0.00"
                         />
                          {sendAmountError && <p className="text-red-500 text-xs mt-1">{sendAmountError}</p>}
                     </div>
 
                     {/* Conversion Details */}
-                    <div className="relative flex my-4 h-10 items-center">
-                        <div className="absolute left-4 top-0 bottom-0 w-px bg-gray-300"></div>
-                        <div className="space-y-2 text-left text-sm relative pl-8">
+                    <div className="relative flex my-2 h-8 items-center">
+                        <div className="absolute left-3 top-0 bottom-0 w-px bg-gray-300"></div>
+                        <div className="space-y-1 text-left text-xs relative pl-6">
                            <div className="flex items-center">
-                               <div className="absolute left-[11.5px] w-2 h-2 rounded-full bg-blue-500"></div>
+                               <div className="absolute left-[7.5px] w-2 h-2 rounded-full bg-blue-500"></div>
                                <p className="text-muted-foreground ml-2">1 AED = {EXCHANGE_RATE.toFixed(2)} INR</p>
                            </div>
                            <div className="flex items-center">
-                               <div className="absolute left-[11.5px] w-2 h-2 rounded-full bg-red-500"></div>
+                               <div className="absolute left-[7.5px] w-2 h-2 rounded-full bg-red-500"></div>
                                <p className="text-muted-foreground ml-2">Fee: {TRANSACTION_FEE.toFixed(2)} AED</p>
                            </div>
                         </div>
                     </div>
                     
                     {/* Receive Box */}
-                     <div className="border rounded-xl p-4 space-y-2">
+                     <div className="border rounded-xl p-3 space-y-1">
                         <div className="flex justify-between items-center">
-                            <span className="text-muted-foreground">Receiver gets</span>
+                            <span className="text-muted-foreground text-sm">Receiver gets</span>
                             <div className="flex items-center gap-2">
                                 <IndiaFlagIcon />
                                 <span className="font-semibold">INR</span>
@@ -183,25 +183,25 @@ export default function InternationalTransferPage() {
                             value={receiveAmount}
                             onChange={(e) => handleReceiveAmountChange(e.target.value)}
                             onBlur={() => handleBlur('receive')}
-                            className="text-3xl font-bold h-14 text-right border-none focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner"
+                            className="text-2xl font-bold h-10 text-right border-none focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner"
                             placeholder="0.00"
                         />
                     </div>
 
                     {deliveryMethod === 'bank' && (
-                        <div className="space-y-4">
-                            <h2 className="text-lg font-bold text-gray-800">Choose Receiver</h2>
-                            <div className="grid grid-cols-2 gap-4">
-                                <div className="border-2 border-[#00bf63] rounded-xl p-4 flex flex-col justify-between cursor-pointer">
+                        <div className="space-y-2 pt-2">
+                            <h2 className="text-md font-bold text-gray-800">Choose Receiver</h2>
+                            <div className="grid grid-cols-2 gap-2">
+                                <div className="border-2 border-[#00bf63] rounded-xl p-3 flex flex-col justify-between cursor-pointer">
                                     <div>
                                         <p className="font-bold text-sm">Mohammed Tanveer</p>
                                         <p className="text-xs text-muted-foreground mt-1">SBI A/c # 20155798945</p>
                                         <p className="text-xs text-muted-foreground">IFSC - SBIN0015643</p>
                                     </div>
                                 </div>
-                                <div className="border border-dashed rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-gray-50">
-                                    <div className="bg-gray-200 rounded-full p-2">
-                                        <Plus className="h-6 w-6 text-gray-600" />
+                                <div className="border border-dashed rounded-xl p-3 flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-gray-50">
+                                    <div className="bg-gray-200 rounded-full p-1">
+                                        <Plus className="h-5 w-5 text-gray-600" />
                                     </div>
                                     <p className="text-sm font-semibold text-center text-gray-600">Add Receiver</p>
                                 </div>
@@ -209,7 +209,7 @@ export default function InternationalTransferPage() {
                         </div>
                     )}
                     
-                    <div className="py-6 text-center">
+                    <div className="pt-4 text-center mt-auto pb-20">
                         <Button asChild size="lg" className="w-full bg-[#00bf63] text-white text-lg font-bold hover:bg-[#00bf63]/90 h-12">
                             <Link href={getContinueLink()} className="flex items-center justify-center">
                                 Send money
