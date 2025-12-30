@@ -101,12 +101,10 @@ export default function DashboardPage() {
         setIsCardActivated(activated);
     }
     
-    const balance = sessionStorage.getItem('accountBalance');
-    if (balance) {
-      setAccountBalance(parseFloat(balance));
-    } else {
-      sessionStorage.setItem('accountBalance', String(accountBalance));
-    }
+    // Reset and set the initial balance
+    const initialAccountBalance = 1200;
+    setAccountBalance(initialAccountBalance);
+    sessionStorage.setItem('accountBalance', String(initialAccountBalance));
 
     const savings = sessionStorage.getItem('savingsBalance');
     if (savings) {
