@@ -26,7 +26,7 @@ const transactions = [
 ];
 
 const actionItems = [
-    { icon: ArrowRightLeft, label: 'Money Transfer' },
+    { icon: Rocket, label: 'Money Transfer' },
     { icon: Smartphone, label: 'Mobile Top up' },
     { icon: Briefcase, label: 'Salary Advance' },
     { icon: FileText, label: 'ILOE Insurance' },
