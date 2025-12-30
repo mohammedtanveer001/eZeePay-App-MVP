@@ -12,25 +12,28 @@ import { Progress } from '@/components/ui/progress';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 
-type Step = 'beneficiary' | 'bank' | 'purpose';
+type Step = 'ifsc' | 'beneficiary' | 'bank' | 'purpose';
 
 export default function AddBankDetailsPage() {
-    const [step, setStep] = useState<Step>('beneficiary');
+    const [step, setStep] = useState<Step>('ifsc');
     const router = useRouter();
     const { toast } = useToast();
 
     const progressValue = {
-        beneficiary: 33,
-        bank: 66,
+        ifsc: 25,
+        beneficiary: 50,
+        bank: 75,
         purpose: 100,
     };
     
     const handleNext = () => {
-        if (step === 'beneficiary') setStep('bank');
+        if (step === 'ifsc') setStep('beneficiary');
+        else if (step === 'beneficiary') setStep('bank');
         else if (step === 'bank') setStep('purpose');
     };
 
     const handlePrevious = () => {
+        if (step === 'beneficiary') setStep('ifsc');
         if (step === 'bank') setStep('beneficiary');
         else if (step === 'purpose') setStep('bank');
     };
@@ -45,6 +48,21 @@ export default function AddBankDetailsPage() {
 
     const renderStep = () => {
         switch (step) {
+            case 'ifsc':
+                return (
+                    <div className="space-y-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="ifsc">IFSC Code</Label>
+                            <Input id="ifsc" placeholder="Enter IFSC code" />
+                        </div>
+                        <div className="text-center">
+                            <Button variant="link" className="text-primary p-0 h-auto">
+                                Find IFSC code
+                            </Button>
+                        </div>
+                        <Button onClick={handleNext} className="w-full">Continue</Button>
+                    </div>
+                );
             case 'beneficiary':
                 return (
                     <div className="space-y-4">
@@ -56,7 +74,10 @@ export default function AddBankDetailsPage() {
                             <Label htmlFor="address">Receiver's Address</Label>
                             <Input id="address" placeholder="Enter address" />
                         </div>
-                        <Button onClick={handleNext} className="w-full">Continue</Button>
+                        <div className="grid grid-cols-2 gap-2">
+                            <Button onClick={handlePrevious} variant="outline">Back</Button>
+                            <Button onClick={handleNext}>Continue</Button>
+                        </div>
                     </div>
                 );
             case 'bank':
@@ -69,10 +90,6 @@ export default function AddBankDetailsPage() {
                         <div className="space-y-2">
                             <Label htmlFor="accountNumber">Account Number</Label>
                             <Input id="accountNumber" placeholder="Enter account number" />
-                        </div>
-                        <div className="space-y-2">
-                            <Label htmlFor="ifsc">IFSC Code</Label>
-                            <Input id="ifsc" placeholder="Enter IFSC code" />
                         </div>
                          <div className="space-y-2">
                             <Label htmlFor="accountType">Account Type</Label>
