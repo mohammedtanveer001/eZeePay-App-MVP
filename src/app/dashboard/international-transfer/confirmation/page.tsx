@@ -7,6 +7,7 @@ import { ChevronLeft, Rocket } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import { transactions as defaultTransactions, Transaction } from '@/lib/transactions';
 
 const IndiaFlagIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="28" height="21" viewBox="0 0 9 6" className="rounded-sm">
@@ -45,6 +46,26 @@ function ConfirmationContent() {
         const currentBalance = parseFloat(sessionStorage.getItem('accountBalance') || '0');
         const newBalance = currentBalance - totalAmount;
         sessionStorage.setItem('accountBalance', String(newBalance));
+
+        const storedTransactions = sessionStorage.getItem('transactions');
+        const currentTransactions: Transaction[] = storedTransactions ? JSON.parse(storedTransactions) : defaultTransactions;
+
+        const newTransaction: Transaction = {
+            id: String(currentTransactions.length + 1),
+            icon: 'MoneyTransfer',
+            description: 'International Transfer',
+            subDescription: `To ${beneficiaryName}`,
+            amount: `- AED ${totalAmount.toFixed(2)}`,
+            time: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g, ' '),
+            status: 'Completed',
+            from: 'Main Account (**** 1234)',
+            to: beneficiaryName || '',
+            fee: `AED ${fee.toFixed(2)}`,
+        };
+
+        const updatedTransactions = [newTransaction, ...currentTransactions];
+        sessionStorage.setItem('transactions', JSON.stringify(updatedTransactions));
+
 
         const txnRef = `EZ${Date.now()}`;
         const params = new URLSearchParams({

@@ -21,7 +21,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 import { BottomNavBar } from '@/components/bottom-nav-bar';
-import { transactions } from '@/lib/transactions';
+import { transactions as defaultTransactions, Transaction } from '@/lib/transactions';
 import { cn } from '@/lib/utils';
 
 const actionItems = [
@@ -85,6 +85,7 @@ export default function DashboardPage() {
   const [isAddMoneyOpen, setIsAddMoneyOpen] = useState(false);
   const [isWithdrawMoneyOpen, setIsWithdrawMoneyOpen] = useState(false);
   const [transferAmount, setTransferAmount] = useState('');
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
   const { toast } = useToast();
 
   const [isCardLocked, setIsCardLocked] = useState(false);
@@ -112,6 +113,14 @@ export default function DashboardPage() {
       setSavingsBalance(parseFloat(savings));
     } else {
       sessionStorage.setItem('savingsBalance', String(savingsBalance));
+    }
+
+    const storedTransactions = sessionStorage.getItem('transactions');
+    if (storedTransactions) {
+      setTransactions(JSON.parse(storedTransactions));
+    } else {
+      setTransactions(defaultTransactions);
+      sessionStorage.setItem('transactions', JSON.stringify(defaultTransactions));
     }
   }, []);
 
@@ -177,7 +186,7 @@ export default function DashboardPage() {
     setIsWithdrawMoneyOpen(false);
   };
 
-  const hasFee = (tx: typeof transactions[0]) => {
+  const hasFee = (tx: Transaction) => {
     return tx.fee && parseFloat(tx.fee.replace('AED', '').trim()) > 0;
   }
 

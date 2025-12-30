@@ -1,17 +1,27 @@
 'use client';
 
 import Link from 'next/link';
-import { use } from 'react';
+import { use, useEffect, useState } from 'react';
 import { ChevronLeft, CheckCircle, HelpCircle, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { transactions } from '@/lib/transactions';
+import { transactions as defaultTransactions, Transaction } from '@/lib/transactions';
 import { cn } from '@/lib/utils';
+import { useSearchParams } from 'next/navigation';
 
 export default function TransactionDetailPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = use(params);
-    const transaction = transactions.find(tx => tx.id === id);
+    const [transaction, setTransaction] = useState<Transaction | undefined>(undefined);
+    const [transactions, setTransactions] = useState<Transaction[]>([]);
+
+    useEffect(() => {
+        const storedTransactions = sessionStorage.getItem('transactions');
+        const allTransactions = storedTransactions ? JSON.parse(storedTransactions) : defaultTransactions;
+        setTransactions(allTransactions);
+        setTransaction(allTransactions.find((tx: Transaction) => tx.id === id));
+    }, [id]);
+
 
     if (!transaction) {
         return (
@@ -39,7 +49,7 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
 
     const total = () => {
         const amount = parseFloat(transaction.amount.replace('AED', '').replace('+','').replace('-','').trim());
-        const fee = parseFloat(transaction.fee.replace('AED', '').trim());
+        const fee = transaction.fee ? parseFloat(transaction.fee.replace('AED', '').trim()) : 0;
 
         if (transaction.amount.startsWith('+')) {
              return `AED ${(amount - fee).toFixed(2)}`;

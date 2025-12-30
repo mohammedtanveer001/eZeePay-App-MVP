@@ -1,10 +1,11 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowDownCircle, Briefcase, ChevronLeft, CreditCard, FileText, Rocket, Send, Smartphone, Users, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { BottomNavBar } from '@/components/bottom-nav-bar';
-import { transactions } from '@/lib/transactions';
+import { transactions as defaultTransactions, Transaction } from '@/lib/transactions';
 
 const TransactionIcon = ({ icon }: { icon: string }) => {
     const className = "h-6 w-6";
@@ -35,11 +36,23 @@ const TransactionIcon = ({ icon }: { icon: string }) => {
     }
 };
 
-const hasFee = (tx: typeof transactions[0]) => {
+const hasFee = (tx: Transaction) => {
     return tx.fee && parseFloat(tx.fee.replace('AED', '').trim()) > 0;
 }
 
 export default function TransactionsPage() {
+    const [transactions, setTransactions] = useState<Transaction[]>([]);
+
+    useEffect(() => {
+        const storedTransactions = sessionStorage.getItem('transactions');
+        if (storedTransactions) {
+            setTransactions(JSON.parse(storedTransactions));
+        } else {
+            setTransactions(defaultTransactions);
+            sessionStorage.setItem('transactions', JSON.stringify(defaultTransactions));
+        }
+    }, []);
+
     return (
         <main className="flex justify-center bg-gray-100">
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
