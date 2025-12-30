@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowDownCircle, ArrowRightLeft, Briefcase, CreditCard, FileText, MessageSquare, Smartphone, Send, Plus, Minus, Rocket, Users, XCircle } from 'lucide-react';
+import { ArrowDownCircle, ArrowRightLeft, Briefcase, CreditCard, FileText, MessageSquare, Smartphone, Send, Plus, Minus, Rocket, Users, XCircle, Bell } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -161,14 +161,23 @@ export default function DashboardPage() {
                   </Avatar>
                   <p className="font-bold text-lg">Hi Mariam!</p>
                 </div>
-                <Button variant="ghost" size="icon" asChild>
-                  <Link href="/dashboard/chat">
-                    <div className="relative h-8 w-8">
-                      <MessageSquare className="absolute -left-1 -top-1 h-10 w-10 text-white" />
-                      <MessageSquare className="absolute left-1 top-1 h-10 w-10 text-white/50 fill-white/50" />
-                    </div>
-                  </Link>
-                </Button>
+                <div className="flex items-center gap-1">
+                    <Button variant="ghost" size="icon" asChild>
+                        <Link href="/dashboard/notifications">
+                            <div className="relative h-8 w-8">
+                                <Bell className="h-8 w-8 text-white" />
+                                <span className="absolute top-0 right-0 h-3 w-3 rounded-full bg-red-500 border-2 border-[#0e1a64]"></span>
+                            </div>
+                        </Link>
+                    </Button>
+                    <Button variant="ghost" size="icon" asChild>
+                    <Link href="/dashboard/chat">
+                        <div className="relative h-8 w-8">
+                        <MessageSquare className="h-8 w-8 text-white" />
+                        </div>
+                    </Link>
+                    </Button>
+                </div>
               </header>
 
               {/* Balance Tabs */}

@@ -2,15 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, List, Rocket, Bell, LayoutGrid } from 'lucide-react';
+import { Home, List, Rocket, CreditCard, LayoutGrid } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Button } from './ui/button';
 
 const navItems = [
   { href: '/dashboard', icon: Home, label: 'Home' },
   { href: '/dashboard/transactions', icon: List, label: 'Transactions' },
   { href: '/dashboard/international-transfer', icon: Rocket, label: 'Send', isCenter: true },
-  { href: '/dashboard/notifications', icon: Bell, label: 'Alerts' },
+  { href: '/dashboard/card-controls', icon: CreditCard, label: 'Card' },
   { href: '/dashboard/all-features', icon: LayoutGrid, label: 'All' },
 ];
 
