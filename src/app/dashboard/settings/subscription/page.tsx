@@ -193,9 +193,12 @@ export default function SubscriptionPage() {
                                             </AlertDialogTrigger>
                                             <AlertDialogContent className="max-w-xs mx-auto">
                                                 <AlertDialogHeader>
-                                                    <AlertDialogTitle>Confirm Subscription {action}</AlertDialogTitle>
-                                                    <AlertDialogDescription>
-                                                         Are you sure you want to {action} to {plan.name}? The new fee of AED {plan.price.toFixed(2)} will be charged from your next salary date.
+                                                    <AlertDialogTitle>Confirm Subscription {actionText}</AlertDialogTitle>
+                                                    <AlertDialogDescription asChild>
+                                                        <div className="space-y-4">
+                                                           <p>Are you sure you want to {action} to {plan.name}?</p>
+                                                           <p>The new fee of AED {plan.price.toFixed(2)} will be charged from your next salary date.</p>
+                                                        </div>
                                                     </AlertDialogDescription>
                                                 </AlertDialogHeader>
                                                 <AlertDialogFooter>
