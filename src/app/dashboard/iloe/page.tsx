@@ -22,8 +22,6 @@ const plans = {
         description: 'For employees with a basic salary of AED 16,000 or less.',
         frequencies: [
             { id: 'monthly', name: 'Monthly', price: 5.25, period: 'billed monthly' },
-            { id: 'quarterly', name: 'Quarterly', price: 15.75, period: 'billed every 3 months' },
-            { id: 'semi-annually', name: 'Semi-Annually', price: 31.50, period: 'billed every 6 months' },
             { id: 'annually', name: 'Annually', price: 63, period: 'billed yearly' },
         ]
     },
@@ -33,8 +31,6 @@ const plans = {
         description: 'For employees with a basic salary over AED 16,000.',
         frequencies: [
             { id: 'monthly', name: 'Monthly', price: 10.50, period: 'billed monthly' },
-            { id: 'quarterly', name: 'Quarterly', price: 31.50, period: 'billed every 3 months' },
-            { id: 'semi-annually', name: 'Semi-Annually', price: 63, period: 'billed every 6 months' },
             { id: 'annually', name: 'Annually', price: 126, period: 'billed yearly' },
         ]
     }
@@ -53,7 +49,7 @@ export default function IloePage() {
     useEffect(() => {
         const plan = MOCK_USER_SALARY <= 16000 ? plans['Category A'] : plans['Category B'];
         setSelectedPlan(plan);
-        setSelectedFrequency(plan.frequencies[3]); // Default to Annual
+        setSelectedFrequency(plan.frequencies[1]); // Default to Annual
     }, []);
 
 
