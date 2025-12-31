@@ -10,13 +10,8 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { cn } from '@/lib/utils';
+
 
 const IndiaFlagIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 9 6" className="rounded-sm">
@@ -127,7 +122,7 @@ export default function InternationalTopupPage() {
                                 <CardDescription>Enter the international number to top-up.</CardDescription>
                             </CardHeader>
                             <CardContent>
-                                <div className="space-y-2">
+                                <div className="space-y-4">
                                     <div className="flex items-center gap-2">
                                         <div className="flex items-center gap-2 border rounded-md px-3 h-12 bg-gray-100">
                                             <IndiaFlagIcon />
@@ -144,14 +139,22 @@ export default function InternationalTopupPage() {
                                         />
                                     </div>
                                     <div className="pt-2">
-                                        <Select value={operator} onValueChange={(value) => setOperator(value as Operator)}>
-                                            <SelectTrigger>
-                                                <SelectValue placeholder="Select Operator" />
-                                            </SelectTrigger>
-                                            <SelectContent>
-                                                {operators.map(op => <SelectItem key={op} value={op}>{op}</SelectItem>)}
-                                            </SelectContent>
-                                        </Select>
+                                        <p className="text-sm font-medium mb-2">Select Provider</p>
+                                        <div className="grid grid-cols-2 gap-2">
+                                            {operators.map(op => (
+                                                <Button 
+                                                    key={op} 
+                                                    variant={operator === op ? 'default' : 'outline'}
+                                                    onClick={() => setOperator(op as Operator)}
+                                                    className={cn(
+                                                        "justify-center h-12 text-sm",
+                                                        operator === op && "bg-[#00bf63] hover:bg-[#00bf63]/90"
+                                                    )}
+                                                >
+                                                    {op}
+                                                </Button>
+                                            ))}
+                                        </div>
                                     </div>
                                 </div>
                                 <Button onClick={handleContinue} className="w-full mt-4" size="lg">Continue</Button>
