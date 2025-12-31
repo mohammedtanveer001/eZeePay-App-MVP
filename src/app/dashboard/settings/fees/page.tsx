@@ -31,6 +31,7 @@ const feeCategories = [
         items: [
             { service: 'New Card Application', fee: 'AED 28.50 (+5% VAT)' },
             { service: 'ATM Decline Fee', fee: 'AED 2.10' },
+            { service: 'Balance Enquiry', fee: 'AED 1.05' },
         ],
     },
     {
