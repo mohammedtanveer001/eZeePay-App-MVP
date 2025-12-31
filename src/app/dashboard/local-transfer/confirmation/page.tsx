@@ -56,7 +56,7 @@ function ConfirmationContent() {
             icon: 'LocalTransfer',
             description: 'Local Transfer',
             subDescription: `To ${receiverName}`,
-            amount: `- AED ${totalAmount.toFixed(2)}`,
+            amount: `- AED ${amount.toFixed(2)}`,
             time: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g, ' '),
             status: 'Completed',
             from: 'Main Account (**** 1234)',

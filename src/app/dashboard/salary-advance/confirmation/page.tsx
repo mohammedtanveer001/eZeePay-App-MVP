@@ -83,7 +83,7 @@ function ConfirmationContent() {
                             </div>
                             <Separator />
                             <div className="flex justify-between font-bold text-base">
-                                <span>Total</span>
+                                <span>Total to be deducted</span>
                                 <span className="font-semibold">AED {totalDeducted.toFixed(2)}</span>
                             </div>
                         </CardContent>

@@ -6,6 +6,7 @@ import { ArrowDownCircle, Briefcase, ChevronLeft, CreditCard, FileText, Rocket, 
 import { Button } from '@/components/ui/button';
 import { BottomNavBar } from '@/components/bottom-nav-bar';
 import { transactions as defaultTransactions, Transaction } from '@/lib/transactions';
+import { Toaster } from '@/components/ui/toaster';
 
 const TransactionIcon = ({ icon }: { icon: string }) => {
     const className = "h-6 w-6";
@@ -58,6 +59,7 @@ export default function TransactionsPage() {
     return (
         <main className="flex justify-center bg-gray-100">
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
+                <Toaster />
                 <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
                     <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                         <Link href="/dashboard">

@@ -85,10 +85,12 @@ const TransactionIcon = ({ icon }: { icon: string }) => {
 const calculateInitialBalance = (transactions: Transaction[]): number => {
     return transactions.reduce((balance, tx) => {
         const amount = parseFloat(tx.amount.replace(/AED|[+-]/g, '').trim());
+        const fee = tx.fee ? parseFloat(tx.fee.replace('AED', '').trim()) : 0;
+        
         if (tx.amount.startsWith('+')) {
             return balance + amount;
         } else {
-            return balance - amount;
+            return balance - (amount + fee);
         }
     }, 0);
 };
