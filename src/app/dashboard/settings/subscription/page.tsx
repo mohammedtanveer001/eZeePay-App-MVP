@@ -78,7 +78,9 @@ export default function SubscriptionPage() {
     const { toast } = useToast();
 
     const handlePlanChange = (newIndex: number) => {
-        const newPlan = plans[newIndex];
+        const newPlan = plans.find((_, i) => i === newIndex);
+        if (!newPlan) return;
+
         const action = newIndex > currentPlanIndex ? 'Upgraded' : 'Downgraded';
 
         toast({
@@ -88,6 +90,16 @@ export default function SubscriptionPage() {
         setCurrentPlanIndex(newIndex);
         setSelectedPlanIndex(newIndex);
     };
+
+    const orderedPlans = [
+        plans[currentPlanIndex],
+        ...plans.filter((_, index) => index !== currentPlanIndex)
+    ];
+
+    const getOriginalIndex = (planName: string) => {
+        return plans.findIndex(p => p.name === planName);
+    }
+
 
     return (
         <main className="flex justify-center bg-gray-100">
@@ -109,15 +121,16 @@ export default function SubscriptionPage() {
                 
                 <div className="flex-grow p-2 sm:p-4 overflow-x-auto">
                     <div className="flex gap-4 pb-4">
-                        {plans.map((plan, index) => {
-                            const isCurrent = index === currentPlanIndex;
-                            const isSelected = index === selectedPlanIndex;
-                            const actionText = index > currentPlanIndex ? 'Upgrade' : 'Downgrade';
+                        {orderedPlans.map((plan) => {
+                            const originalIndex = getOriginalIndex(plan.name);
+                            const isCurrent = originalIndex === currentPlanIndex;
+                            const isSelected = originalIndex === selectedPlanIndex;
+                            const actionText = originalIndex > currentPlanIndex ? 'Upgrade' : 'Downgrade';
                             
                             return (
                                 <Card 
                                     key={plan.name} 
-                                    onClick={() => setSelectedPlanIndex(index)}
+                                    onClick={() => setSelectedPlanIndex(originalIndex)}
                                     className={cn(
                                         "min-w-[280px] flex flex-col border-2 relative cursor-pointer transition-all", 
                                         isCurrent ? 'border-yellow-400' : 'border-gray-200',
@@ -172,15 +185,14 @@ export default function SubscriptionPage() {
                                             </AlertDialogTrigger>
                                             <AlertDialogContent className="max-w-xs mx-auto">
                                                 <AlertDialogHeader>
-                                                    <AlertDialogTitle>Confirm Subscription Change</AlertDialogTitle>
+                                                    <AlertDialogTitle>Confirm Subscription {actionText.toLowerCase()}</AlertDialogTitle>
                                                     <AlertDialogDescription>
-                                                        Are you sure you want to {actionText.toLowerCase()} to {plan.name}? 
-                                                        The new fee of AED {plan.price.toFixed(2)} will be effective from your next salary date.
+                                                        Are you sure you want to {actionText.toLowerCase()} to {plan.name}? The new fee of AED {plan.price.toFixed(2)} will be charged from your next salary date.
                                                     </AlertDialogDescription>
                                                 </AlertDialogHeader>
                                                 <AlertDialogFooter>
                                                     <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                                    <AlertDialogAction onClick={() => handlePlanChange(index)}>
+                                                    <AlertDialogAction onClick={() => handlePlanChange(originalIndex)}>
                                                         Confirm
                                                     </AlertDialogAction>
                                                 </AlertDialogFooter>
