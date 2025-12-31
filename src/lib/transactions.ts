@@ -37,3 +37,4 @@ export const transactions: Transaction[] = [
     { id: 'TXN020', icon: 'MoneyTransfer', description: 'Intl. Money Transfer', subDescription: 'To Mohammed Tanveer', amount: '- AED 1000.00', time: '15 Jul 2024', status: 'Completed', from: 'Main Account (**** 1234)', to: 'Mohammed Tanveer', fee: 'AED 15.00' },
 ];
 
+
