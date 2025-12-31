@@ -27,9 +27,9 @@ import { Toaster } from '@/components/ui/toaster';
 
 const actionItems = [
     { icon: Rocket, label: 'International transfer', href: '/dashboard/international-transfer' },
-    { icon: Users, label: 'eZ to eZ', href: '/dashboard/p2p-transfer' },
     { icon: Briefcase, label: 'Salary Advance', href: '/dashboard/salary-advance' },
     { icon: Smartphone, label: 'Mobile Top up', href: '/dashboard/mobile-topup' },
+    { icon: Users, label: 'eZ to eZ', href: '/dashboard/p2p-transfer' },
 ];
 
 const TransactionIcon = ({ icon }: { icon: string }) => {
@@ -408,9 +408,9 @@ export default function DashboardPage() {
                                 </div>
                             </div>
                           </div>
-                          <p className={`font-bold text-sm ml-4 whitespace-nowrap ${tx.amount.startsWith('-') ? 'text-red-500' : 'text-green-500'}`}>
-                              {tx.amount}
-                          </p>
+                          <p className={`font-bold text-sm ml-4 whitespace-nowrap ${tx.amount.startsWith('-') ? 'text-gray-800' : 'text-green-500'}`}>
+                                {tx.amount}
+                            </p>
                       </Link>
                   ))}
               </div>
