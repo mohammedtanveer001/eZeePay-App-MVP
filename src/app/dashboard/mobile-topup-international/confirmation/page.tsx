@@ -12,6 +12,8 @@ import { useToast } from '@/hooks/use-toast';
 import { transactions as defaultTransactions, Transaction } from '@/lib/transactions';
 import { Toaster } from '@/components/ui/toaster';
 
+const TRANSACTION_FEE = 1;
+
 function ConfirmationContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
@@ -23,14 +25,16 @@ function ConfirmationContent() {
     const price = parseFloat(searchParams.get('price') || '0');
     const validity = searchParams.get('validity');
 
+    const totalAmount = price + TRANSACTION_FEE;
+
     const handleConfirm = () => {
         const currentBalance = parseFloat(sessionStorage.getItem('accountBalance') || '0');
-        if (currentBalance < price) {
+        if (currentBalance < totalAmount) {
             toast({ variant: 'destructive', title: 'Insufficient Funds', description: 'You do not have enough balance.' });
             return;
         }
 
-        const newBalance = currentBalance - price;
+        const newBalance = currentBalance - totalAmount;
         sessionStorage.setItem('accountBalance', String(newBalance));
 
         const storedTransactions = sessionStorage.getItem('transactions');
@@ -43,12 +47,12 @@ function ConfirmationContent() {
             icon: 'MTU',
             description: 'Intl. Mobile Top-up',
             subDescription: `${operator} - ${mobileNumber}`,
-            amount: `- AED ${price.toFixed(2)}`,
+            amount: `- AED ${totalAmount.toFixed(2)}`,
             time: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g, ' '),
             status: 'Completed',
             from: 'Main Account (**** 1234)',
             to: mobileNumber || '',
-            fee: 'AED 0.00',
+            fee: `AED ${TRANSACTION_FEE.toFixed(2)}`,
         };
 
         const updatedTransactions = [newTransaction, ...currentTransactions];
@@ -112,10 +116,20 @@ function ConfirmationContent() {
                     <CardHeader>
                         <CardTitle>Payment Summary</CardTitle>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="space-y-3 text-sm">
+                         <div className="flex justify-between">
+                            <span className="text-muted-foreground">Plan Price</span>
+                            <span className="font-semibold">AED {price.toFixed(2)}</span>
+                        </div>
+                        <Separator />
+                        <div className="flex justify-between">
+                            <span className="text-muted-foreground">Fee</span>
+                            <span className="font-semibold">AED {TRANSACTION_FEE.toFixed(2)}</span>
+                        </div>
+                        <Separator />
                          <div className="flex justify-between font-bold text-lg">
                             <span>Total Payment</span>
-                            <span>AED {price.toFixed(2)}</span>
+                            <span>AED {totalAmount.toFixed(2)}</span>
                         </div>
                     </CardContent>
                 </Card>
