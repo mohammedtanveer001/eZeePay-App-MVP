@@ -137,7 +137,7 @@ function ConfirmationContent() {
 
             <div className="p-4 mt-auto border-t bg-white">
                 <Button onClick={handleConfirm} size="lg" className="w-full">
-                    Confirm & Pay
+                    Confirm
                 </Button>
             </div>
         </div>
