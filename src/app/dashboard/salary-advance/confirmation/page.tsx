@@ -8,13 +8,11 @@ import { ChevronLeft, Home, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { useToast } from '@/hooks/use-toast';
 import { transactions as defaultTransactions, Transaction } from '@/lib/transactions';
 
 function ConfirmationContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
-    const { toast } = useToast();
 
     const advanceAmount = parseFloat(searchParams.get('advanceAmount') || '0');
     const fee = parseFloat(searchParams.get('fee') || '0');
@@ -44,12 +42,10 @@ function ConfirmationContent() {
         const updatedTransactions = [newTransaction, ...currentTransactions];
         sessionStorage.setItem('transactions', JSON.stringify(updatedTransactions));
         
-        toast({
-            title: "Salary Advance Successful",
-            description: `AED ${advanceAmount.toFixed(2)} has been credited to your account.`,
+        const params = new URLSearchParams({
+            advanceAmount: advanceAmount.toFixed(2),
         });
-
-        router.push('/dashboard');
+        router.push(`/dashboard/salary-advance/success?${params.toString()}`);
     }
 
     return (
@@ -117,5 +113,3 @@ export default function SalaryAdvanceConfirmationPage() {
         </Suspense>
     );
 }
-
-
