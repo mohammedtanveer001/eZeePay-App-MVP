@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { addDays, format } from 'date-fns';
+import { format } from 'date-fns';
 import { DateRange } from 'react-day-picker';
 import { ChevronLeft, Home, Calendar as CalendarIcon, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -19,10 +19,8 @@ const VAT_RATE = 0.05;
 
 export default function StatementPage() {
     const accountOpeningDate = new Date(2024, 6, 1); // July 1, 2024
-    const [date, setDate] = useState<DateRange | undefined>({
-        from: accountOpeningDate,
-        to: new Date(),
-    });
+    const [fromDate, setFromDate] = useState<Date | undefined>(accountOpeningDate);
+    const [toDate, setToDate] = useState<Date | undefined>(new Date());
     const { toast } = useToast();
 
     const vatAmount = STATEMENT_FEE * VAT_RATE;
@@ -61,44 +59,59 @@ export default function StatementPage() {
                             <CardTitle>Select Date Range</CardTitle>
                             <CardDescription>Choose the period for your account statement.</CardDescription>
                         </CardHeader>
-                        <CardContent>
-                            <Popover>
-                                <PopoverTrigger asChild>
-                                <Button
-                                    id="date"
-                                    variant={"outline"}
-                                    className={cn(
-                                        "w-full justify-start text-left font-normal h-12",
-                                        !date && "text-muted-foreground"
-                                    )}
-                                >
-                                    <CalendarIcon className="mr-2 h-4 w-4" />
-                                    {date?.from ? (
-                                    date.to ? (
-                                        <>
-                                        {format(date.from, "LLL dd, y")} -{" "}
-                                        {format(date.to, "LLL dd, y")}
-                                        </>
-                                    ) : (
-                                        format(date.from, "LLL dd, y")
-                                    )
-                                    ) : (
-                                    <span>Pick a date</span>
-                                    )}
-                                </Button>
-                                </PopoverTrigger>
-                                <PopoverContent className="w-auto p-0" align="start">
-                                <Calendar
-                                    initialFocus
-                                    mode="range"
-                                    defaultMonth={date?.from}
-                                    selected={date}
-                                    onSelect={setDate}
-                                    numberOfMonths={1}
-                                    disabled={(d) => d < accountOpeningDate || d > new Date()}
-                                />
-                                </PopoverContent>
-                            </Popover>
+                        <CardContent className="grid grid-cols-2 gap-4">
+                           <div className="space-y-2">
+                                <p className="text-sm font-medium">From</p>
+                                <Popover>
+                                    <PopoverTrigger asChild>
+                                    <Button
+                                        variant={"outline"}
+                                        className={cn(
+                                            "w-full justify-start text-left font-normal h-12",
+                                            !fromDate && "text-muted-foreground"
+                                        )}
+                                    >
+                                        <CalendarIcon className="mr-2 h-4 w-4" />
+                                        {fromDate ? format(fromDate, "LLL dd, y") : <span>Pick a date</span>}
+                                    </Button>
+                                    </PopoverTrigger>
+                                    <PopoverContent className="w-auto p-0" align="start">
+                                    <Calendar
+                                        mode="single"
+                                        selected={fromDate}
+                                        onSelect={setFromDate}
+                                        disabled={(d) => d < accountOpeningDate || d > (toDate || new Date())}
+                                        initialFocus
+                                    />
+                                    </PopoverContent>
+                                </Popover>
+                           </div>
+                           <div className="space-y-2">
+                                <p className="text-sm font-medium">To</p>
+                                <Popover>
+                                    <PopoverTrigger asChild>
+                                    <Button
+                                        variant={"outline"}
+                                        className={cn(
+                                            "w-full justify-start text-left font-normal h-12",
+                                            !toDate && "text-muted-foreground"
+                                        )}
+                                    >
+                                        <CalendarIcon className="mr-2 h-4 w-4" />
+                                        {toDate ? format(toDate, "LLL dd, y") : <span>Pick a date</span>}
+                                    </Button>
+                                    </PopoverTrigger>
+                                    <PopoverContent className="w-auto p-0" align="start">
+                                    <Calendar
+                                        mode="single"
+                                        selected={toDate}
+                                        onSelect={setToDate}
+                                        disabled={(d) => d < (fromDate || accountOpeningDate) || d > new Date()}
+                                        initialFocus
+                                    />
+                                    </PopoverContent>
+                                </Popover>
+                           </div>
                         </CardContent>
                     </Card>
 
@@ -125,7 +138,7 @@ export default function StatementPage() {
                 </div>
 
                 <div className="p-4 mt-auto border-t bg-white">
-                    <Button size="lg" className="w-full" onClick={handleDownload} disabled={!date}>
+                    <Button size="lg" className="w-full" onClick={handleDownload} disabled={!fromDate || !toDate}>
                          <Download className="mr-2 h-5 w-5" />
                         Download Statement
                     </Button>
