@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { Toaster } from '@/components/ui/toaster';
+import { cn } from '@/lib/utils';
 
 const UaeFlagIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 4 3" className="rounded-sm">
@@ -22,8 +23,8 @@ const UaeFlagIcon = () => (
 );
 
 const operators = {
-    '050': 'Etisalat', '054': 'Etisalat', '056': 'Etisalat',
-    '052': 'Du', '055': 'Du', '058': 'Du'
+    '50': 'Etisalat', '54': 'Etisalat', '56': 'Etisalat',
+    '52': 'Du', '55': 'Du', '58': 'Du'
 };
 
 type Operator = 'Etisalat' | 'Du' | 'Unknown';
@@ -71,8 +72,8 @@ export default function LocalTopupPage() {
         const num = value.replace(/[^0-9]/g, '');
         setMobileNumber(num);
         setMobileNumberError('');
-        if (num.length >= 3) {
-            const prefix = num.substring(0, 3);
+        if (num.length >= 2) {
+            const prefix = num.substring(0, 2);
             const foundOperator = (operators as any)[prefix] as Operator | undefined;
             if (foundOperator) {
                 setOperator(foundOperator);
