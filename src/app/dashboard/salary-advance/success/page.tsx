@@ -17,7 +17,7 @@ function SuccessContent() {
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col items-center justify-center text-center p-6">
                 <CheckCircle className="h-24 w-24 text-green-500 mb-6" />
                 <h1 className="text-2xl font-bold text-gray-800">Successfully Credited!</h1>
-                <p className="text-muted-foreground mt-2 mb-8">Your salary advance is now available in your account.</p>
+                <p className="text-muted-foreground mt-2 mb-8">Your salary advance amount is now added to your account balance.</p>
 
                 <Card className="w-full bg-gray-50">
                     <CardContent className="p-4">
