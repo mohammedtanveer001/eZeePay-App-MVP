@@ -8,6 +8,17 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { Toaster } from '@/components/ui/toaster';
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+  } from "@/components/ui/alert-dialog";
 
 const plans = [
     {
@@ -25,7 +36,6 @@ const plans = [
             { name: "Online transaction", value: "No fees (Unlimited)" },
         ],
         footer: "Card Replacement - 1 Free/year",
-        isCurrent: true,
         primaryColor: 'bg-yellow-400',
         borderColor: 'border-yellow-500'
     },
@@ -44,7 +54,6 @@ const plans = [
             { name: "Online transaction", value: "No fees (Unlimited)" },
         ],
         footer: "Card Replacement - 2 Free/year",
-        isCurrent: false,
         primaryColor: 'bg-gray-300',
         borderColor: 'border-gray-400'
     },
@@ -63,7 +72,6 @@ const plans = [
             { name: "Online transaction", value: "No fees (Unlimited)" },
         ],
         footer: "Card Replacement - 3 Free/year",
-        isCurrent: false,
         primaryColor: 'bg-gray-300',
         borderColor: 'border-gray-400'
     }
@@ -73,19 +81,15 @@ export default function SubscriptionPage() {
     const [currentPlanIndex, setCurrentPlanIndex] = useState(0);
     const { toast } = useToast();
 
-    const handlePlanChange = (index: number) => {
-        if (index < currentPlanIndex) { // Downgrade
-            toast({
-                title: `Downgraded to ${plans[index].name}`,
-                description: `Your subscription has been changed.`,
-            });
-        } else { // Upgrade
-             toast({
-                title: `Upgraded to ${plans[index].name}`,
-                description: `Your subscription has been changed.`,
-            });
-        }
-        setCurrentPlanIndex(index);
+    const handlePlanChange = (newIndex: number) => {
+        const newPlan = plans[newIndex];
+        const action = newIndex > currentPlanIndex ? 'Upgraded' : 'Downgraded';
+
+        toast({
+            title: `${action} to ${newPlan.name}`,
+            description: `You will be charged the new fee of AED ${newPlan.price.toFixed(2)} from your next salary date.`,
+        });
+        setCurrentPlanIndex(newIndex);
     };
 
     return (
@@ -110,11 +114,12 @@ export default function SubscriptionPage() {
                     <div className="flex gap-4 pb-4">
                         {plans.map((plan, index) => {
                             const isCurrent = index === currentPlanIndex;
+                            const actionText = index > currentPlanIndex ? 'Upgrade' : 'Downgrade';
                             return (
                                 <Card key={plan.name} className={cn("min-w-[280px] flex flex-col border-2", isCurrent ? 'border-yellow-400' : 'border-gray-200')}>
                                     <CardHeader className={cn("p-4 text-center", isCurrent ? "bg-yellow-400" : "bg-gray-200")}>
                                         <CardTitle className={cn("flex items-center justify-center gap-2", isCurrent ? "text-black" : "text-gray-700")}>
-                                            {plan.name} {isCurrent && <Check className="h-6 w-6 bg-white rounded-full p-1" />}
+                                            {plan.name} {isCurrent && <Check className="h-6 w-6 text-green-600" />}
                                         </CardTitle>
                                         <CardDescription className={cn("text-xl font-bold", isCurrent ? "text-black" : "text-gray-800")}>
                                             Monthly fees AED {plan.price.toFixed(2)}
@@ -126,7 +131,7 @@ export default function SubscriptionPage() {
                                                 <p className="text-muted-foreground">{feature.name}</p>
                                                 <div className="text-right">
                                                      {feature.original && <p className="text-xs text-red-500 line-through">{feature.original}</p>}
-                                                    <p className={cn("font-semibold", feature.value.toLowerCase() === 'free' ? 'text-green-600' : 'text-foreground')}>
+                                                    <p className={cn("font-semibold", feature.value.toLowerCase().includes('free') ? 'text-green-600' : 'text-foreground')}>
                                                         {feature.value}
                                                         {feature.subValue && <span className="text-xs text-muted-foreground ml-1">{feature.subValue}</span>}
                                                     </p>
@@ -136,14 +141,33 @@ export default function SubscriptionPage() {
                                     </CardContent>
                                     <div className="p-4 mt-auto">
                                         <p className="text-center text-sm font-bold text-green-600 bg-green-100 rounded-lg p-2">{plan.footer}</p>
-                                        <Button
-                                            onClick={() => handlePlanChange(index)}
-                                            disabled={isCurrent}
-                                            className="w-full mt-4"
-                                            variant={isCurrent ? 'secondary' : 'default'}
-                                        >
-                                            {isCurrent ? 'Current Plan' : (index > currentPlanIndex ? 'Upgrade' : 'Downgrade')}
-                                        </Button>
+                                        
+                                        <AlertDialog>
+                                            <AlertDialogTrigger asChild>
+                                                <Button
+                                                    disabled={isCurrent}
+                                                    className="w-full mt-4"
+                                                    variant={isCurrent ? 'secondary' : 'default'}
+                                                >
+                                                    {isCurrent ? 'Current Plan' : actionText}
+                                                </Button>
+                                            </AlertDialogTrigger>
+                                            <AlertDialogContent className="max-w-xs mx-auto">
+                                                <AlertDialogHeader>
+                                                    <AlertDialogTitle>Confirm Subscription Change</AlertDialogTitle>
+                                                    <AlertDialogDescription>
+                                                        Are you sure you want to {actionText.toLowerCase()} to {plan.name}? 
+                                                        The new fee of AED {plan.price.toFixed(2)} will be effective from your next salary date.
+                                                    </AlertDialogDescription>
+                                                </AlertDialogHeader>
+                                                <AlertDialogFooter>
+                                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                                    <AlertDialogAction onClick={() => handlePlanChange(index)}>
+                                                        Confirm
+                                                    </AlertDialogAction>
+                                                </AlertDialogFooter>
+                                            </AlertDialogContent>
+                                        </AlertDialog>
                                     </div>
                                 </Card>
                             )
