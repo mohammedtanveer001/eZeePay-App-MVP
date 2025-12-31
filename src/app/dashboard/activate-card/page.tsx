@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Progress } from '@/components/ui/progress';
+import { Toaster } from '@/components/ui/toaster';
 
 type Step = 'enterDigits' | 'setPin' | 'confirmPin' | 'success';
 
@@ -183,6 +184,7 @@ export default function ActivateCardPage() {
     return (
         <main className="flex justify-center bg-gray-100">
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
+                <Toaster />
                 <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
                     <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                         <Link href="/dashboard">

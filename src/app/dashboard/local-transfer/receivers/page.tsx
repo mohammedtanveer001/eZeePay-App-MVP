@@ -19,6 +19,7 @@ import {
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { LocalReceiver } from '../page';
+import { Toaster } from '@/components/ui/toaster';
 
 const defaultLocalReceivers: LocalReceiver[] = [
     { name: 'Mohammed Tanveer', bankName: 'Emirates NBD', iban: 'AE070331234567890123456' },
@@ -60,6 +61,7 @@ export default function LocalReceiversPage() {
 
     return (
         <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
+            <Toaster />
             <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
                 <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                     <Link href="/dashboard/local-transfer">

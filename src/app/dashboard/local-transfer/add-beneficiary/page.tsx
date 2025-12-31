@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Progress } from '@/components/ui/progress';
 import { LocalReceiver } from '../page';
+import { Toaster } from '@/components/ui/toaster';
 
 const uaeBanks = [
     { name: 'First Abu Dhabi Bank (FAB)', branch: 'Main Branch, Abu Dhabi' },
@@ -86,11 +87,12 @@ export default function AddReceiverPage() {
     return (
         <main className="flex justify-center bg-gray-100">
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
+                <Toaster />
                 <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
                     <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                         <Link href="/dashboard/local-transfer">
                             <ChevronLeft className="h-8 w-8 text-white" />
-                        </Link>
+                        </Link>_THE_END_
                     </Button>
                     <h1 className="text-xl font-bold">
                         Add Receiver

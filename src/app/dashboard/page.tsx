@@ -24,6 +24,7 @@ import { Badge } from '@/components/ui/badge';
 import { BottomNavBar } from '@/components/bottom-nav-bar';
 import { transactions as defaultTransactions, Transaction } from '@/lib/transactions';
 import { cn } from '@/lib/utils';
+import { Toaster } from '@/components/ui/toaster';
 
 const actionItems = [
     { icon: Rocket, label: 'International transfer', href: '/dashboard/international-transfer' },
@@ -222,6 +223,7 @@ export default function DashboardPage() {
   return (
     <main className="flex justify-center bg-gray-100">
       <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
+        <Toaster />
         <div className="flex-grow overflow-y-auto pb-24">
           {/* Blue Header Section */}
           <div className="bg-[#0e1a64] p-4 text-white">

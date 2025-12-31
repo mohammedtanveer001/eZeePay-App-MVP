@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { transactions as defaultTransactions, Transaction } from '@/lib/transactions';
 import { useToast } from '@/hooks/use-toast';
+import { Toaster } from '@/components/ui/toaster';
 
 const TRANSACTION_FEE = 10;
 
@@ -79,6 +80,7 @@ function ConfirmationContent() {
 
     return (
         <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
+            <Toaster />
             <header className="flex items-center p-4 bg-[#0e1a64] text-white">
                 <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                     <Link href="/dashboard/local-transfer/add-receiver">

@@ -24,6 +24,7 @@ import {
   } from "@/components/ui/alert-dialog";
 import { cn } from '@/lib/utils';
 import { Beneficiary } from '@/app/dashboard/international-transfer/page';
+import { Toaster } from '@/components/ui/toaster';
 
 type Step = 'ifsc' | 'details';
 
@@ -298,6 +299,7 @@ export default function AddBankDetailsPage() {
     return (
         <main className="flex justify-center bg-gray-100">
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
+                <Toaster />
                 <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
                     <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                         <Link href="/dashboard/international-transfer">

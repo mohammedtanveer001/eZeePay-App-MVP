@@ -20,6 +20,7 @@ import {
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Beneficiary } from '@/app/dashboard/international-transfer/page';
+import { Toaster } from '@/components/ui/toaster';
 
 const defaultBeneficiaries: Beneficiary[] = [
     { name: 'Mohammed Tanveer', details: 'SBI A/c # 20155798945', type: 'bank', ifsc: 'SBIN0015643' },
@@ -97,6 +98,7 @@ function ReceiversContent() {
 
     return (
         <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
+            <Toaster />
             <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
                 <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                     <Link href="/dashboard/international-transfer">

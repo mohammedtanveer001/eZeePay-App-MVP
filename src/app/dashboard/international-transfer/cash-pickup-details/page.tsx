@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { Beneficiary } from '@/app/dashboard/international-transfer/page';
+import { Toaster } from '@/components/ui/toaster';
 
 export default function CashPickupDetailsPage() {
     const router = useRouter();
@@ -78,6 +79,7 @@ export default function CashPickupDetailsPage() {
     return (
         <main className="flex justify-center bg-gray-100">
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
+                <Toaster />
                 <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
                     <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                         <Link href="/dashboard/international-transfer">
