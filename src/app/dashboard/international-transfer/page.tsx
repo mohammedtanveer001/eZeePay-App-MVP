@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, MouseEvent, Suspense } from 'react';
@@ -149,7 +150,7 @@ function InternationalTransferContent() {
                 </Button>
             </header>
             
-            <div className="flex flex-col flex-grow p-4 space-y-4">
+            <div className="flex-grow p-4 space-y-4">
                  {/* Delivery Method Tabs */}
                  <Tabs value={deliveryMethod} onValueChange={(value) => {
                     setDeliveryMethod(value as DeliveryMethod);
@@ -218,7 +219,7 @@ function InternationalTransferContent() {
                     />
                 </div>
 
-                <div className="pt-4 text-center mt-auto">
+                <div className="pt-4 text-center">
                     <Button 
                         onClick={handleContinue}
                         size="lg" 
@@ -234,7 +235,7 @@ function InternationalTransferContent() {
                         <p className="text-xs text-muted-foreground">
                             Powered by
                         </p>
-                        <div className="bg-black text-blue-500 text-xs font-bold px-2 py-1 rounded-md">
+                        <div className="bg-black text-white text-xs font-bold px-1.5 py-0.5 rounded-sm">
                             ABC
                         </div>
                     </div>
