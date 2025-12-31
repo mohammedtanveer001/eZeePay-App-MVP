@@ -74,7 +74,7 @@ const plans = [
 
 export default function SubscriptionPage() {
     const [currentPlanIndex, setCurrentPlanIndex] = useState(0);
-    const [selectedPlanIndex, setSelectedPlanIndex] = useState<number | null>(null);
+    const [selectedPlanIndex, setSelectedPlanIndex] = useState<number>(0);
     const { toast } = useToast();
 
     const handlePlanChange = (newIndex: number) => {
@@ -86,7 +86,7 @@ export default function SubscriptionPage() {
             description: `You will be charged the new fee of AED ${newPlan.price.toFixed(2)} from your next salary date.`,
         });
         setCurrentPlanIndex(newIndex);
-        setSelectedPlanIndex(null);
+        setSelectedPlanIndex(newIndex);
     };
 
     return (
@@ -117,21 +117,26 @@ export default function SubscriptionPage() {
                             return (
                                 <Card 
                                     key={plan.name} 
-                                    onClick={() => !isCurrent && setSelectedPlanIndex(index)}
+                                    onClick={() => setSelectedPlanIndex(index)}
                                     className={cn(
                                         "min-w-[280px] flex flex-col border-2 relative cursor-pointer transition-all", 
                                         isCurrent ? 'border-yellow-400' : 'border-gray-200',
                                         isSelected ? 'border-blue-500 bg-blue-50' : 'bg-white'
                                     )}
                                 >
-                                    {isSelected && (
+                                    {isSelected && !isCurrent && (
                                         <div className="absolute top-2 right-2 bg-blue-500 rounded-full p-1 z-10">
                                             <Check className="h-4 w-4 text-white" />
                                         </div>
                                     )}
                                     <CardHeader className={cn("p-4 text-center", isCurrent ? "bg-yellow-400" : "bg-gray-200")}>
                                         <CardTitle className={cn("flex items-center justify-center gap-2", isCurrent ? "text-black" : "text-gray-700")}>
-                                            {plan.name} {isCurrent && <Check className="h-6 w-6 text-green-600" />}
+                                            {plan.name} 
+                                            {isCurrent && (
+                                                <div className="bg-green-600 rounded-full h-6 w-6 flex items-center justify-center">
+                                                    <Check className="h-4 w-4 text-white" />
+                                                </div>
+                                            )}
                                         </CardTitle>
                                         <CardDescription className={cn("text-xl font-bold", isCurrent ? "text-black" : "text-gray-800")}>
                                             Monthly fees AED {plan.price.toFixed(2)}
