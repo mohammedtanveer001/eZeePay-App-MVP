@@ -50,14 +50,19 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
     
     const isCompleted = transaction.status === 'Completed';
 
-    const total = () => {
-        const amount = parseFloat(transaction.amount.replace('AED', '').replace('+','').replace('-','').trim());
+    const netAmount = () => {
+        const amount = parseFloat(transaction.amount.replace(/AED|[+-]/g, '').trim());
         const fee = transaction.fee ? parseFloat(transaction.fee.replace('AED', '').trim()) : 0;
 
-        if (transaction.amount.startsWith('+')) {
-             return `AED ${(amount - fee).toFixed(2)}`;
+        if (transaction.amount.startsWith('-')) {
+            return `AED ${(amount - fee).toFixed(2)}`;
         }
-        return `AED ${(amount + fee).toFixed(2)}`;
+        return `AED ${amount.toFixed(2)}`;
+    }
+    
+    const total = () => {
+        const amount = parseFloat(transaction.amount.replace(/AED|[+-]/g, '').trim());
+        return `AED ${amount.toFixed(2)}`;
     }
 
 
@@ -126,6 +131,11 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
 
                     <Card className="bg-gray-50 mt-4">
                         <CardContent className="p-4 space-y-3 text-sm">
+                             <div className="flex justify-between">
+                                <p className="text-muted-foreground">Net Amount</p>
+                                <p className="font-semibold text-gray-900">{netAmount()}</p>
+                            </div>
+                            <Separator />
                             <div className="flex justify-between">
                                 <p className="text-muted-foreground">Transfer Fee</p>
                                 <p className="font-semibold text-gray-900">{transaction.fee}</p>
