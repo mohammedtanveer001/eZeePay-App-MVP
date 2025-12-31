@@ -239,21 +239,21 @@ export default function DashboardPage() {
                   </Link>
                   <p className="font-bold text-lg">Hi Mariam!</p>
                 </div>
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-2">
                     <Button variant="ghost" size="icon" asChild>
                         <Link href="/dashboard/notifications">
-                            <div className="relative h-8 w-8">
-                                <Bell className="h-8 w-8 text-white" />
-                                <span className="absolute top-0 right-0 h-3 w-3 rounded-full bg-red-500 border-2 border-[#0e1a64]"></span>
+                            <div className="relative h-10 w-10 flex items-center justify-center">
+                                <Bell className="h-6 w-6 text-white" />
+                                <span className="absolute top-1 right-1 h-3 w-3 rounded-full bg-red-500 border-2 border-[#0e1a64]"></span>
                             </div>
                         </Link>
                     </Button>
-                    <Button variant="ghost" size="icon" asChild>
-                    <Link href="/dashboard/chat">
-                        <div className="relative h-8 w-8">
-                        <MessageSquare className="h-8 w-8 text-white" />
-                        </div>
-                    </Link>
+                    <Button variant="ghost" size="icon" className="rounded-full bg-white/10" asChild>
+                        <Link href="/dashboard/chat">
+                            <div className="relative h-10 w-10 flex items-center justify-center">
+                                <MessageSquare className="h-6 w-6 text-white" />
+                            </div>
+                        </Link>
                     </Button>
                 </div>
               </header>
