@@ -1,7 +1,6 @@
-
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ChevronLeft, Home, Info } from 'lucide-react';
@@ -9,10 +8,13 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { transactions as defaultTransactions, Transaction } from '@/lib/transactions';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label }from '@/components/ui/label';
 
 function ConfirmationContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
+    const [isConfirmed, setIsConfirmed] = useState(false);
 
     const advanceAmount = parseFloat(searchParams.get('advanceAmount') || '0');
     const fee = parseFloat(searchParams.get('fee') || '0');
@@ -89,15 +91,19 @@ function ConfirmationContent() {
                         </CardContent>
                     </Card>
                     <Card className="bg-blue-50 border-blue-200">
-                        <CardContent className="p-3 text-center text-xs text-blue-800 flex items-start gap-2">
-                           <Info className="h-4 w-4 mt-0.5 flex-shrink-0"/>
-                            <span>By confirming, you agree that <span className="font-bold">AED {totalDeducted.toFixed(2)}</span> will be automatically deducted from your next salary payment.</span>
+                        <CardContent className="p-4">
+                           <div className="flex items-start space-x-3">
+                                <Checkbox id="terms" checked={isConfirmed} onCheckedChange={(checked) => setIsConfirmed(checked as boolean)} className="mt-1" />
+                                <Label htmlFor="terms" className="text-xs text-blue-800">
+                                   By confirming, you agree that <span className="font-bold">AED {totalDeducted.toFixed(2)}</span> will be automatically deducted from your next salary payment.
+                                </Label>
+                           </div>
                         </CardContent>
                     </Card>
                 </div>
                 
                  <div className="p-4 mt-auto border-t bg-white">
-                    <Button size="lg" className="w-full" onClick={handleConfirmAndProceed}>
+                    <Button size="lg" className="w-full" onClick={handleConfirmAndProceed} disabled={!isConfirmed}>
                         Confirm
                     </Button>
                 </div>
