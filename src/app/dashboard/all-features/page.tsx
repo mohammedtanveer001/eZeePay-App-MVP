@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -12,7 +11,7 @@ const allFeatures = [
     { label: 'International Mobile Top-Up', href: '/dashboard/mobile-topup-international', icon: Globe},
     { label: 'Local Mobile Top-Up (UAE)', href: '/dashboard/mobile-topup', icon: Smartphone},
     { label: 'Salary Advance', href: '/dashboard/salary-advance', icon: Briefcase},
-    { label: 'ILOE', href: '#', icon: FileText},
+    { label: 'ILOE', href: '/dashboard/iloe', icon: FileText},
     { label: 'eZ to eZ Transfer', href: '/dashboard/p2p-transfer', icon: Users},
 ];
 
