@@ -180,7 +180,7 @@ export default function DashboardPage() {
     updateBalances(accountBalance - amount, savingsBalance + amount);
     toast({
       title: 'Transfer Successful',
-      description: `AED ${amount.toFixed(2)} has been moved to your savings.`,
+      description: `AED ${amount.toFixed(2)} has been moved to your savings pot.`,
     });
     setTransferAmount('');
     setIsAddMoneyOpen(false);
@@ -200,7 +200,7 @@ export default function DashboardPage() {
       toast({
         variant: 'destructive',
         title: 'Insufficient Funds',
-        description: 'You do not have enough funds in your savings.',
+        description: 'You do not have enough funds in your savings pot.',
       });
       return;
     }
@@ -262,7 +262,7 @@ export default function DashboardPage() {
               <Tabs defaultValue="account" className="w-full">
                 <TabsList className="grid w-full grid-cols-2 bg-blue-900/50">
                   <TabsTrigger value="account" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white">Account</TabsTrigger>
-                  <TabsTrigger value="savings" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white">Savings</TabsTrigger>
+                  <TabsTrigger value="savings" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white">Savings Pot</TabsTrigger>
                 </TabsList>
                 <TabsContent value="account">
                   <Card className="bg-white text-[#0e1a64] shadow-lg rounded-xl mt-4">
@@ -287,7 +287,7 @@ export default function DashboardPage() {
                   <Card className="bg-white text-[#0e1a64] shadow-lg rounded-xl mt-4">
                       <CardContent className="p-4 space-y-3">
                         <div>
-                          <p className="text-sm opacity-80">Savings balance</p>
+                          <p className="text-sm opacity-80">Savings Pot balance</p>
                           <p className="text-2xl font-bold">AED {savingsBalance.toFixed(2)}</p>
                         </div>
                         <div className="flex gap-2">
@@ -421,9 +421,9 @@ export default function DashboardPage() {
       <Sheet open={isAddMoneyOpen} onOpenChange={setIsAddMoneyOpen}>
         <SheetContent side="bottom" className="w-full max-w-sm mx-auto rounded-t-2xl">
           <SheetHeader className="text-left">
-            <SheetTitle>Add Money to Savings</SheetTitle>
+            <SheetTitle>Add to Savings Pot</SheetTitle>
             <SheetDescription>
-              Transfer money from your main account to your savings.
+              Transfer money from your main account to your savings pot.
             </SheetDescription>
           </SheetHeader>
           <div className="py-8">
@@ -458,9 +458,9 @@ export default function DashboardPage() {
       <Sheet open={isWithdrawMoneyOpen} onOpenChange={setIsWithdrawMoneyOpen}>
         <SheetContent side="bottom" className="w-full max-w-sm mx-auto rounded-t-2xl">
           <SheetHeader className="text-left">
-            <SheetTitle>Withdraw Money from Savings</SheetTitle>
+            <SheetTitle>Withdraw from Savings Pot</SheetTitle>
             <SheetDescription>
-              Transfer money from your savings to your main account.
+              Transfer money from your savings pot to your main account.
             </SheetDescription>
           </SheetHeader>
           <div className="py-8">
@@ -493,6 +493,8 @@ export default function DashboardPage() {
     </main>
   );
 }
+
+    
 
     
 
