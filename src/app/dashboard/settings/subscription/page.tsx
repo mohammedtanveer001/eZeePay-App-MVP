@@ -87,15 +87,15 @@ export default function SubscriptionPage() {
         const newPlan = plans.find((_, i) => i === newIndex);
         if (!newPlan) return;
 
-        const action = newIndex > currentPlanIndex ? 'upgrade' : 'downgrade';
+        const action = newIndex > currentPlanIndex ? 'upgraded' : 'downgraded';
 
-        toast({
-            title: `Subscription ${action}d`,
-            description: `You will be charged the new fee of AED ${newPlan.price.toFixed(2)} from your next salary date.`,
-        });
         setCurrentPlanIndex(newIndex);
         setSelectedPlanIndex(newIndex);
         sessionStorage.setItem('currentPlanIndex', String(newIndex));
+        toast({
+            title: `Subscription ${action}`,
+            description: `You will be charged the new fee of AED ${newPlan.price.toFixed(2)} from your next salary date.`,
+        });
     };
 
     const orderedPlans = [
@@ -132,6 +132,7 @@ export default function SubscriptionPage() {
                             const originalIndex = getOriginalIndex(plan.name);
                             const isCurrent = originalIndex === currentPlanIndex;
                             const isSelected = originalIndex === selectedPlanIndex;
+                            const action = originalIndex > currentPlanIndex ? 'upgrade' : 'downgrade';
                             const actionText = originalIndex > currentPlanIndex ? 'Upgrade' : 'Downgrade';
                             
                             return (
@@ -144,6 +145,11 @@ export default function SubscriptionPage() {
                                         isSelected ? 'border-blue-500 bg-blue-50' : 'bg-white'
                                     )}
                                 >
+                                    {isCurrent && (
+                                         <div className="absolute top-2 right-2 bg-green-600 rounded-full h-6 w-6 flex items-center justify-center z-10">
+                                            <Check className="h-4 w-4 text-white" />
+                                        </div>
+                                    )}
                                     {isSelected && !isCurrent && (
                                         <div className="absolute top-2 right-2 bg-blue-500 rounded-full p-1 z-10">
                                             <Check className="h-4 w-4 text-white" />
@@ -152,11 +158,6 @@ export default function SubscriptionPage() {
                                     <CardHeader className={cn("p-4 text-center", isCurrent ? "bg-yellow-400" : "bg-gray-200")}>
                                         <CardTitle className={cn("flex items-center justify-center gap-2", isCurrent ? "text-black" : "text-gray-700")}>
                                             {plan.name} 
-                                            {isCurrent && (
-                                                <div className="bg-green-600 rounded-full h-6 w-6 flex items-center justify-center">
-                                                    <Check className="h-4 w-4 text-white" />
-                                                </div>
-                                            )}
                                         </CardTitle>
                                         <CardDescription className={cn("text-xl font-bold", isCurrent ? "text-black" : "text-gray-800")}>
                                             Monthly fees AED {plan.price.toFixed(2)}
@@ -192,9 +193,9 @@ export default function SubscriptionPage() {
                                             </AlertDialogTrigger>
                                             <AlertDialogContent className="max-w-xs mx-auto">
                                                 <AlertDialogHeader>
-                                                    <AlertDialogTitle>Confirm Subscription {actionText}</AlertDialogTitle>
+                                                    <AlertDialogTitle>Confirm Subscription {action}</AlertDialogTitle>
                                                     <AlertDialogDescription>
-                                                         Are you sure you want to {actionText} to {plan.name}? The new fee of AED {plan.price.toFixed(2)} will be charged from your next salary date.
+                                                         Are you sure you want to {action} to {plan.name}? The new fee of AED {plan.price.toFixed(2)} will be charged from your next salary date.
                                                     </AlertDialogDescription>
                                                 </AlertDialogHeader>
                                                 <AlertDialogFooter>
