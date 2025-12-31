@@ -267,7 +267,7 @@ export default function DashboardPage() {
                 <TabsContent value="account">
                   <Card className="bg-white text-[#0e1a64] shadow-lg rounded-xl mt-4">
                       <CardContent className="p-4">
-                      <p className="text-sm opacity-80">Account balance</p>
+                      <p className="text-sm opacity-80">Your Account balance is:</p>
                       <p className="text-2xl font-bold">AED {accountBalance.toFixed(2)}</p>
                       {isCardLocked && (
                           <div className="mt-2 flex items-center justify-between gap-2 text-red-600 bg-red-100 p-2 rounded-lg">
