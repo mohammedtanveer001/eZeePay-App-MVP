@@ -124,7 +124,7 @@ export default function SalaryAdvancePage() {
                     </Button>
                     <p className="text-xs text-muted-foreground mt-2 text-center flex items-center justify-center gap-1">
                         <Info className="h-3 w-3"/>
-                        The amount will be credited to your account instantly.
+                        The amount will be added to your account instantly.
                     </p>
                 </div>
             </div>
