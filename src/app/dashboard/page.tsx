@@ -80,6 +80,17 @@ const TransactionIcon = ({ icon }: { icon: string }) => {
       </svg>
   );
 
+const calculateInitialBalance = (transactions: Transaction[]): number => {
+    return transactions.reduce((balance, tx) => {
+        const amount = parseFloat(tx.amount.replace(/AED|[+-]/g, '').trim());
+        if (tx.amount.startsWith('+')) {
+            return balance + amount;
+        } else {
+            return balance - amount;
+        }
+    }, 0);
+};
+
 
 export default function DashboardPage() {
   const [accountBalance, setAccountBalance] = useState(0);
@@ -102,8 +113,7 @@ export default function DashboardPage() {
         // Clear all session storage to reset the state
         sessionStorage.clear();
         
-        // Set initial balance
-        const initialAccountBalance = 1200.00;
+        const initialAccountBalance = calculateInitialBalance(defaultTransactions);
         setAccountBalance(initialAccountBalance);
         sessionStorage.setItem('accountBalance', String(initialAccountBalance));
 
