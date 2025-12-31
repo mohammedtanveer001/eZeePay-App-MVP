@@ -14,7 +14,7 @@ import { Separator } from '@/components/ui/separator';
 const MONTHLY_SALARY = 1200;
 const ADVANCE_PERCENTAGE = 0.50; // 50%
 const FIXED_FEE = 20;
-const PERCENTAGE_FEE_RATE = 0.075;
+const PERCENTAGE_FEE_RATE = 0.10; // 10%
 const FIXED_FEE_THRESHOLD = 200;
 
 
@@ -83,7 +83,6 @@ export default function SalaryAdvancePage() {
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2">
                                 <Briefcase />
-                                Salary Advance
                             </CardTitle>
                             <CardDescription>Get a portion of your salary instantly when you need it.</CardDescription>
                         </CardHeader>
