@@ -2,12 +2,11 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ChevronLeft, Home, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
-import { useToast } from '@/hooks/use-toast';
-import { Toaster } from '@/components/ui/toaster';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -74,7 +73,7 @@ const plans = [
 export default function SubscriptionPage() {
     const [currentPlanIndex, setCurrentPlanIndex] = useState(0);
     const [selectedPlanIndex, setSelectedPlanIndex] = useState<number>(0);
-    const { toast } = useToast();
+    const router = useRouter();
 
     useEffect(() => {
         const storedPlanIndex = sessionStorage.getItem('currentPlanIndex');
@@ -87,15 +86,15 @@ export default function SubscriptionPage() {
         const newPlan = plans.find((_, i) => i === newIndex);
         if (!newPlan) return;
 
-        const action = newIndex > currentPlanIndex ? 'upgraded' : 'downgraded';
-
         setCurrentPlanIndex(newIndex);
         setSelectedPlanIndex(newIndex);
         sessionStorage.setItem('currentPlanIndex', String(newIndex));
-        toast({
-            title: `Subscription ${action}`,
-            description: `You will be charged the new fee of AED ${newPlan.price.toFixed(2)} from your next salary date.`,
+
+        const params = new URLSearchParams({
+            newPlanName: newPlan.name,
+            newPlanPrice: newPlan.price.toFixed(2),
         });
+        router.push(`/dashboard/settings/subscription/success?${params.toString()}`);
     };
 
     const orderedPlans = [
@@ -111,7 +110,6 @@ export default function SubscriptionPage() {
     return (
         <main className="flex justify-center bg-gray-100">
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
-                <Toaster />
                 <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
                     <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                         <Link href="/dashboard/settings">
@@ -195,9 +193,9 @@ export default function SubscriptionPage() {
                                                 <AlertDialogHeader>
                                                     <AlertDialogTitle>Confirm Subscription {actionText}</AlertDialogTitle>
                                                     <AlertDialogDescription asChild>
-                                                        <div className="space-y-4">
+                                                        <div className="space-y-4 pt-2">
                                                            <p>Are you sure you want to {action} to {plan.name}?</p>
-                                                           <p>The new fee of AED {plan.price.toFixed(2)} will be charged from your next salary date.</p>
+                                                           <p className="font-semibold">The new fee of AED {plan.price.toFixed(2)} will be charged from your next salary date.</p>
                                                         </div>
                                                     </AlertDialogDescription>
                                                 </AlertDialogHeader>
