@@ -1,13 +1,16 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronLeft, Home, Smartphone, Fingerprint, Calendar } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { ChevronLeft, Home, Smartphone, Fingerprint, Calendar, Camera } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
 export default function ProfileSettingsPage() {
+    const router = useRouter();
+
     return (
         <main className="flex justify-center bg-gray-100">
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
@@ -42,16 +45,10 @@ export default function ProfileSettingsPage() {
                                     <Input id="current-mobile" value="+971 50 123 4567" readOnly className="bg-gray-100" />
                                 </div>
                             </div>
-                            <div className="space-y-2">
-                                <Label htmlFor="new-mobile">New Mobile Number</Label>
-                                <div className="flex items-center gap-2">
-                                    <div className="p-3 bg-gray-100 rounded-md">
-                                        <Smartphone className="h-5 w-5 text-muted-foreground" />
-                                    </div>
-                                    <Input id="new-mobile" placeholder="Enter new number" />
-                                </div>
-                            </div>
-                             <Button className="w-full">Request OTP</Button>
+                            <Button className="w-full" onClick={() => router.push('/dashboard/settings/profile/verify?flow=mobile')}>
+                                <Camera className="mr-2 h-4 w-4" />
+                                Verify Identity to Update
+                            </Button>
                         </CardContent>
                     </Card>
 
@@ -79,7 +76,10 @@ export default function ProfileSettingsPage() {
                                     <Input id="eid-expiry" type="date" />
                                 </div>
                             </div>
-                             <Button className="w-full">Submit for Verification</Button>
+                             <Button className="w-full" onClick={() => router.push('/dashboard/settings/profile/verify?flow=eid')}>
+                                <Camera className="mr-2 h-4 w-4" />
+                                Open Camera to Scan New ID
+                            </Button>
                         </CardContent>
                     </Card>
                 </div>
