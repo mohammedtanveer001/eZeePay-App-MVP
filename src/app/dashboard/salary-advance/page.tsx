@@ -86,7 +86,7 @@ export default function SalaryAdvancePage() {
                         </CardHeader>
                         <CardContent className="space-y-6 pt-4">
                             <div className="text-center">
-                                <p className="text-sm text-muted-foreground">You are eligible for up to</p>
+                                <p className="text-sm text-muted-foreground">You can take upto</p>
                                 <p className="text-3xl font-bold text-primary">AED {eligibleAmount.toFixed(2)}</p>
                             </div>
                             
