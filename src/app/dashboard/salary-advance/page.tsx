@@ -80,13 +80,11 @@ export default function SalaryAdvancePage() {
                 
                 <div className="flex-grow p-4 space-y-4">
                     <Card>
-                        <CardHeader>
-                            <CardTitle className="flex items-center gap-2">
-                                <Briefcase />
-                            </CardTitle>
+                        <CardHeader className="flex-row items-center gap-4 space-y-0">
+                            <Briefcase className="h-8 w-8 text-primary flex-shrink-0" />
                             <CardDescription>Get a portion of your salary instantly when you need it.</CardDescription>
                         </CardHeader>
-                        <CardContent className="space-y-6">
+                        <CardContent className="space-y-6 pt-4">
                             <div className="text-center">
                                 <p className="text-sm text-muted-foreground">You are eligible for up to</p>
                                 <p className="text-3xl font-bold text-primary">AED {eligibleAmount.toFixed(2)}</p>
@@ -111,20 +109,13 @@ export default function SalaryAdvancePage() {
                                     max={eligibleAmount}
                                     step={1}
                                 />
-                                <div className="flex justify-between text-xs text-muted-foreground">
-                                    <span>AED 0</span>
+                                <div className="flex justify-between text-sm text-muted-foreground">
+                                    <span>Fee: <span className="font-bold text-foreground">AED {fee.toFixed(2)}</span></span>
                                     <span>AED {eligibleAmount.toFixed(2)}</span>
                                 </div>
                             </div>
                         </CardContent>
                     </Card>
-
-                    <div className="p-4 bg-gray-50 rounded-lg">
-                        <div className="flex justify-between items-center font-bold text-base">
-                            <span>To be deducted from next salary</span>
-                            <span>AED {totalDeducted.toFixed(2)}</span>
-                        </div>
-                    </div>
                 </div>
                 
                  <div className="p-4 mt-auto border-t bg-white">
