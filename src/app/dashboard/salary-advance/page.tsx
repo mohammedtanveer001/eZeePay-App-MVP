@@ -24,7 +24,7 @@ import {
   } from "@/components/ui/alert-dialog";
 import { Separator } from '@/components/ui/separator';
 
-const MONTHLY_SALARY = 3000;
+const MONTHLY_SALARY = 1200;
 const ADVANCE_PERCENTAGE = 0.50; // 50%
 const SALARY_ADVANCE_FEE = 50;
 
