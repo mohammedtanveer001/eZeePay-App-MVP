@@ -216,6 +216,8 @@ export default function DashboardPage() {
   const hasFee = (tx: Transaction) => {
     return tx.fee && parseFloat(tx.fee.replace('AED', '').trim()) > 0;
   }
+  
+  const totalBalance = accountBalance + savingsBalance;
 
   return (
     <main className="flex justify-center bg-gray-100">
@@ -250,6 +252,11 @@ export default function DashboardPage() {
                     </Button>
                 </div>
               </header>
+
+                <div className="text-center mb-4">
+                    <p className="text-sm opacity-80">Total Balance</p>
+                    <p className="text-3xl font-bold">AED {totalBalance.toFixed(2)}</p>
+                </div>
 
               {/* Balance Tabs */}
               <Tabs defaultValue="account" className="w-full">
@@ -486,5 +493,7 @@ export default function DashboardPage() {
     </main>
   );
 }
+
+    
 
     
