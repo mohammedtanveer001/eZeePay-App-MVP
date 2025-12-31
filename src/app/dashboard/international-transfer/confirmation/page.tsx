@@ -56,7 +56,7 @@ function ConfirmationContent() {
         const newTransaction: Transaction = {
             id: txnRef,
             icon: 'MoneyTransfer',
-            description: 'International Transfer',
+            description: 'Intl. Money Transfer',
             subDescription: `To ${beneficiaryName}`,
             amount: `- AED ${sendAmount.toFixed(2)}`,
             time: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g, ' '),
