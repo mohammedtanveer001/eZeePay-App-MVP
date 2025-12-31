@@ -1,7 +1,6 @@
-
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, Home, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -77,18 +76,26 @@ export default function SubscriptionPage() {
     const [selectedPlanIndex, setSelectedPlanIndex] = useState<number>(0);
     const { toast } = useToast();
 
+    useEffect(() => {
+        const storedPlanIndex = sessionStorage.getItem('currentPlanIndex');
+        const planIndex = storedPlanIndex ? parseInt(storedPlanIndex, 10) : 0;
+        setCurrentPlanIndex(planIndex);
+        setSelectedPlanIndex(planIndex);
+    }, []);
+
     const handlePlanChange = (newIndex: number) => {
         const newPlan = plans.find((_, i) => i === newIndex);
         if (!newPlan) return;
 
-        const action = newIndex > currentPlanIndex ? 'Upgraded' : 'Downgraded';
+        const action = newIndex > currentPlanIndex ? 'upgrade' : 'downgrade';
 
         toast({
-            title: `${action} to ${newPlan.name}`,
+            title: `Subscription ${action}d`,
             description: `You will be charged the new fee of AED ${newPlan.price.toFixed(2)} from your next salary date.`,
         });
         setCurrentPlanIndex(newIndex);
         setSelectedPlanIndex(newIndex);
+        sessionStorage.setItem('currentPlanIndex', String(newIndex));
     };
 
     const orderedPlans = [
@@ -185,9 +192,9 @@ export default function SubscriptionPage() {
                                             </AlertDialogTrigger>
                                             <AlertDialogContent className="max-w-xs mx-auto">
                                                 <AlertDialogHeader>
-                                                    <AlertDialogTitle>Confirm Subscription {actionText.toLowerCase()}</AlertDialogTitle>
+                                                    <AlertDialogTitle>Confirm Subscription {actionText}</AlertDialogTitle>
                                                     <AlertDialogDescription>
-                                                        Are you sure you want to {actionText.toLowerCase()} to {plan.name}? The new fee of AED {plan.price.toFixed(2)} will be charged from your next salary date.
+                                                         Are you sure you want to {actionText} to {plan.name}? The new fee of AED {plan.price.toFixed(2)} will be charged from your next salary date.
                                                     </AlertDialogDescription>
                                                 </AlertDialogHeader>
                                                 <AlertDialogFooter>
