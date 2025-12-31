@@ -10,8 +10,8 @@ const steps = [
     { icon: Smartphone, text: 'Register your mobile number' },
     { icon: Fingerprint, text: 'Verify your Emirates ID' },
     { icon: CreditCard, text: 'Activate your card' },
-    { icon: KeyRound, text: 'Set up your PIN' },
     { icon: KeyRound, text: 'Set up app password' },
+    { icon: KeyRound, text: 'Set up your PIN' },
 ]
 
 export default function RegisterPage() {
