@@ -8,7 +8,6 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { transactions as defaultTransactions, Transaction } from '@/lib/transactions';
 import { cn } from '@/lib/utils';
-import { useSearchParams } from 'next/navigation';
 import { Toaster } from '@/components/ui/toaster';
 
 export default function TransactionDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -129,11 +128,15 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
                                 <p className="text-muted-foreground">Amount</p>
                                 <p className="font-semibold text-gray-900">{principalAmountString}</p>
                             </div>
-                            <Separator />
-                            <div className="flex justify-between">
-                                <p className="text-muted-foreground">Fee</p>
-                                <p className="font-semibold text-gray-900">{transaction.fee}</p>
-                            </div>
+                            {fee > 0 && (
+                                <>
+                                <Separator />
+                                <div className="flex justify-between">
+                                    <p className="text-muted-foreground">Fee</p>
+                                    <p className="font-semibold text-gray-900">{transaction.fee}</p>
+                                </div>
+                                </>
+                            )}
                              <Separator />
                             <div className="flex justify-between">
                                 <p className="text-muted-foreground font-bold">Total</p>
