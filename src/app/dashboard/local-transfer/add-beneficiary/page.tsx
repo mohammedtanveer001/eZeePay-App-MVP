@@ -92,7 +92,7 @@ export default function AddReceiverPage() {
                     <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                         <Link href="/dashboard/local-transfer">
                             <ChevronLeft className="h-8 w-8 text-white" />
-                        </Link>_THE_END_
+                        </Link>
                     </Button>
                     <h1 className="text-xl font-bold">
                         Add Receiver
@@ -143,11 +143,11 @@ export default function AddReceiverPage() {
                             )}
                         </CardContent>
                     </Card>
-                </div>
                  <div className="p-4 mt-auto border-t bg-white">
                     <Button onClick={handleAddReceiver} size="lg" className="w-full" disabled={step === 1 || !fullName}>
                         Add Receiver & Continue
                     </Button>
+                </div>
                 </div>
             </div>
         </main>

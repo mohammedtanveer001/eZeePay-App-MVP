@@ -4,12 +4,11 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ChevronLeft, Home, BookUser } from 'lucide-react';
+import { ChevronLeft, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 
@@ -86,7 +85,6 @@ export default function InternationalTopupPage() {
     const [operator, setOperator] = useState<Operator>('Airtel');
     const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
     const router = useRouter();
-    const { toast } = useToast();
 
     const handleNumberChange = (value: string) => {
         setMobileNumber(value.replace(/[^0-9]/g, ''));
@@ -198,9 +196,9 @@ export default function InternationalTopupPage() {
                             </div>
                             <Tabs defaultValue="Combo" className="w-full">
                                 <TabsList className="grid w-full grid-cols-3 bg-gray-200">
-                                    <TabsTrigger value="Credits">Credits</TabsTrigger>
-                                    <TabsTrigger value="Data">Data</TabsTrigger>
-                                    <TabsTrigger value="Combo">Combo packs</TabsTrigger>
+                                    <TabsTrigger value="Credits" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white rounded-md">Credits</TabsTrigger>
+                                    <TabsTrigger value="Data" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white rounded-md">Data</TabsTrigger>
+                                    <TabsTrigger value="Combo" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white rounded-md">Combo packs</TabsTrigger>
                                 </TabsList>
                                 <TabsContent value="Credits">
                                     <div className="space-y-2 pt-2">

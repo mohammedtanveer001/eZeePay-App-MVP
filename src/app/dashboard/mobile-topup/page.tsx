@@ -4,12 +4,11 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ChevronLeft, Home, Wifi, Zap } from 'lucide-react';
+import { ChevronLeft, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { Toaster } from '@/components/ui/toaster';
 
@@ -61,6 +60,7 @@ type Plan = {
 
 export default function LocalTopupPage() {
     const [mobileNumber, setMobileNumber] = useState('');
+    const [mobileNumberError, setMobileNumberError] = useState('');
     const [step, setStep] = useState(1);
     const [operator, setOperator] = useState<Operator>('Unknown');
     const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
@@ -70,6 +70,7 @@ export default function LocalTopupPage() {
     const handleNumberChange = (value: string) => {
         const num = value.replace(/[^0-9]/g, '');
         setMobileNumber(num);
+        setMobileNumberError('');
         if (num.length >= 3) {
             const prefix = num.substring(0, 3);
             const foundOperator = (operators as any)[prefix] as Operator | undefined;
@@ -85,19 +86,11 @@ export default function LocalTopupPage() {
 
     const handleContinue = () => {
         if (mobileNumber.length !== 9) {
-            toast({
-                variant: 'destructive',
-                title: 'Invalid Number',
-                description: 'Please enter a valid 9-digit UAE mobile number.',
-            });
+            setMobileNumberError('Please enter a valid 9-digit UAE mobile number.');
             return;
         }
         if (operator === 'Unknown') {
-            toast({
-                variant: 'destructive',
-                title: 'Unknown Operator',
-                description: 'Could not determine the operator for this number.',
-            });
+            setMobileNumberError('Could not determine the operator for this number.');
             return;
         }
         setStep(2);
@@ -161,7 +154,8 @@ export default function LocalTopupPage() {
                                             maxLength={9}
                                         />
                                     </div>
-                                    {operator !== 'Unknown' && <p className="text-sm text-muted-foreground pt-2">Operator detected: <span className="font-bold text-primary">{operator}</span></p>}
+                                    {mobileNumberError && <p className="text-red-500 text-xs px-1 pt-1">{mobileNumberError}</p>}
+                                    {operator !== 'Unknown' && !mobileNumberError && <p className="text-sm text-muted-foreground pt-2">Operator detected: <span className="font-bold text-primary">{operator}</span></p>}
                                 </div>
                                 <Button onClick={handleContinue} className="w-full mt-4" size="lg">Continue</Button>
                             </CardContent>
@@ -171,14 +165,14 @@ export default function LocalTopupPage() {
                     {step === 2 && operator !== 'Unknown' && (
                         <div className="space-y-4">
                              <div className="p-3 rounded-lg bg-gray-100">
-                                <p className="text-sm text-muted-foreground">Topping up for:</p>
+                                <p className="text-sm text-muted-foreground">Mobile recharge for:</p>
                                 <p className="font-bold text-lg text-gray-800">+971 {mobileNumber}</p>
                                 <p className="text-sm font-semibold text-primary">{operator}</p>
                             </div>
                             <Tabs defaultValue="Data" className="w-full">
                                 <TabsList className="grid w-full grid-cols-2 bg-gray-200">
-                                    <TabsTrigger value="Data">Data</TabsTrigger>
-                                    <TabsTrigger value="Flexi">Flexi</TabsTrigger>
+                                    <TabsTrigger value="Data" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white rounded-md">Data</TabsTrigger>
+                                    <TabsTrigger value="Flexi" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white rounded-md">Flexi</TabsTrigger>
                                 </TabsList>
                                 <TabsContent value="Data">
                                     <div className="space-y-2 pt-2">
