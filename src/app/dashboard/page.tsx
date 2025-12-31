@@ -231,10 +231,12 @@ export default function DashboardPage() {
               {/* Header */}
               <header className="flex justify-between items-center mb-4">
                 <div className="flex items-center gap-3">
-                  <Avatar>
-                    <AvatarImage src="https://picsum.photos/seed/1/40/40" />
-                    <AvatarFallback>M</AvatarFallback>
-                  </Avatar>
+                  <Link href="/dashboard/settings">
+                    <Avatar>
+                      <AvatarImage src="https://picsum.photos/seed/1/40/40" />
+                      <AvatarFallback>M</AvatarFallback>
+                    </Avatar>
+                  </Link>
                   <p className="font-bold text-lg">Hi Mariam!</p>
                 </div>
                 <div className="flex items-center gap-1">
