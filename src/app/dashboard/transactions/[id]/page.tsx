@@ -52,16 +52,27 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
 
     const netAmount = () => {
         const amount = parseFloat(transaction.amount.replace(/AED|[+-]/g, '').trim());
+        if (transaction.icon === 'SalaryAdvance') {
+            return `AED ${amount.toFixed(2)}`;
+        }
+        
         const fee = transaction.fee ? parseFloat(transaction.fee.replace('AED', '').trim()) : 0;
 
         if (transaction.amount.startsWith('-')) {
             return `AED ${(amount - fee).toFixed(2)}`;
         }
+        
         return `AED ${amount.toFixed(2)}`;
     }
     
     const total = () => {
         const amount = parseFloat(transaction.amount.replace(/AED|[+-]/g, '').trim());
+        const fee = transaction.fee ? parseFloat(transaction.fee.replace('AED', '').trim()) : 0;
+        
+        if (transaction.icon === 'SalaryAdvance') {
+            return `AED ${(amount + fee).toFixed(2)}`;
+        }
+        
         return `AED ${amount.toFixed(2)}`;
     }
 
