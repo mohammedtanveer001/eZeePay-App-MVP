@@ -11,6 +11,7 @@ const steps = [
     { icon: Fingerprint, text: 'Verify your Emirates ID' },
     { icon: CreditCard, text: 'Activate your card' },
     { icon: KeyRound, text: 'Set up your PIN' },
+    { icon: KeyRound, text: 'Set up app password' },
 ]
 
 export default function RegisterPage() {
