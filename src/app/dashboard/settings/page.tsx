@@ -22,15 +22,15 @@ export default function SettingsPage() {
         <main className="flex justify-center bg-gray-100">
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
                 <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
-                    <div className="w-10"></div>
-                    <h1 className="text-xl font-bold">
-                        Settings
-                    </h1>
-                     <Button variant="ghost" size="icon" asChild className="h-10 w-10">
+                    <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                         <Link href="/dashboard">
                             <Home className="h-6 w-6 text-white" />
                         </Link>
                     </Button>
+                    <h1 className="text-xl font-bold">
+                        Settings
+                    </h1>
+                     <div className="w-10"></div>
                 </header>
                 
                 <div className="flex-grow p-4 overflow-y-auto">
