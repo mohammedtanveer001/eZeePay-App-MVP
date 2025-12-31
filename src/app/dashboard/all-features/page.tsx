@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -8,9 +9,9 @@ import { BottomNavBar } from '@/components/bottom-nav-bar';
 const allFeatures = [
     { label: 'International transfer', href: '/dashboard/international-transfer', icon: Rocket},
     { label: 'Local Transfer (UAE)', href: '/dashboard/local-transfer', icon: Users},
-    { label: 'International Mobile Top-Up', href: '#', icon: Globe},
-    { label: 'Local Mobile Top-Up (UAE)', href: '#', icon: Smartphone},
-    { label: 'Salary Advance', href: '#', icon: Briefcase},
+    { label: 'International Mobile Top-Up', href: '/dashboard/mobile-topup-international', icon: Globe},
+    { label: 'Local Mobile Top-Up (UAE)', href: '/dashboard/mobile-topup', icon: Smartphone},
+    { label: 'Salary Advance', href: '/dashboard/salary-advance', icon: Briefcase},
     { label: 'ILOE', href: '#', icon: FileText},
     { label: 'eZ to eZ Transfer', href: '#', icon: Users},
 ];
