@@ -45,8 +45,7 @@ If a user asks a question you cannot answer, or if they express frustration or a
 
 Conversation History:
 {{#each history}}
-{{#if (eq role 'user')}}User: {{content}}{{/if}}
-{{#if (eq role 'assistant')}}Agent: {{content}}{{/if}}
+{{role}}: {{content}}
 {{/each}}
 
 Current User Query: {{{query}}}
