@@ -52,21 +52,12 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
     
     const isCompleted = transaction.status === 'Completed';
 
-    const principalAmount = () => {
-        return transaction.amount;
-    }
-    
-    const total = () => {
-        const amount = parseFloat(transaction.amount.replace(/AED|[+-]/g, '').trim());
-        const fee = transaction.fee ? parseFloat(transaction.fee.replace('AED', '').trim()) : 0;
-        const totalAmount = amount + fee;
+    const principalAmount = parseFloat(transaction.amount.replace(/AED|[+-]/g, '').trim());
+    const fee = transaction.fee ? parseFloat(transaction.fee.replace('AED', '').trim()) : 0;
+    const totalAmount = principalAmount + fee;
 
-        if (transaction.amount.startsWith('+')) {
-             return `+ AED ${totalAmount.toFixed(2)}`;
-        }
-        return `- AED ${totalAmount.toFixed(2)}`;
-    }
-
+    const principalAmountString = transaction.amount;
+    const totalString = `${transaction.amount.startsWith('+') ? '+' : '-'} AED ${totalAmount.toFixed(2)}`;
 
     return (
         <main className="flex justify-center bg-gray-100">
@@ -95,7 +86,7 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
                                 "text-3xl font-bold",
                                 transaction.amount.startsWith('+') ? 'text-green-500' : 'text-gray-800'
                                 )}>
-                                {principalAmount()}
+                                {principalAmountString}
                             </p>
                             <p className="text-sm font-semibold text-gray-800 mt-2">{transaction.description}</p>
                             <div className={cn(
@@ -136,7 +127,7 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
                         <CardContent className="p-4 space-y-3 text-sm">
                              <div className="flex justify-between">
                                 <p className="text-muted-foreground">Amount</p>
-                                <p className="font-semibold text-gray-900">{principalAmount()}</p>
+                                <p className="font-semibold text-gray-900">{principalAmountString}</p>
                             </div>
                             <Separator />
                             <div className="flex justify-between">
@@ -146,7 +137,7 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
                              <Separator />
                             <div className="flex justify-between">
                                 <p className="text-muted-foreground font-bold">Total</p>
-                                <p className="font-bold text-gray-900">{total()}</p>
+                                <p className="font-bold text-gray-900">{totalString}</p>
                             </div>
                         </CardContent>
                     </Card>
