@@ -230,9 +230,14 @@ function InternationalTransferContent() {
                             <Rocket className="ml-2 h-5 w-5" />
                         </div>
                     </Button>
-                    <p className="text-xs text-muted-foreground mt-2">
-                        Powered by <span className="font-bold">ABC Exchange</span>
-                    </p>
+                    <div className="flex items-center justify-center gap-2 mt-2">
+                        <p className="text-xs text-muted-foreground">
+                            Powered by
+                        </p>
+                        <div className="bg-black text-blue-500 text-xs font-bold px-2 py-1 rounded-md">
+                            ABC
+                        </div>
+                    </div>
                 </div>
             </div>
             <BottomNavBar />
