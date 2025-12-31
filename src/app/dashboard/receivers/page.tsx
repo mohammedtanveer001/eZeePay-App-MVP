@@ -2,11 +2,11 @@
 
 import { useState, useEffect, MouseEvent, Suspense } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { ChevronLeft, Plus, Trash2, Banknote, Landmark, Smartphone, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { BottomNavBar } from '@/components/bottom-nav-bar';
 import {
     AlertDialog,
@@ -43,15 +43,50 @@ function ReceiversContent() {
     const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>('bank');
     const { toast } = useToast();
     const router = useRouter();
+    const searchParams = useSearchParams();
+
+    const sendAmount = searchParams.get('sendAmount');
+    const receiveAmount = searchParams.get('receiveAmount');
+    const initialDeliveryMethod = searchParams.get('deliveryMethod');
+
 
     useEffect(() => {
         const storedBeneficiaries = sessionStorage.getItem('beneficiaries');
         if (storedBeneficiaries) {
             setBeneficiaries(JSON.parse(storedBeneficiaries));
         } else {
+            sessionStorage.setItem('beneficiaries', JSON.stringify(defaultBeneficiaries));
             setBeneficiaries(defaultBeneficiaries);
         }
-    }, []);
+
+        if (initialDeliveryMethod) {
+            setDeliveryMethod(initialDeliveryMethod as DeliveryMethod);
+        }
+
+    }, [initialDeliveryMethod]);
+
+    useEffect(() => {
+        const newBeneficiaryName = searchParams.get('newBeneficiaryName');
+        const newBeneficiaryDetails = searchParams.get('newBeneficiaryDetails');
+        const newBeneficiaryType = searchParams.get('newBeneficiaryType');
+        
+        if (newBeneficiaryName && newBeneficiaryDetails && newBeneficiaryType) {
+            const newBeneficiary: Beneficiary = {
+                name: newBeneficiaryName,
+                details: newBeneficiaryDetails,
+                type: newBeneficiaryType as DeliveryMethod,
+                ifsc: searchParams.get('newBeneficiaryIfsc') || undefined,
+            };
+            
+            const exists = beneficiaries.some(b => b.details === newBeneficiary.details);
+            if (!exists) {
+                const updated = [...beneficiaries, newBeneficiary];
+                setBeneficiaries(updated);
+                sessionStorage.setItem('beneficiaries', JSON.stringify(updated));
+            }
+        }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [searchParams]);
 
     const handleDeleteReceiver = (e: MouseEvent<HTMLButtonElement>, beneficiaryToDelete: Beneficiary) => {
         e.stopPropagation();
@@ -65,6 +100,10 @@ function ReceiversContent() {
     };
 
     const getAddReceiverLink = () => {
+        const params = new URLSearchParams();
+        if (sendAmount) params.set('sendAmount', sendAmount);
+        if (receiveAmount) params.set('receiveAmount', receiveAmount);
+
         let baseLink = '';
         switch (deliveryMethod) {
             case 'bank':
@@ -79,19 +118,22 @@ function ReceiversContent() {
             default:
                 return '#';
         }
-        return baseLink;
+        return `${baseLink}?${params.toString()}`;
     };
 
     const handleSelectReceiver = (beneficiary: Beneficiary) => {
         const params = new URLSearchParams({
-            newBeneficiaryName: beneficiary.name,
-            newBeneficiaryDetails: beneficiary.details,
-            newBeneficiaryType: beneficiary.type,
+            beneficiaryName: beneficiary.name,
+            beneficiaryDetails: beneficiary.details,
+            deliveryMethod: beneficiary.type,
+            exchangeRate: '24.5',
+            fee: '15',
         });
-        if (beneficiary.ifsc) {
-            params.set('newBeneficiaryIfsc', beneficiary.ifsc);
-        }
-        router.push(`/dashboard/international-transfer?${params.toString()}`);
+        if (sendAmount) params.set('sendAmount', sendAmount);
+        if (receiveAmount) params.set('receiveAmount', receiveAmount);
+        if (beneficiary.ifsc) params.set('newBeneficiaryIfsc', beneficiary.ifsc);
+        
+        router.push(`/dashboard/international-transfer/confirmation?${params.toString()}`);
     }
 
     const filteredBeneficiaries = beneficiaries.filter(b => b.type === deliveryMethod);
@@ -106,7 +148,7 @@ function ReceiversContent() {
                     </Link>
                 </Button>
                 <h1 className="text-xl font-bold">
-                    All Receivers
+                    Choose Receiver
                 </h1>
                 <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                     <Link href="/dashboard">

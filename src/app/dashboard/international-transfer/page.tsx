@@ -53,81 +53,13 @@ export type Beneficiary = {
     ifsc?: string;
 };
 
-const defaultBeneficiaries: Beneficiary[] = [
-    { name: 'Mohammed Tanveer', details: 'SBI A/c # 20155798945', type: 'bank', ifsc: 'SBIN0015643' },
-    { name: 'Mohammed Tanveer', details: 'mohammedtanveer005@ybl', type: 'upi'},
-];
-
-
 function InternationalTransferContent() {
-    const [beneficiaries, setBeneficiaries] = useState<Beneficiary[]>([]);
     const [sendAmount, setSendAmount] = useState('1000.00');
     const [receiveAmount, setReceiveAmount] = useState('24500.00');
     const [sendAmountError, setSendAmountError] = useState('');
     const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>('bank');
-    const [selectedBeneficiary, setSelectedBeneficiary] = useState<Beneficiary | null>(null);
 
-    const { toast } = useToast();
     const router = useRouter();
-    const searchParams = useSearchParams();
-
-    useEffect(() => {
-        const storedBeneficiaries = sessionStorage.getItem('beneficiaries');
-        if (storedBeneficiaries) {
-            setBeneficiaries(JSON.parse(storedBeneficiaries));
-        } else {
-            setBeneficiaries(defaultBeneficiaries);
-        }
-    }, []);
-
-     useEffect(() => {
-        const newBeneficiaryName = searchParams.get('newBeneficiaryName');
-        if (newBeneficiaryName) {
-            const newBeneficiaryDetails = searchParams.get('newBeneficiaryDetails');
-            const newBeneficiaryType = searchParams.get('newBeneficiaryType');
-            const newBeneficiaryIfsc = searchParams.get('newBeneficiaryIfsc');
-
-            if (newBeneficiaryDetails && newBeneficiaryType) {
-                const newBeneficiary: Beneficiary = {
-                    name: newBeneficiaryName,
-                    details: newBeneficiaryDetails,
-                    type: newBeneficiaryType as DeliveryMethod,
-                    ifsc: newBeneficiaryIfsc || undefined,
-                };
-                
-                setBeneficiaries(prev => {
-                    const exists = prev.some(b => b.details === newBeneficiary.details);
-                    if (!exists) {
-                        const updated = [newBeneficiary, ...prev]; // Add to beginning to make it recent
-                        sessionStorage.setItem('beneficiaries', JSON.stringify(updated));
-                        return updated;
-                    }
-                    return prev;
-                });
-
-                if (searchParams.get('fromSuccess') !== 'true') {
-                    setSelectedBeneficiary(newBeneficiary);
-                }
-            }
-
-            const current = new URLSearchParams(Array.from(searchParams.entries()));
-            current.delete('newBeneficiaryName');
-            current.delete('newBeneficiaryDetails');
-            current.delete('newBeneficiaryType');
-            current.delete('newBeneficiaryIfsc');
-            
-            const fromSuccess = searchParams.get('fromSuccess');
-            const fromConfirmation = searchParams.get('fromConfirmation');
-
-            if (!fromSuccess && !fromConfirmation) {
-              const search = current.toString();
-              const query = search ? `?${search}` : "";
-              router.replace(`/dashboard/international-transfer${query}`);
-            }
-        }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [searchParams]);
-
 
     const formatAmount = (num: number) => {
         if (isNaN(num) || num < 0) return '0.00';
@@ -188,58 +120,15 @@ function InternationalTransferContent() {
         }
     };
 
-    const getAddReceiverLink = () => {
-        const params = new URLSearchParams({
-            sendAmount: sendAmount,
-            receiveAmount: receiveAmount,
-        });
-
-        let baseLink = '';
-        switch (deliveryMethod) {
-            case 'bank':
-                baseLink = '/dashboard/international-transfer/add-bank-details';
-                break;
-            case 'upi':
-                baseLink = '/dashboard/international-transfer/upi-details';
-                break;
-            case 'cash':
-                baseLink = '/dashboard/international-transfer/cash-pickup-details';
-                break;
-            default:
-                return '#';
-        }
-        return `${baseLink}?${params.toString()}`;
-    }
-
-    const handleSendMoney = () => {
-        if (!selectedBeneficiary) {
-            toast({
-                variant: 'destructive',
-                title: "No Receiver Selected",
-                description: "Please select or add a receiver to proceed.",
-            });
-            return;
-        }
-
+    const handleContinue = () => {
         const params = new URLSearchParams({
             sendAmount,
             receiveAmount,
-            exchangeRate: EXCHANGE_RATE.toString(),
-            fee: TRANSACTION_FEE.toString(),
-            beneficiaryName: selectedBeneficiary.name,
-            beneficiaryDetails: selectedBeneficiary.details,
-            deliveryMethod: selectedBeneficiary.type,
+            deliveryMethod,
         });
 
-        if (selectedBeneficiary.ifsc) {
-            params.set('newBeneficiaryIfsc', selectedBeneficiary.ifsc);
-        }
-
-        router.push(`/dashboard/international-transfer/confirmation?${params.toString()}`);
+        router.push(`/dashboard/receivers?${params.toString()}`);
     }
-
-    const filteredBeneficiaries = beneficiaries.filter(b => b.type === deliveryMethod);
-    const recentBeneficiaries = filteredBeneficiaries.slice(0, 1);
 
     return (
         <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
@@ -264,7 +153,6 @@ function InternationalTransferContent() {
                  {/* Delivery Method Tabs */}
                  <Tabs value={deliveryMethod} onValueChange={(value) => {
                     setDeliveryMethod(value as DeliveryMethod);
-                    setSelectedBeneficiary(null);
                  }} className="w-full">
                     <TabsList className="grid w-full grid-cols-3 bg-gray-200">
                         <TabsTrigger value="bank" className="data-[state=active]:bg-[#00bf63] data-[state=active]:text-white rounded-md">Bank transfer</TabsTrigger>
@@ -329,44 +217,16 @@ function InternationalTransferContent() {
                         placeholder="0.00"
                     />
                 </div>
-                
-                <div className="space-y-2 pt-4">
-                    <div className="flex justify-between items-center">
-                        <h2 className="text-md font-bold text-gray-800">Choose Receiver</h2>
-                        <Link href="/dashboard/receivers" className="text-sm font-semibold text-[#00bf63]">
-                            See All
-                        </Link>
-                    </div>
 
-                    <div className="space-y-2">
-                        {recentBeneficiaries.map(beneficiary => (
-                             <div 
-                                key={beneficiary.details}
-                                onClick={() => setSelectedBeneficiary(beneficiary)}
-                                className={`relative border-2 rounded-xl p-3 flex flex-col justify-between cursor-pointer ${selectedBeneficiary?.details === beneficiary.details ? 'border-[#00bf63]' : 'border-gray-200'}`}
-                            >
-                                <div>
-                                    <p className="font-bold text-sm pr-6">{beneficiary.name}</p>
-                                    <p className="text-xs text-muted-foreground mt-1 truncate">{beneficiary.details}</p>
-                                </div>
-                            </div>
-                        ))}
-                         <Link href={getAddReceiverLink()} className="border-2 border-dashed rounded-xl p-4 flex items-center justify-center gap-2 cursor-pointer hover:bg-gray-50">
-                            <Plus className="h-5 w-5 text-gray-600" />
-                            <p className="text-sm font-semibold text-gray-600">Add New Receiver</p>
-                        </Link>
-                    </div>
-                </div>
-                
-                <div className="pt-4 text-center mt-auto border-t">
+                <div className="pt-4 text-center mt-auto">
                     <Button 
-                        onClick={handleSendMoney}
+                        onClick={handleContinue}
                         size="lg" 
                         className="w-full bg-[#00bf63] text-white text-lg font-bold hover:bg-[#00bf63]/90 h-12"
-                        disabled={!selectedBeneficiary || !!sendAmountError}
+                        disabled={!!sendAmountError || parseFloat(sendAmount) <= 0}
                     >
                         <div className="flex items-center justify-center">
-                            Send money
+                            Continue
                             <Rocket className="ml-2 h-5 w-5" />
                         </div>
                     </Button>
@@ -374,9 +234,7 @@ function InternationalTransferContent() {
                         Powered by <span className="font-bold">ABC Exchange</span>
                     </p>
                 </div>
-
             </div>
-
             <BottomNavBar />
         </div>
     );
