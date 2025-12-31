@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronLeft, Rocket, Smartphone, Briefcase, FileText, Users, Globe, Home } from 'lucide-react';
+import { ChevronLeft, Rocket, Smartphone, Briefcase, FileText, Users, Globe, Home, Settings } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { BottomNavBar } from '@/components/bottom-nav-bar';
 
@@ -13,6 +13,7 @@ const allFeatures = [
     { label: 'Salary Advance', href: '/dashboard/salary-advance', icon: Briefcase},
     { label: 'ILOE', href: '/dashboard/iloe', icon: FileText},
     { label: 'eZ to eZ Transfer', href: '/dashboard/p2p-transfer', icon: Users},
+    { label: 'Settings', href: '/dashboard/settings', icon: Settings },
 ];
 
 export default function AllFeaturesPage() {
