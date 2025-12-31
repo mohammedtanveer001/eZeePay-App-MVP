@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ChevronLeft, Home, Info, Briefcase } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardDescription } from '@/components/ui/card';
 import { Slider } from '@/components/ui/slider';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
@@ -43,6 +43,8 @@ export default function SalaryAdvancePage() {
         const value = Number(e.target.value);
         if (value >= 0 && value <= eligibleAmount) {
             setAdvanceAmount(value);
+        } else if (value > eligibleAmount) {
+            setAdvanceAmount(eligibleAmount);
         }
     };
     
@@ -90,7 +92,13 @@ export default function SalaryAdvancePage() {
                                 <p className="text-3xl font-bold text-primary">AED {eligibleAmount.toFixed(2)}</p>
                             </div>
                             
-                            <div className="space-y-4">
+                             <div className="space-y-4">
+                                <Slider 
+                                    value={[advanceAmount]}
+                                    onValueChange={handleSliderChange}
+                                    max={eligibleAmount}
+                                    step={1}
+                                />
                                 <div className="relative">
                                     <div className="absolute left-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
                                         <span className="font-bold text-lg">AED</span>
@@ -100,15 +108,11 @@ export default function SalaryAdvancePage() {
                                         inputMode="decimal"
                                         value={advanceAmount}
                                         onChange={handleInputChange}
+                                        placeholder="0.00"
                                         className="h-20 text-4xl font-bold text-right pr-4 no-spinner"
                                     />
                                </div>
-                                <Slider 
-                                    value={[advanceAmount]}
-                                    onValueChange={handleSliderChange}
-                                    max={eligibleAmount}
-                                    step={1}
-                                />
+                                
                                 <div className="flex justify-between text-sm text-muted-foreground">
                                     <span>Fee: <span className="font-bold text-foreground">AED {fee.toFixed(2)}</span></span>
                                     <span>AED {eligibleAmount.toFixed(2)}</span>
