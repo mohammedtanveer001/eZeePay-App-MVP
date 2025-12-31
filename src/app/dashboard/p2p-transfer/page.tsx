@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, Suspense, MouseEvent } from 'react';
@@ -144,7 +145,7 @@ function P2PTransferContent() {
                     <Card>
                         <CardHeader>
                             <CardTitle>Send to</CardTitle>
-                            <CardDescription>Enter receiver's mobile number to verify.</CardDescription>
+                            <CardDescription>Enter receiver's registered mobile number</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="space-y-2">
