@@ -1,0 +1,45 @@
+# This GitHub Actions workflow builds and distributes your Next.js app to Firebase App Distribution.
+#
+# To use this workflow, you will need to:
+# 1. Create a service account in your Firebase project with the "Firebase App Distribution Admin" role.
+# 2. Download the JSON key for this service account.
+# 3. Add the content of the JSON key as a secret named `FIREBASE_SERVICE_ACCOUNT_KEY` in your GitHub repository settings.
+# 4. Find your Firebase App ID in your Firebase project settings and add it as a secret named `FIREBASE_APP_ID`.
+
+name: Build and Distribute to Firebase App Distribution
+
+on:
+  push:
+    branches:
+      - main # Or your default branch
+
+jobs:
+  build-and-distribute:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Next.js app
+        run: npm run build
+      
+      - name: 'Export the Next.js application'
+        run: npm run export
+
+      - name: 'Upload artifact to Firebase App Distribution'
+        uses: wzieba/Firebase-Distribution-Github-Action@v1
+        with:
+          appId: ${{ secrets.FIREBASE_APP_ID }}
+          serviceCredentialsFileContent: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KEY }}
+          groups: developers
+          file: out
+          releaseNotes: 'eZeePay Prototype v1.0 - Focused on low-literacy UI'
+          testers: '[INSERT INVESTOR EMAIL HERE]'
