@@ -120,7 +120,7 @@ export default function SalaryAdvancePage() {
                 
                  <div className="p-4 mt-auto border-t bg-white">
                     <Button size="lg" className="w-full" disabled={advanceAmount <= 0} onClick={handleConfirm}>
-                        Confirm
+                        Next
                     </Button>
                     <p className="text-xs text-muted-foreground mt-2 text-center flex items-center justify-center gap-1">
                         <Info className="h-3 w-3"/>
