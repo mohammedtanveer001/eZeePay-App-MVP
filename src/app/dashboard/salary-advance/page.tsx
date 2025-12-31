@@ -9,30 +9,19 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Slider } from '@/components/ui/slider';
 import { Input } from '@/components/ui/input';
-import { useToast } from '@/hooks/use-toast';
-import { transactions as defaultTransactions, Transaction } from '@/lib/transactions';
-import {
-    AlertDialog,
-    AlertDialogAction,
-    AlertDialogCancel,
-    AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogTitle,
-    AlertDialogTrigger,
-  } from "@/components/ui/alert-dialog";
 import { Separator } from '@/components/ui/separator';
 
 const MONTHLY_SALARY = 1200;
 const ADVANCE_PERCENTAGE = 0.50; // 50%
-const SALARY_ADVANCE_FEE = 50;
+const FIXED_FEE = 20;
+const PERCENTAGE_FEE_RATE = 0.075;
+const FIXED_FEE_THRESHOLD = 200;
+
 
 export default function SalaryAdvancePage() {
     const [eligibleAmount, setEligibleAmount] = useState(0);
     const [advanceAmount, setAdvanceAmount] = useState(0);
     const router = useRouter();
-    const { toast } = useToast();
 
     useEffect(() => {
         const today = new Date();
@@ -57,38 +46,16 @@ export default function SalaryAdvancePage() {
         }
     };
     
-    const totalDeducted = advanceAmount + SALARY_ADVANCE_FEE;
+    const fee = advanceAmount <= FIXED_FEE_THRESHOLD ? FIXED_FEE : advanceAmount * PERCENTAGE_FEE_RATE;
+    const totalDeducted = advanceAmount + fee;
 
-    const handleAvailSalaryAdvance = () => {
-        const currentBalance = parseFloat(sessionStorage.getItem('accountBalance') || '0');
-        const newBalance = currentBalance + advanceAmount;
-        sessionStorage.setItem('accountBalance', String(newBalance));
-
-        const storedTransactions = sessionStorage.getItem('transactions');
-        const currentTransactions: Transaction[] = storedTransactions ? JSON.parse(storedTransactions) : defaultTransactions;
-
-        const newTransaction: Transaction = {
-            id: `SA${Date.now()}`,
-            icon: 'SalaryAdvance',
-            description: 'Salary Advance Taken',
-            subDescription: `Next salary deduction: AED ${totalDeducted.toFixed(2)}`,
-            amount: `+ AED ${advanceAmount.toFixed(2)}`,
-            time: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g, ' '),
-            status: 'Completed',
-            from: 'eZeePay Credit',
-            to: 'Main Account (**** 1234)',
-            fee: `AED ${SALARY_ADVANCE_FEE.toFixed(2)}`,
-        };
-
-        const updatedTransactions = [newTransaction, ...currentTransactions];
-        sessionStorage.setItem('transactions', JSON.stringify(updatedTransactions));
-        
-        toast({
-            title: "Salary Advance Successful",
-            description: `AED ${advanceAmount.toFixed(2)} has been credited to your account.`,
+    const handleConfirm = () => {
+        const params = new URLSearchParams({
+            advanceAmount: advanceAmount.toString(),
+            fee: fee.toFixed(2),
+            totalDeducted: totalDeducted.toFixed(2),
         });
-
-        router.push('/dashboard');
+        router.push(`/dashboard/salary-advance/confirmation?${params.toString()}`);
     }
 
 
@@ -116,7 +83,7 @@ export default function SalaryAdvancePage() {
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2">
                                 <Briefcase />
-                                Avail Salary Advance
+                                Salary Advance
                             </CardTitle>
                             <CardDescription>Get a portion of your salary instantly when you need it.</CardDescription>
                         </CardHeader>
@@ -163,8 +130,8 @@ export default function SalaryAdvancePage() {
                                 <span className="font-medium">AED {advanceAmount.toFixed(2)}</span>
                             </div>
                              <div className="flex justify-between">
-                                <span className="text-muted-foreground">Fixed Fee</span>
-                                <span className="font-medium">AED {SALARY_ADVANCE_FEE.toFixed(2)}</span>
+                                <span className="text-muted-foreground">Fee</span>
+                                <span className="font-medium">AED {fee.toFixed(2)}</span>
                             </div>
                             <Separator />
                             <div className="flex justify-between font-bold text-base">
@@ -176,26 +143,9 @@ export default function SalaryAdvancePage() {
                 </div>
                 
                  <div className="p-4 mt-auto border-t bg-white">
-                    <AlertDialog>
-                        <AlertDialogTrigger asChild>
-                            <Button size="lg" className="w-full" disabled={advanceAmount <= 0}>
-                                Get AED {advanceAmount.toFixed(2)} Now
-                            </Button>
-                        </AlertDialogTrigger>
-                        <AlertDialogContent className="max-w-xs mx-auto">
-                            <AlertDialogHeader>
-                                <AlertDialogTitle>Confirm Salary Advance</AlertDialogTitle>
-                                <AlertDialogDescription>
-                                   You will receive AED {advanceAmount.toFixed(2)} in your account. A total of AED {totalDeducted.toFixed(2)} (including a AED {SALARY_ADVANCE_FEE.toFixed(2)} fee) will be deducted from your next salary.
-                                </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter className="grid grid-cols-2 gap-2">
-                                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                <AlertDialogAction onClick={handleAvailSalaryAdvance}>Confirm & Proceed</AlertDialogAction>
-                            </AlertDialogFooter>
-                        </AlertDialogContent>
-                    </AlertDialog>
-
+                    <Button size="lg" className="w-full" disabled={advanceAmount <= 0} onClick={handleConfirm}>
+                        Confirm
+                    </Button>
                     <p className="text-xs text-muted-foreground mt-2 text-center flex items-center justify-center gap-1">
                         <Info className="h-3 w-3"/>
                         The amount will be credited to your account instantly.
@@ -205,5 +155,3 @@ export default function SalaryAdvancePage() {
         </main>
     );
 }
-
-    
