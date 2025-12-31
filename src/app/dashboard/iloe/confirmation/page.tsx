@@ -21,6 +21,8 @@ function ConfirmationContent() {
 
     const planId = searchParams.get('planId');
     const planName = searchParams.get('planName');
+    const frequencyName = searchParams.get('frequencyName');
+    const autoRenew = searchParams.get('autoRenew') === 'true';
     const price = parseFloat(searchParams.get('price') || '0');
 
     const handleConfirmAndProceed = () => {
@@ -45,7 +47,7 @@ function ConfirmationContent() {
             id: `ILOE${Date.now()}`,
             icon: 'ILOE',
             description: 'ILOE Insurance Subscription',
-            subDescription: `1-Year Plan - ${planName}`,
+            subDescription: `${planName} - ${frequencyName}`,
             amount: `- AED ${price.toFixed(2)}`,
             time: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g, ' '),
             status: 'Completed',
@@ -92,8 +94,18 @@ function ConfirmationContent() {
                         <CardContent className="space-y-3 text-sm">
                             <div className="flex justify-between">
                                 <span className="text-muted-foreground">Plan</span>
-                                <span className="font-semibold">{planName} (1-Year)</span>
+                                <span className="font-semibold">{planName}</span>
                             </div>
+                            <div className="flex justify-between">
+                                <span className="text-muted-foreground">Payment</span>
+                                <span className="font-semibold">{frequencyName}</span>
+                            </div>
+                            {autoRenew && (
+                                <div className="flex justify-between items-center">
+                                    <span className="text-muted-foreground">Auto-renewal</span>
+                                    <span className="font-semibold text-green-600">Enabled</span>
+                                </div>
+                            )}
                             <Separator />
                             <div className="flex justify-between font-bold text-base">
                                 <span>Total Subscription Fee</span>

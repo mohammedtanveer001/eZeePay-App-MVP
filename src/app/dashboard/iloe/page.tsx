@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ChevronLeft, Home, ShieldCheck } from 'lucide-react';
@@ -11,51 +11,81 @@ import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { Toaster } from '@/components/ui/toaster';
+import { Checkbox } from '@/components/ui/checkbox';
 
-const plans = [
-    {
+const MOCK_USER_SALARY = 1200; // Mock salary for demo purposes
+
+const plans = {
+    'Category A': {
         id: 'category-a',
         name: 'Category A',
         description: 'For employees with a basic salary of AED 16,000 or less.',
-        price: 63, // 60 + 3 VAT
-        period: '1 Year',
-        monthlyCost: 'AED 5.25/month (incl. VAT)',
+        frequencies: [
+            { id: 'monthly', name: 'Monthly', price: 5.25, period: 'billed monthly' },
+            { id: 'quarterly', name: 'Quarterly', price: 15.75, period: 'billed every 3 months' },
+            { id: 'semi-annually', name: 'Semi-Annually', price: 31.50, period: 'billed every 6 months' },
+            { id: 'annually', name: 'Annually', price: 63, period: 'billed yearly' },
+        ]
     },
-    {
+    'Category B': {
         id: 'category-b',
         name: 'Category B',
         description: 'For employees with a basic salary over AED 16,000.',
-        price: 126, // 120 + 6 VAT
-        period: '1 Year',
-        monthlyCost: 'AED 10.50/month (incl. VAT)',
+        frequencies: [
+            { id: 'monthly', name: 'Monthly', price: 10.50, period: 'billed monthly' },
+            { id: 'quarterly', name: 'Quarterly', price: 31.50, period: 'billed every 3 months' },
+            { id: 'semi-annually', name: 'Semi-Annually', price: 63, period: 'billed every 6 months' },
+            { id: 'annually', name: 'Annually', price: 126, period: 'billed yearly' },
+        ]
     }
-];
+};
+
+type Plan = typeof plans['Category A'];
+type Frequency = Plan['frequencies'][0];
 
 export default function IloePage() {
-    const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
+    const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
+    const [selectedFrequency, setSelectedFrequency] = useState<Frequency | null>(null);
+    const [autoRenew, setAutoRenew] = useState(true);
     const router = useRouter();
     const { toast } = useToast();
 
+    useEffect(() => {
+        const plan = MOCK_USER_SALARY <= 16000 ? plans['Category A'] : plans['Category B'];
+        setSelectedPlan(plan);
+        setSelectedFrequency(plan.frequencies[3]); // Default to Annual
+    }, []);
+
+
     const handleContinue = () => {
-        if (!selectedPlanId) {
+        if (!selectedPlan || !selectedFrequency) {
             toast({
                 variant: 'destructive',
-                title: 'No Plan Selected',
-                description: 'Please select an ILOE plan to continue.',
+                title: 'No Payment Option Selected',
+                description: 'Please select a payment frequency to continue.',
             });
             return;
         }
 
-        const selectedPlan = plans.find(p => p.id === selectedPlanId);
-        if (selectedPlan) {
-            const params = new URLSearchParams({
-                planId: selectedPlan.id,
-                planName: selectedPlan.name,
-                price: selectedPlan.price.toString(),
-            });
-            router.push(`/dashboard/iloe/confirmation?${params.toString()}`);
-        }
+        const params = new URLSearchParams({
+            planId: selectedPlan.id,
+            planName: selectedPlan.name,
+            frequencyName: selectedFrequency.name,
+            price: selectedFrequency.price.toString(),
+            autoRenew: String(autoRenew),
+        });
+        router.push(`/dashboard/iloe/confirmation?${params.toString()}`);
     };
+
+    if (!selectedPlan || !selectedFrequency) {
+        return (
+             <div className="flex justify-center bg-gray-100">
+                <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex items-center justify-center">
+                    <p>Loading your plan...</p>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <main className="flex justify-center bg-gray-100">
@@ -78,51 +108,64 @@ export default function IloePage() {
                 </header>
                 
                 <div className="flex-grow p-4 space-y-4">
-                    <Card className="shadow-none border-none">
-                        <CardHeader className="text-center">
+                    <Card className="shadow-none border-none text-center">
+                        <CardHeader>
                             <div className="mx-auto bg-blue-100 p-3 rounded-full w-fit">
                                 <ShieldCheck className="h-10 w-10 text-blue-600" />
                             </div>
                             <CardTitle>Secure Your Income</CardTitle>
                             <CardDescription>
-                                Subscribe to the Involuntary Loss of Employment (ILOE) scheme as per UAE regulations.
+                                Your plan is automatically selected based on your salary.
                             </CardDescription>
                         </CardHeader>
                     </Card>
 
-                    <RadioGroup value={selectedPlanId || ''} onValueChange={setSelectedPlanId} className="space-y-3">
-                        {plans.map((plan) => (
-                            <Label 
-                                key={plan.id}
-                                htmlFor={plan.id}
-                                className={cn(
-                                    "block border-2 p-4 rounded-lg cursor-pointer transition-all",
-                                    selectedPlanId === plan.id ? "border-primary bg-primary/5" : "border-gray-200 bg-white"
-                                )}
-                            >
-                                <div className="flex items-start justify-between">
-                                    <div className="flex-grow">
-                                        <h3 className="font-bold">{plan.name}</h3>
-                                        <p className="text-xs text-muted-foreground mt-1 pr-4">{plan.description}</p>
-                                    </div>
-                                    <RadioGroupItem value={plan.id} id={plan.id} />
-                                </div>
-                                <div className="mt-4 pt-4 border-t border-dashed">
-                                    <div className="flex items-baseline justify-between">
-                                        <div>
-                                            <p className="text-2xl font-bold text-primary">AED {plan.price}</p>
-                                            <p className="text-xs text-muted-foreground">{plan.period}</p>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="text-lg">{selectedPlan.name}</CardTitle>
+                             <CardDescription>{selectedPlan.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                             <RadioGroup value={selectedFrequency.id} onValueChange={(id) => {
+                                 const freq = selectedPlan.frequencies.find(f => f.id === id);
+                                 if(freq) setSelectedFrequency(freq);
+                             }} className="space-y-3">
+                                {selectedPlan.frequencies.map((freq) => (
+                                    <Label 
+                                        key={freq.id}
+                                        htmlFor={freq.id}
+                                        className={cn(
+                                            "block border-2 p-3 rounded-lg cursor-pointer transition-all",
+                                            selectedFrequency?.id === freq.id ? "border-primary bg-primary/5" : "border-gray-200 bg-white"
+                                        )}
+                                    >
+                                        <div className="flex items-center justify-between">
+                                            <div className="flex-grow">
+                                                <h3 className="font-bold">{freq.name}</h3>
+                                                <p className="text-xs text-muted-foreground mt-1">{freq.period}</p>
+                                            </div>
+                                            <div className="text-right">
+                                                <p className="font-bold text-primary">AED {freq.price.toFixed(2)}</p>
+                                                <RadioGroupItem value={freq.id} id={freq.id} className="ml-auto mt-1"/>
+                                            </div>
                                         </div>
-                                        <p className="text-sm font-semibold">{plan.monthlyCost}</p>
-                                    </div>
-                                </div>
-                            </Label>
-                        ))}
-                    </RadioGroup>
+                                    </Label>
+                                ))}
+                            </RadioGroup>
+                        </CardContent>
+                    </Card>
+                    
+                    <div className="flex items-center space-x-2 p-2">
+                        <Checkbox id="auto-renew" checked={autoRenew} onCheckedChange={(checked) => setAutoRenew(checked as boolean)} />
+                        <Label htmlFor="auto-renew" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                            Auto-renew my subscription
+                        </Label>
+                    </div>
+
                 </div>
 
                 <div className="p-4 mt-auto border-t bg-white">
-                    <Button onClick={handleContinue} size="lg" className="w-full" disabled={!selectedPlanId}>
+                    <Button onClick={handleContinue} size="lg" className="w-full" disabled={!selectedFrequency}>
                         Continue
                     </Button>
                 </div>
