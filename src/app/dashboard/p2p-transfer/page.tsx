@@ -32,8 +32,8 @@ const UaeFlagIcon = () => (
 );
 
 function maskName(name: string): string {
-    if (name.length <= 2) {
-        return `${name.charAt(0)}...`;
+    if (!name || name.length < 2) {
+        return '...';
     }
     return `${name.charAt(0)}...${name.charAt(name.length - 1)}`;
 }
@@ -103,7 +103,7 @@ function P2PTransferContent() {
         setTimeout(() => {
             // Mock finding a user
             const mockReceiver: P2PReceiver = {
-                name: 'John Doe', // A generic name for the prototype
+                name: 'Mohammed Tanveer',
                 mobileNumber: `+971${mobileNumber}`,
             };
             setVerifiedReceiver(mockReceiver);

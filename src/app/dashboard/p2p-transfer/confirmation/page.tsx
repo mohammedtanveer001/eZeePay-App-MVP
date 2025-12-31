@@ -24,8 +24,8 @@ const UaeFlagIcon = () => (
 );
 
 function maskName(name: string): string {
-    if (name.length <= 2) {
-        return `${name.charAt(0)}...`;
+    if (!name || name.length < 2) {
+        return '...';
     }
     return `${name.charAt(0)}...${name.charAt(name.length - 1)}`;
 }
