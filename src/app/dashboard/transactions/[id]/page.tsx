@@ -1,18 +1,22 @@
 'use client';
 
 import Link from 'next/link';
-import { use, useEffect, useState } from 'react';
-import { ChevronLeft, CheckCircle, HelpCircle, XCircle, Home } from 'lucide-react';
+import { use, useEffect, useState, useRef } from 'react';
+import { ChevronLeft, CheckCircle, HelpCircle, XCircle, Home, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { transactions as defaultTransactions, Transaction } from '@/lib/transactions';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
+import { TransactionReceipt } from '@/components/transaction-receipt';
 
 export default function TransactionDetailPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = use(params);
     const [transaction, setTransaction] = useState<Transaction | undefined>(undefined);
+    const receiptRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const storedTransactions = sessionStorage.getItem('transactions');
@@ -20,6 +24,18 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
         setTransaction(allTransactions.find((tx: Transaction) => tx.id === id));
     }, [id]);
 
+    const handleDownloadReceipt = () => {
+        if (!receiptRef.current || !transaction) return;
+
+        html2canvas(receiptRef.current, { scale: 3 }).then((canvas) => {
+            const imgData = canvas.toDataURL('image/png');
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            const pdfWidth = pdf.internal.pageSize.getWidth();
+            const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+            pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+            pdf.save(`receipt-${transaction.id}.pdf`);
+        });
+    };
 
     if (!transaction) {
         return (
@@ -55,13 +71,19 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
     const fee = transaction.fee ? parseFloat(transaction.fee.replace('AED', '').trim()) : 0;
     const totalAmount = principalAmount + fee;
 
-    const principalAmountString = transaction.amount;
+    const principalAmountString = `${transaction.amount.startsWith('+') ? '+' : '-'} AED ${principalAmount.toFixed(2)}`;
     const totalString = `${transaction.amount.startsWith('+') ? '+' : '-'} AED ${totalAmount.toFixed(2)}`;
 
     return (
         <main className="flex justify-center bg-gray-100">
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
                 <Toaster/>
+                {/* Hidden Receipt for PDF Generation */}
+                <div className="absolute -z-10 -left-[10000px] top-0">
+                     <div ref={receiptRef} className="w-[80mm]">
+                       {transaction && <TransactionReceipt transaction={transaction} />}
+                    </div>
+                </div>
                 <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
                     <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                         <Link href="/dashboard/transactions">
@@ -145,7 +167,11 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
                         </CardContent>
                     </Card>
 
-                    <div className="pt-6">
+                    <div className="pt-6 grid grid-cols-2 gap-2">
+                        <Button variant="outline" className="w-full justify-center gap-2" onClick={handleDownloadReceipt}>
+                            <Download className="h-5 w-5" />
+                            Download Receipt
+                        </Button>
                         <Button variant="outline" className="w-full justify-center gap-2" asChild>
                             <Link href="/dashboard/chat">
                                 <HelpCircle className="h-5 w-5" />
