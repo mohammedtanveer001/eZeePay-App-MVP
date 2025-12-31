@@ -115,7 +115,6 @@ export default function SalaryAdvancePage() {
                                 
                                 <div className="flex justify-between text-sm text-muted-foreground">
                                     <span>Fee: <span className="font-bold text-foreground">AED {fee.toFixed(2)}</span></span>
-                                    <span>AED {eligibleAmount.toFixed(2)}</span>
                                 </div>
                             </div>
                         </CardContent>
