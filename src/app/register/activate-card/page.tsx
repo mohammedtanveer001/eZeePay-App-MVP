@@ -49,7 +49,7 @@ export default function ActivateCardPage() {
                 <Toaster />
                 <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
                     <Button variant="ghost" size="icon" asChild className="h-10 w-10">
-                        <Link href="/register/verify-eid">
+                        <Link href="/register/otp">
                             <ChevronLeft className="h-8 w-8 text-white" />
                         </Link>
                     </Button>
@@ -61,7 +61,7 @@ export default function ActivateCardPage() {
 
                 <div className="flex-grow p-6 flex flex-col">
                     <div className="mb-8">
-                        <Progress value={90} className="w-full" />
+                        <Progress value={80} className="w-full" />
                         <p className="text-center text-sm mt-2 text-muted-foreground">Step 4 of 5</p>
                     </div>
 

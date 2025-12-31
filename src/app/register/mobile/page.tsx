@@ -38,7 +38,7 @@ export default function RegisterMobilePage() {
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
                 <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
                     <Button variant="ghost" size="icon" asChild className="h-10 w-10">
-                        <Link href="/register">
+                        <Link href="/register/verify-eid">
                             <ChevronLeft className="h-8 w-8 text-white" />
                         </Link>
                     </Button>
@@ -50,8 +50,8 @@ export default function RegisterMobilePage() {
                 
                 <div className="flex-grow p-6 flex flex-col">
                     <div className="mb-8">
-                        <Progress value={20} className="w-full" />
-                        <p className="text-center text-sm mt-2 text-muted-foreground">Step 1 of 5</p>
+                        <Progress value={50} className="w-full" />
+                        <p className="text-center text-sm mt-2 text-muted-foreground">Step 2 of 5</p>
                     </div>
 
                     <Card>

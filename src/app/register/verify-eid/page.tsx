@@ -1,12 +1,11 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ChevronLeft, ScanLine, UserCheck, AlertTriangle } from 'lucide-react';
+import { ChevronLeft, ScanLine, UserCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { Card, CardContent } from '@/components/ui/card';
 import { AnimatePresence, motion } from 'framer-motion';
 
 type VerificationStep = 'scanFront' | 'scanBack' | 'faceScan';
@@ -43,9 +42,9 @@ export default function VerifyEidPage() {
     const router = useRouter();
 
     const progressValue = {
-        scanFront: 60,
-        scanBack: 70,
-        faceScan: 80,
+        scanFront: 20,
+        scanBack: 30,
+        faceScan: 40,
     };
 
     const handleScan = () => {
@@ -56,7 +55,9 @@ export default function VerifyEidPage() {
             } else if (step === 'scanBack') {
                 setStep('faceScan');
             } else if (step === 'faceScan') {
-                router.push('/register/activate-card');
+                // Simulate checking if EID exists. In a real app, this would be an API call.
+                // For demo, we assume the EID is new and proceed to mobile registration.
+                router.push('/register/mobile');
             }
             setIsScanning(false);
         }, 2000); // Simulate scanning time
@@ -67,6 +68,13 @@ export default function VerifyEidPage() {
         if (step === 'scanBack') return "Scan Emirates ID (Back)";
         if (step === 'faceScan') return "Face Liveness Check";
         return "Identity Verification";
+    }
+
+    const getStepNumber = () => {
+        if (step === 'scanFront') return 1;
+        if (step === 'scanBack') return 1;
+        if (step === 'faceScan') return 1;
+        return 1;
     }
 
     const renderStepContent = () => {
@@ -104,7 +112,7 @@ export default function VerifyEidPage() {
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
                 <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
                     <Button variant="ghost" size="icon" asChild className="h-10 w-10">
-                        <Link href="/register/otp">
+                        <Link href="/register">
                             <ChevronLeft className="h-8 w-8 text-white" />
                         </Link>
                     </Button>
@@ -117,7 +125,7 @@ export default function VerifyEidPage() {
                 <div className="flex-grow p-6 flex flex-col">
                     <div className="mb-8">
                         <Progress value={progressValue[step]} className="w-full" />
-                        <p className="text-center text-sm mt-2 text-muted-foreground">Step {step === 'scanFront' ? 3 : step === 'scanBack' ? 4 : 5} of 5</p>
+                        <p className="text-center text-sm mt-2 text-muted-foreground">Step {getStepNumber()} of 5</p>
                     </div>
 
                     <div className="relative flex-grow flex flex-col items-center justify-center">

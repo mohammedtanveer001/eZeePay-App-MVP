@@ -46,7 +46,7 @@ function OtpContent() {
                 title: 'Mobile Number Verified',
                 description: 'Your mobile number has been successfully verified.',
             });
-            router.push('/register/verify-eid');
+            router.push('/register/activate-card');
         } else {
             toast({
                 variant: 'destructive',
@@ -74,8 +74,8 @@ function OtpContent() {
 
                  <div className="flex-grow p-6 flex flex-col">
                     <div className="mb-8">
-                        <Progress value={40} className="w-full" />
-                        <p className="text-center text-sm mt-2 text-muted-foreground">Step 2 of 5</p>
+                        <Progress value={60} className="w-full" />
+                        <p className="text-center text-sm mt-2 text-muted-foreground">Step 3 of 5</p>
                     </div>
                     <Card>
                         <CardHeader className="text-center">

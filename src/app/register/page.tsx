@@ -7,8 +7,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Fingerprint, Smartphone, CreditCard, KeyRound } from 'lucide-react';
 
 const steps = [
-    { icon: Smartphone, text: 'Register your mobile number' },
     { icon: Fingerprint, text: 'Verify your Emirates ID' },
+    { icon: Smartphone, text: 'Register your mobile number' },
     { icon: CreditCard, text: 'Activate your card' },
     { icon: KeyRound, text: 'Set up app password' },
     { icon: KeyRound, text: 'Set up your PIN' },
@@ -50,7 +50,7 @@ export default function RegisterPage() {
         </div>
 
         <div className="p-6 mt-auto border-t">
-            <Button size="lg" className="w-full" onClick={() => router.push('/register/mobile')}>
+            <Button size="lg" className="w-full" onClick={() => router.push('/register/verify-eid')}>
                 Let's Start
             </Button>
             <p className="text-xs text-center text-muted-foreground mt-3">
