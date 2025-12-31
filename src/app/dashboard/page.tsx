@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -28,9 +27,9 @@ import { Toaster } from '@/components/ui/toaster';
 
 const actionItems = [
     { icon: Rocket, label: 'International transfer', href: '/dashboard/international-transfer' },
-    { icon: Smartphone, label: 'Mobile Top up', href: '/dashboard/mobile-topup' },
+    { icon: Users, label: 'eZ to eZ', href: '/dashboard/p2p-transfer' },
     { icon: Briefcase, label: 'Salary Advance', href: '/dashboard/salary-advance' },
-    { icon: FileText, label: 'ILOE Insurance', href: '#' },
+    { icon: Smartphone, label: 'Mobile Top up', href: '/dashboard/mobile-topup' },
 ];
 
 const TransactionIcon = ({ icon }: { icon: string }) => {
