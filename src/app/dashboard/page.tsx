@@ -28,7 +28,7 @@ import { cn } from '@/lib/utils';
 const actionItems = [
     { icon: Rocket, label: 'International transfer', href: '/dashboard/international-transfer' },
     { icon: Smartphone, label: 'Mobile Top up', href: '#' },
-    { icon: Briefcase, label: 'Salary Advance', href: '#' },
+    { icon: Briefcase, label: 'Salary Advance', href: '/dashboard/salary-advance' },
     { icon: FileText, label: 'ILOE Insurance', href: '#' },
 ];
 
@@ -486,3 +486,5 @@ export default function DashboardPage() {
     </main>
   );
 }
+
+    
