@@ -87,20 +87,22 @@ function ConfirmationContent() {
                             </div>
                             <Separator />
                             <div className="flex justify-between font-bold text-base">
-                                <span>Amount to be deducted from next salary</span>
+                                <span>Total</span>
                                 <span className="font-semibold">AED {totalDeducted.toFixed(2)}</span>
                             </div>
                         </CardContent>
                     </Card>
-                    <p className="text-xs text-muted-foreground mt-2 text-center flex items-start justify-center gap-1.5 p-2 bg-gray-50 rounded-lg">
-                        <Info className="h-3 w-3 mt-0.5 flex-shrink-0"/>
-                        <span>By confirming, you agree that the total amount will be automatically deducted from your next salary payment.</span>
-                    </p>
+                    <Card className="bg-blue-50 border-blue-200">
+                        <CardContent className="p-3 text-center text-xs text-blue-800 flex items-start gap-2">
+                           <Info className="h-4 w-4 mt-0.5 flex-shrink-0"/>
+                            <span>By confirming, you agree that <span className="font-bold">AED {totalDeducted.toFixed(2)}</span> will be automatically deducted from your next salary payment.</span>
+                        </CardContent>
+                    </Card>
                 </div>
                 
                  <div className="p-4 mt-auto border-t bg-white">
                     <Button size="lg" className="w-full" onClick={handleConfirmAndProceed}>
-                        Confirm & Proceed
+                        Confirm
                     </Button>
                 </div>
             </div>
@@ -115,4 +117,5 @@ export default function SalaryAdvanceConfirmationPage() {
         </Suspense>
     );
 }
+
 
