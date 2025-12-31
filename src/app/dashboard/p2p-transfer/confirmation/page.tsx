@@ -4,7 +4,7 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ChevronLeft, Home, Send, User } from 'lucide-react';
+import { ChevronLeft, Home, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -24,10 +24,16 @@ const UaeFlagIcon = () => (
 );
 
 function maskName(name: string): string {
-    if (!name || name.length < 2) {
-        return '...';
+    if (!name) return '...';
+    const parts = name.split(' ');
+    if (parts.length > 1) {
+        const firstName = parts[0];
+        const lastName = parts[parts.length - 1];
+        const maskedFirst = firstName.charAt(0) + '*'.repeat(firstName.length - 1);
+        const maskedLast = lastName.charAt(0) + '*'.repeat(lastName.length - 1);
+        return `${maskedFirst} ${maskedLast}`;
     }
-    return `${name.charAt(0)}...${name.charAt(name.length - 1)}`;
+    return name.charAt(0) + '*'.repeat(name.length - 1);
 }
 
 
@@ -83,12 +89,18 @@ function ConfirmationContent() {
         router.push(`/dashboard/p2p-transfer/status?${statusParams.toString()}`);
     }
 
+    const backParams = new URLSearchParams({
+        receiverName: receiverName || '',
+        receiverMobile: receiverMobile || '',
+        amount: String(amount),
+    })
+
     return (
         <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
             <Toaster />
             <header className="flex items-center p-4 bg-[#0e1a64] text-white">
                 <Button variant="ghost" size="icon" asChild className="h-10 w-10">
-                    <Link href="/dashboard/p2p-transfer">
+                    <Link href={`/dashboard/p2p-transfer/amount?${backParams.toString()}`}>
                         <ChevronLeft className="h-8 w-8 text-white" />
                     </Link>
                 </Button>
