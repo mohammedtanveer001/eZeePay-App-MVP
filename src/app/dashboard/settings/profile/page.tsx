@@ -2,11 +2,28 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ChevronLeft, Home, Smartphone, Fingerprint, Calendar, Camera } from 'lucide-react';
+import { ChevronLeft, Home, Smartphone, Fingerprint, ChevronRight, UserCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { Separator } from '@/components/ui/separator';
+
+const profileMenuItems = [
+    {
+        label: "Update Mobile Number",
+        href: "/dashboard/settings/profile/verify?flow=mobile",
+        icon: Smartphone
+    },
+    {
+        label: "Update Emirates ID",
+        href: "/dashboard/settings/profile/verify?flow=eid",
+        icon: Fingerprint
+    },
+    {
+        label: "Update Profile Picture",
+        href: "#", // Placeholder
+        icon: UserCircle
+    }
+];
 
 export default function ProfileSettingsPage() {
     const router = useRouter();
@@ -30,56 +47,22 @@ export default function ProfileSettingsPage() {
                     </Button>
                 </header>
                 
-                <div className="flex-grow p-4 space-y-4">
+                <div className="flex-grow p-4">
                     <Card>
-                        <CardHeader>
-                            <CardTitle>Update Mobile Number</CardTitle>
-                        </CardHeader>
-                        <CardContent className="space-y-4">
-                            <div className="space-y-2">
-                                <Label htmlFor="current-mobile">Current Mobile Number</Label>
-                                <div className="flex items-center gap-2">
-                                    <div className="p-3 bg-gray-100 rounded-md">
-                                        <Smartphone className="h-5 w-5 text-muted-foreground" />
-                                    </div>
-                                    <Input id="current-mobile" value="+971 50 123 4567" readOnly className="bg-gray-100" />
-                                </div>
-                            </div>
-                            <Button className="w-full" onClick={() => router.push('/dashboard/settings/profile/verify?flow=mobile')}>
-                                <Camera className="mr-2 h-4 w-4" />
-                                Verify Identity to Update
-                            </Button>
-                        </CardContent>
-                    </Card>
-
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Update Emirates ID</CardTitle>
-                            <CardDescription>Keep your information up to date.</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-4">
-                            <div className="space-y-2">
-                                <Label htmlFor="eid-number">Emirates ID Number</Label>
-                                <div className="flex items-center gap-2">
-                                    <div className="p-3 bg-gray-100 rounded-md">
-                                        <Fingerprint className="h-5 w-5 text-muted-foreground" />
-                                    </div>
-                                    <Input id="eid-number" value="784-1990-1234567-8" readOnly className="bg-gray-100"/>
-                                </div>
-                            </div>
-                             <div className="space-y-2">
-                                <Label htmlFor="eid-expiry">New Expiry Date</Label>
-                                <div className="flex items-center gap-2">
-                                    <div className="p-3 bg-gray-100 rounded-md">
-                                        <Calendar className="h-5 w-5 text-muted-foreground" />
-                                    </div>
-                                    <Input id="eid-expiry" type="date" />
-                                </div>
-                            </div>
-                             <Button className="w-full" onClick={() => router.push('/dashboard/settings/profile/verify?flow=eid')}>
-                                <Camera className="mr-2 h-4 w-4" />
-                                Open Camera to Scan New ID
-                            </Button>
+                        <CardContent className="p-0">
+                           <ul className="divide-y">
+                                {profileMenuItems.map((item) => (
+                                    <li key={item.label}>
+                                        <Link href={item.href} className="flex items-center justify-between p-4 hover:bg-gray-50 cursor-pointer">
+                                            <div className="flex items-center gap-4">
+                                                <item.icon className="h-6 w-6 text-primary" />
+                                                <span className="font-semibold text-gray-800">{item.label}</span>
+                                            </div>
+                                            <ChevronRight className="h-5 w-5 text-gray-400" />
+                                        </Link>
+                                    </li>
+                                ))}
+                           </ul>
                         </CardContent>
                     </Card>
                 </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ChevronLeft, Home, User, FileText, FileBadge, Shield, Power, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -15,15 +16,13 @@ const settingsItems = [
 ];
 
 export default function SettingsPage() {
+    const router = useRouter();
+
     return (
         <main className="flex justify-center bg-gray-100">
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
                 <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
-                    <Button variant="ghost" size="icon" asChild className="h-10 w-10">
-                        <Link href="/dashboard/all-features">
-                            <ChevronLeft className="h-8 w-8 text-white" />
-                        </Link>
-                    </Button>
+                    <div className="w-10"></div>
                     <h1 className="text-xl font-bold">
                         Settings
                     </h1>
@@ -54,7 +53,7 @@ export default function SettingsPage() {
                         </CardContent>
                     </Card>
                     <div className="pt-4">
-                        <Button variant="destructive" className="w-full justify-start p-4 h-auto text-base">
+                        <Button variant="destructive" className="w-full justify-start p-4 h-auto text-base" onClick={() => router.push('/login/password')}>
                             <Power className="mr-4 h-6 w-6" />
                             Log Out
                         </Button>
