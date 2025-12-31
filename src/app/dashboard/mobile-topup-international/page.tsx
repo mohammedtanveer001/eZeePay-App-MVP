@@ -28,30 +28,47 @@ type Operator = 'Airtel' | 'Jio' | 'Vi (Vodafone Idea)' | 'BSNL';
 
 const plans = {
     Airtel: {
-        "Popular": [
+        "Credits": [
+            { id: 10, name: 'Talktime AED 5', price: 5, validity: 'N/A' },
+            { id: 11, name: 'Talktime AED 10', price: 10, validity: 'N/A' },
+        ],
+        "Data": [ 
+            { id: 3, name: '15GB Data', price: 13, validity: 'Existing' } 
+        ],
+        "Combo": [
             { id: 1, name: '2GB/day', price: 12, validity: '28 Days' },
             { id: 2, name: '3GB/day', price: 15, validity: '56 Days' },
-        ],
-        "Data": [ { id: 3, name: '15GB Data', price: 13, validity: 'Existing' } ]
+        ]
     },
     Jio: {
-        "Popular": [
+        "Credits": [
+            { id: 12, name: 'Talktime AED 8', price: 8, validity: 'N/A' },
+        ],
+        "Data": [ 
+            { id: 6, name: '30GB Data', price: 13, validity: '30 Days' } 
+        ],
+        "Combo": [
             { id: 4, name: '1.5GB/day', price: 10, validity: '28 Days' },
             { id: 5, name: '2GB/day + Disney+ Hotstar', price: 20, validity: '84 Days' },
-        ],
-         "Data": [ { id: 6, name: '30GB Data', price: 13, validity: '30 Days' } ]
+        ]
     },
     'Vi (Vodafone Idea)': {
-         "Popular": [
-            { id: 7, name: 'Unlimited Calls + 1.5GB/day', price: 12, validity: '28 Days' },
+         "Credits": [
+             { id: 13, name: 'Full Talktime AED 9', price: 9, validity: 'N/A' },
+         ],
+         "Data": [ 
+             { id: 8, name: '50GB Data', price: 21, validity: '56 Days' } 
         ],
-         "Data": [ { id: 8, name: '50GB Data', price: 21, validity: '56 Days' } ]
+        "Combo": [
+            { id: 7, name: 'Unlimited Calls + 1.5GB/day', price: 12, validity: '28 Days' },
+        ]
     },
     BSNL: {
-        "Popular": [
+        "Credits": [],
+        "Data": [],
+        "Combo": [
             { id: 9, name: '1GB/day', price: 7, validity: '45 Days' },
-        ],
-        "Data": []
+        ]
     }
 };
 
@@ -175,47 +192,75 @@ export default function InternationalTopupPage() {
                     {step === 2 && (
                         <div className="space-y-4">
                              <div className="p-3 rounded-lg bg-gray-100">
-                                <p className="text-sm text-muted-foreground">Topping up for:</p>
+                                <p className="text-sm text-muted-foreground">Mobile recharge for:</p>
                                 <p className="font-bold text-lg text-gray-800">+91 {mobileNumber}</p>
                                 <p className="text-sm font-semibold text-primary">{operator}</p>
                             </div>
-                            <Tabs defaultValue="Popular" className="w-full">
-                                <TabsList className="grid w-full grid-cols-2 bg-gray-200">
-                                    <TabsTrigger value="Popular">Popular</TabsTrigger>
+                            <Tabs defaultValue="Combo" className="w-full">
+                                <TabsList className="grid w-full grid-cols-3 bg-gray-200">
+                                    <TabsTrigger value="Credits">Credits</TabsTrigger>
                                     <TabsTrigger value="Data">Data</TabsTrigger>
+                                    <TabsTrigger value="Combo">Combo packs</TabsTrigger>
                                 </TabsList>
-                                <TabsContent value="Popular">
+                                <TabsContent value="Credits">
                                     <div className="space-y-2 pt-2">
-                                        {plans[operator].Popular.map(plan => (
-                                            <Card key={plan.id} className="cursor-pointer hover:bg-gray-50" onClick={() => handlePlanSelect(plan)}>
-                                                <CardContent className="p-4 flex justify-between items-center">
-                                                    <div>
-                                                        <p className="font-bold">{plan.name}</p>
-                                                        <p className="text-sm text-muted-foreground">Validity: {plan.validity}</p>
-                                                    </div>
-                                                    <Button variant="outline">AED {plan.price.toFixed(2)}</Button>
-                                                </CardContent>
-                                            </Card>
-                                        ))}
+                                        {(plans[operator].Credits.length > 0) ? (
+                                            plans[operator].Credits.map(plan => (
+                                                <Card key={plan.id} className="cursor-pointer hover:bg-gray-50" onClick={() => handlePlanSelect(plan)}>
+                                                    <CardContent className="p-4 flex justify-between items-center">
+                                                        <div>
+                                                            <p className="font-bold">{plan.name}</p>
+                                                            <p className="text-sm text-muted-foreground">Validity: {plan.validity}</p>
+                                                        </div>
+                                                        <Button variant="outline">AED {plan.price.toFixed(2)}</Button>
+                                                    </CardContent>
+                                                </Card>
+                                            ))
+                                        ) : (
+                                            <p className="text-center text-muted-foreground pt-4">No credit plans available.</p>
+                                        )}
                                     </div>
                                 </TabsContent>
                                 <TabsContent value="Data">
-                                     <div className="space-y-2 pt-2">
-                                        {plans[operator].Data.map(plan => (
-                                            <Card key={plan.id} className="cursor-pointer hover:bg-gray-50" onClick={() => handlePlanSelect(plan)}>
-                                                <CardContent className="p-4 flex justify-between items-center">
-                                                    <div>
-                                                        <p className="font-bold">{plan.name}</p>
-                                                        <p className="text-sm text-muted-foreground">Validity: {plan.validity}</p>
-                                                    </div>
-                                                    <Button variant="outline">AED {plan.price.toFixed(2)}</Button>
-                                                </CardContent>
-                                            </Card>
-                                        ))}
+                                    <div className="space-y-2 pt-2">
+                                         {(plans[operator].Data.length > 0) ? (
+                                            plans[operator].Data.map(plan => (
+                                                <Card key={plan.id} className="cursor-pointer hover:bg-gray-50" onClick={() => handlePlanSelect(plan)}>
+                                                    <CardContent className="p-4 flex justify-between items-center">
+                                                        <div>
+                                                            <p className="font-bold">{plan.name}</p>
+                                                            <p className="text-sm text-muted-foreground">Validity: {plan.validity}</p>
+                                                        </div>
+                                                        <Button variant="outline">AED {plan.price.toFixed(2)}</Button>
+                                                    </CardContent>
+                                                </Card>
+                                            ))
+                                        ) : (
+                                            <p className="text-center text-muted-foreground pt-4">No data plans available.</p>
+                                        )}
+                                    </div>
+                                </TabsContent>
+                                 <TabsContent value="Combo">
+                                    <div className="space-y-2 pt-2">
+                                        {(plans[operator].Combo.length > 0) ? (
+                                            plans[operator].Combo.map(plan => (
+                                                <Card key={plan.id} className="cursor-pointer hover:bg-gray-50" onClick={() => handlePlanSelect(plan)}>
+                                                    <CardContent className="p-4 flex justify-between items-center">
+                                                        <div>
+                                                            <p className="font-bold">{plan.name}</p>
+                                                            <p className="text-sm text-muted-foreground">Validity: {plan.validity}</p>
+                                                        </div>
+                                                        <Button variant="outline">AED {plan.price.toFixed(2)}</Button>
+                                                    </CardContent>
+                                                </Card>
+                                            ))
+                                        ) : (
+                                            <p className="text-center text-muted-foreground pt-4">No combo packs available.</p>
+                                        )}
                                     </div>
                                 </TabsContent>
                             </Tabs>
-                            <Button variant="link" onClick={() => setStep(1)} className="w-full">Change Number or Operator</Button>
+                            <Button variant="link" onClick={() => setStep(1)} className="w-full">Change Mobile Number or Operator</Button>
                         </div>
                     )}
                 </div>
