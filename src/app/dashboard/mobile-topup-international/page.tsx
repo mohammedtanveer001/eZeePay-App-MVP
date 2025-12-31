@@ -63,21 +63,26 @@ type Plan = {
 
 export default function InternationalTopupPage() {
     const [mobileNumber, setMobileNumber] = useState('');
+    const [mobileNumberError, setMobileNumberError] = useState('');
     const [step, setStep] = useState(1);
     const [operator, setOperator] = useState<Operator>('Airtel');
     const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
     const router = useRouter();
     const { toast } = useToast();
 
+    const handleNumberChange = (value: string) => {
+        setMobileNumber(value.replace(/[^0-9]/g, ''));
+        if (mobileNumberError) {
+            setMobileNumberError('');
+        }
+    };
+
     const handleContinue = () => {
         if (mobileNumber.length !== 10) {
-            toast({
-                variant: 'destructive',
-                title: 'Invalid Number',
-                description: 'Please enter a valid 10-digit Indian mobile number.',
-            });
+            setMobileNumberError('Please enter a valid 10-digit Indian mobile number.');
             return;
         }
+        setMobileNumberError('');
         setStep(2);
     };
     
@@ -123,20 +128,23 @@ export default function InternationalTopupPage() {
                             </CardHeader>
                             <CardContent>
                                 <div className="space-y-4">
-                                    <div className="flex items-center gap-2">
-                                        <div className="flex items-center gap-2 border rounded-md px-3 h-12 bg-gray-100">
-                                            <IndiaFlagIcon />
-                                            <span className="font-bold">+91</span>
+                                    <div className="space-y-1">
+                                        <div className="flex items-center gap-2">
+                                            <div className="flex items-center gap-2 border rounded-md px-3 h-12 bg-gray-100">
+                                                <IndiaFlagIcon />
+                                                <span className="font-bold">+91</span>
+                                            </div>
+                                            <Input 
+                                                id="mobile" 
+                                                type="tel" 
+                                                placeholder="Enter 10-digit number"
+                                                className="h-12 text-lg"
+                                                value={mobileNumber}
+                                                onChange={e => handleNumberChange(e.target.value)}
+                                                maxLength={10}
+                                            />
                                         </div>
-                                        <Input 
-                                            id="mobile" 
-                                            type="tel" 
-                                            placeholder="Enter 10-digit number"
-                                            className="h-12 text-lg"
-                                            value={mobileNumber}
-                                            onChange={(e) => setMobileNumber(e.target.value.replace(/[^0-9]/g, ''))}
-                                            maxLength={10}
-                                        />
+                                        {mobileNumberError && <p className="text-red-500 text-xs px-1 pt-1">{mobileNumberError}</p>}
                                     </div>
                                     <div className="pt-2">
                                         <p className="text-sm font-medium mb-2">Select Provider</p>
