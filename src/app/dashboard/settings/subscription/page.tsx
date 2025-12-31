@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -36,8 +37,6 @@ const plans = [
             { name: "Online transaction", value: "No fees (Unlimited)" },
         ],
         footer: "Card Replacement - 1 Free/year",
-        primaryColor: 'bg-yellow-400',
-        borderColor: 'border-yellow-500'
     },
     {
         name: "Plan 2",
@@ -54,8 +53,6 @@ const plans = [
             { name: "Online transaction", value: "No fees (Unlimited)" },
         ],
         footer: "Card Replacement - 2 Free/year",
-        primaryColor: 'bg-gray-300',
-        borderColor: 'border-gray-400'
     },
     {
         name: "Plan 3",
@@ -72,13 +69,12 @@ const plans = [
             { name: "Online transaction", value: "No fees (Unlimited)" },
         ],
         footer: "Card Replacement - 3 Free/year",
-        primaryColor: 'bg-gray-300',
-        borderColor: 'border-gray-400'
     }
 ];
 
 export default function SubscriptionPage() {
     const [currentPlanIndex, setCurrentPlanIndex] = useState(0);
+    const [selectedPlanIndex, setSelectedPlanIndex] = useState<number | null>(null);
     const { toast } = useToast();
 
     const handlePlanChange = (newIndex: number) => {
@@ -90,6 +86,7 @@ export default function SubscriptionPage() {
             description: `You will be charged the new fee of AED ${newPlan.price.toFixed(2)} from your next salary date.`,
         });
         setCurrentPlanIndex(newIndex);
+        setSelectedPlanIndex(null);
     };
 
     return (
@@ -114,9 +111,24 @@ export default function SubscriptionPage() {
                     <div className="flex gap-4 pb-4">
                         {plans.map((plan, index) => {
                             const isCurrent = index === currentPlanIndex;
+                            const isSelected = index === selectedPlanIndex;
                             const actionText = index > currentPlanIndex ? 'Upgrade' : 'Downgrade';
+                            
                             return (
-                                <Card key={plan.name} className={cn("min-w-[280px] flex flex-col border-2", isCurrent ? 'border-yellow-400' : 'border-gray-200')}>
+                                <Card 
+                                    key={plan.name} 
+                                    onClick={() => !isCurrent && setSelectedPlanIndex(index)}
+                                    className={cn(
+                                        "min-w-[280px] flex flex-col border-2 relative cursor-pointer transition-all", 
+                                        isCurrent ? 'border-yellow-400' : 'border-gray-200',
+                                        isSelected ? 'border-blue-500 bg-blue-50' : 'bg-white'
+                                    )}
+                                >
+                                    {isSelected && (
+                                        <div className="absolute top-2 right-2 bg-blue-500 rounded-full p-1 z-10">
+                                            <Check className="h-4 w-4 text-white" />
+                                        </div>
+                                    )}
                                     <CardHeader className={cn("p-4 text-center", isCurrent ? "bg-yellow-400" : "bg-gray-200")}>
                                         <CardTitle className={cn("flex items-center justify-center gap-2", isCurrent ? "text-black" : "text-gray-700")}>
                                             {plan.name} {isCurrent && <Check className="h-6 w-6 text-green-600" />}
@@ -145,9 +157,10 @@ export default function SubscriptionPage() {
                                         <AlertDialog>
                                             <AlertDialogTrigger asChild>
                                                 <Button
-                                                    disabled={isCurrent}
+                                                    disabled={isCurrent || !isSelected}
                                                     className="w-full mt-4"
                                                     variant={isCurrent ? 'secondary' : 'default'}
+                                                    onClick={(e) => e.stopPropagation()}
                                                 >
                                                     {isCurrent ? 'Current Plan' : actionText}
                                                 </Button>
