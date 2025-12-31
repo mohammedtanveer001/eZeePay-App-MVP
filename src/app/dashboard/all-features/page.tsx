@@ -13,7 +13,7 @@ const allFeatures = [
     { label: 'Local Mobile Top-Up (UAE)', href: '/dashboard/mobile-topup', icon: Smartphone},
     { label: 'Salary Advance', href: '/dashboard/salary-advance', icon: Briefcase},
     { label: 'ILOE', href: '#', icon: FileText},
-    { label: 'eZ to eZ Transfer', href: '#', icon: Users},
+    { label: 'eZ to eZ Transfer', href: '/dashboard/p2p-transfer', icon: Users},
 ];
 
 export default function AllFeaturesPage() {
