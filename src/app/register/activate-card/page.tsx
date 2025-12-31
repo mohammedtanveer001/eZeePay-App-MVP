@@ -61,7 +61,7 @@ export default function ActivateCardPage() {
 
                 <div className="flex-grow p-6 flex flex-col">
                     <div className="mb-8">
-                        <Progress value={80} className="w-full" />
+                        <Progress value={90} className="w-full" />
                         <p className="text-center text-sm mt-2 text-muted-foreground">Step 4 of 5</p>
                     </div>
 

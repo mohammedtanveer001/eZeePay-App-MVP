@@ -28,9 +28,8 @@ export default function RegisterMobilePage() {
             setError('Please enter a valid 9-digit mobile number.');
         } else {
             setError('');
-            // In a real app, you'd send an OTP here.
-            // For the prototype, we'll just proceed.
-            router.push('/register/verify-eid');
+            const params = new URLSearchParams({ mobileNumber: `+971${mobileNumber}` });
+            router.push(`/register/otp?${params.toString()}`);
         }
     };
 
@@ -58,7 +57,7 @@ export default function RegisterMobilePage() {
                     <Card>
                         <CardHeader>
                             <CardTitle>Enter your mobile number</CardTitle>
-                            <CardDescription>We'll use this to create and secure your account.</CardDescription>
+                            <CardDescription>We'll send a verification code to this number.</CardDescription>
                         </CardHeader>
                         <CardContent>
                             <div className="space-y-2">

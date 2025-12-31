@@ -128,7 +128,7 @@ export default function SetPinPage() {
 
                 <div className="flex-grow p-6 flex flex-col">
                     <div className="mb-8">
-                        <Progress value={90} className="w-full" />
+                        <Progress value={100} className="w-full" />
                          <p className="text-center text-sm mt-2 text-muted-foreground">Step 5 of 5</p>
                     </div>
                     {renderContent()}
