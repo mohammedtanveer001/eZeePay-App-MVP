@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { transactions as defaultTransactions, Transaction } from '@/lib/transactions';
+import { Toaster } from '@/components/ui/toaster';
 
 const IndiaFlagIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="28" height="21" viewBox="0 0 9 6" className="rounded-sm">
@@ -97,6 +98,7 @@ function ConfirmationContent() {
 
     return (
         <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
+            <Toaster/>
             <header className="flex items-center p-4 bg-[#0e1a64] text-white">
                 <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                     <Link href="/dashboard/international-transfer">

@@ -9,6 +9,7 @@ import { Separator } from '@/components/ui/separator';
 import { transactions as defaultTransactions, Transaction } from '@/lib/transactions';
 import { cn } from '@/lib/utils';
 import { useSearchParams } from 'next/navigation';
+import { Toaster } from '@/components/ui/toaster';
 
 export default function TransactionDetailPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = use(params);
@@ -25,6 +26,7 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
         return (
             <main className="flex justify-center bg-gray-100">
                 <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
+                    <Toaster />
                     <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
                         <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                             <Link href="/dashboard/transactions">
@@ -69,6 +71,7 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
     return (
         <main className="flex justify-center bg-gray-100">
             <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
+                <Toaster/>
                 <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
                     <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                         <Link href="/dashboard/transactions">
@@ -92,7 +95,7 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
                                 "text-3xl font-bold",
                                 transaction.amount.startsWith('+') ? 'text-green-500' : 'text-gray-800'
                                 )}>
-                                {total()}
+                                {principalAmount()}
                             </p>
                             <p className="text-sm font-semibold text-gray-800 mt-2">{transaction.description}</p>
                             <div className={cn(
