@@ -13,6 +13,8 @@ export type Transaction = {
 };
 
 export const transactions: Transaction[] = [
+    { id: '21', icon: 'SalaryReceived', description: 'Salary Received', subDescription: null, amount: '+ AED 2500.00', time: '21 Jul 2024', status: 'Completed', from: 'Your Employer', to: 'Main Account (**** 1234)', fee: 'AED 0.00' },
+    { id: '22', icon: 'SubscriptionFee', description: 'Subscription Fee', subDescription: 'Plan 1', amount: '- AED 5.25', time: '21 Jul 2024', status: 'Completed', from: 'Main Account (**** 1234)', to: 'eZeePay', fee: 'AED 0.00' },
     { id: '1', icon: 'SalaryReceived', description: 'Salary Received', subDescription: null, amount: '+ AED 1200.00', time: '01 Jul 2024', status: 'Completed', from: 'Employer', to: 'Main Account (**** 1234)', fee: 'AED 0.00' },
     { id: '2', icon: 'MTU', description: 'Etisalat Mobile Top-up', subDescription: null, amount: '- AED 101.00', time: '02 Jul 2024', status: 'Completed', from: 'Main Account (**** 1234)', to: '+971 50 123 4567', fee: 'AED 1.00' },
     { id: '3', icon: 'P2PSend', description: 'Sent to Ahmed', subDescription: 'eZ to eZ', amount: '- AED 150.00', time: '03 Jul 2024', status: 'Completed', from: 'Main Account (**** 1234)', to: 'Ahmed (**** 5678)', fee: 'AED 1.05' },
