@@ -50,7 +50,7 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
     
     const isCompleted = transaction.status === 'Completed';
 
-    const netAmount = () => {
+    const principalAmount = () => {
         return transaction.amount;
     }
     
@@ -133,7 +133,7 @@ export default function TransactionDetailPage({ params }: { params: Promise<{ id
                         <CardContent className="p-4 space-y-3 text-sm">
                              <div className="flex justify-between">
                                 <p className="text-muted-foreground">Amount</p>
-                                <p className="font-semibold text-gray-900">{netAmount()}</p>
+                                <p className="font-semibold text-gray-900">{principalAmount()}</p>
                             </div>
                             <Separator />
                             <div className="flex justify-between">
