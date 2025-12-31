@@ -239,7 +239,7 @@ function InternationalTransferContent() {
     }
 
     const filteredBeneficiaries = beneficiaries.filter(b => b.type === deliveryMethod);
-    const mostRecentBeneficiary = filteredBeneficiaries[0];
+    const recentBeneficiaries = filteredBeneficiaries.slice(0, 1);
 
     return (
         <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
@@ -260,7 +260,7 @@ function InternationalTransferContent() {
                 </Button>
             </header>
             
-            <div className="flex flex-col flex-grow p-4 space-y-2">
+            <div className="flex flex-col flex-grow p-4 space-y-4">
                  {/* Delivery Method Tabs */}
                  <Tabs value={deliveryMethod} onValueChange={(value) => {
                     setDeliveryMethod(value as DeliveryMethod);
@@ -330,7 +330,7 @@ function InternationalTransferContent() {
                     />
                 </div>
                 
-                <div className="space-y-2 pt-2">
+                <div className="space-y-2 pt-4">
                     <div className="flex justify-between items-center">
                         <h2 className="text-md font-bold text-gray-800">Choose Receiver</h2>
                         <Link href="/dashboard/receivers" className="text-sm font-semibold text-[#00bf63]">
@@ -338,29 +338,27 @@ function InternationalTransferContent() {
                         </Link>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2">
-                        {mostRecentBeneficiary && (
+                    <div className="space-y-2">
+                        {recentBeneficiaries.map(beneficiary => (
                              <div 
-                                onClick={() => setSelectedBeneficiary(mostRecentBeneficiary)}
-                                className={`relative border-2 rounded-xl p-3 flex flex-col justify-between cursor-pointer ${selectedBeneficiary?.details === mostRecentBeneficiary.details ? 'border-[#00bf63]' : 'border-gray-200'}`}
+                                key={beneficiary.details}
+                                onClick={() => setSelectedBeneficiary(beneficiary)}
+                                className={`relative border-2 rounded-xl p-3 flex flex-col justify-between cursor-pointer ${selectedBeneficiary?.details === beneficiary.details ? 'border-[#00bf63]' : 'border-gray-200'}`}
                             >
                                 <div>
-                                    <p className="font-bold text-sm pr-6">{mostRecentBeneficiary.name}</p>
-                                    <p className="text-xs text-muted-foreground mt-1 truncate">{mostRecentBeneficiary.details}</p>
-                                    {mostRecentBeneficiary.ifsc && <p className="text-xs text-muted-foreground">IFSC - {mostRecentBeneficiary.ifsc}</p>}
+                                    <p className="font-bold text-sm pr-6">{beneficiary.name}</p>
+                                    <p className="text-xs text-muted-foreground mt-1 truncate">{beneficiary.details}</p>
                                 </div>
                             </div>
-                        )}
-                        <Link href={getAddReceiverLink()} className="border border-dashed rounded-xl p-3 flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-gray-50">
-                            <div className="bg-gray-200 rounded-full p-1">
-                                <Plus className="h-5 w-5 text-gray-600" />
-                            </div>
-                            <p className="text-sm font-semibold text-center text-gray-600">Add Receiver</p>
+                        ))}
+                         <Link href={getAddReceiverLink()} className="border-2 border-dashed rounded-xl p-4 flex items-center justify-center gap-2 cursor-pointer hover:bg-gray-50">
+                            <Plus className="h-5 w-5 text-gray-600" />
+                            <p className="text-sm font-semibold text-gray-600">Add New Receiver</p>
                         </Link>
                     </div>
                 </div>
                 
-                <div className="pt-4 text-center mt-auto pb-20">
+                <div className="pt-4 text-center mt-auto border-t">
                     <Button 
                         onClick={handleSendMoney}
                         size="lg" 
@@ -372,11 +370,8 @@ function InternationalTransferContent() {
                             <Rocket className="ml-2 h-5 w-5" />
                         </div>
                     </Button>
-                    <p className="text-xs text-muted-foreground mt-2 flex items-center justify-center">
-                        Powered by 
-                        <span className="ml-1 px-1.5 py-0.5 bg-[#0e1a64] text-white rounded-md text-xs">
-                            ABC
-                        </span>
+                    <p className="text-xs text-muted-foreground mt-2">
+                        Powered by <span className="font-bold">ABC Exchange</span>
                     </p>
                 </div>
 
