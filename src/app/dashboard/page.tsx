@@ -98,7 +98,7 @@ export default function DashboardPage() {
   const [isAddMoneyOpen, setIsAddMoneyOpen] = useState(false);
   const [isWithdrawMoneyOpen, setIsWithdrawMoneyOpen] = useState(false);
   const [transferAmount, setTransferAmount] = useState('');
-  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [transactions, setTransactions] = useState<Transaction[]>(defaultTransactions);
   const { toast } = useToast();
 
   const [isCardLocked, setIsCardLocked] = useState(false);
@@ -106,30 +106,23 @@ export default function DashboardPage() {
   const [isCardActivated, setIsCardActivated] = useState(false);
   
   useEffect(() => {
-    // This will run only once when the component mounts
     const sessionInitialized = sessionStorage.getItem('sessionInitialized');
 
     if (!sessionInitialized) {
-        // Clear all session storage to reset the state
         sessionStorage.clear();
         
         const initialAccountBalance = calculateInitialBalance(defaultTransactions);
         setAccountBalance(initialAccountBalance);
         sessionStorage.setItem('accountBalance', String(initialAccountBalance));
 
-        // Set initial savings balance
         const initialSavingsBalance = 950;
         setSavingsBalance(initialSavingsBalance);
         sessionStorage.setItem('savingsBalance', String(initialSavingsBalance));
 
-        // Set default transactions
-        setTransactions(defaultTransactions);
         sessionStorage.setItem('transactions', JSON.stringify(defaultTransactions));
 
-        // Mark session as initialized
         sessionStorage.setItem('sessionInitialized', 'true');
     } else {
-        // If session is already initialized, just load data from sessionStorage
         const cardStatus = sessionStorage.getItem('cardStatus');
         if (cardStatus) {
             const { locked, ordered, activated } = JSON.parse(cardStatus);
