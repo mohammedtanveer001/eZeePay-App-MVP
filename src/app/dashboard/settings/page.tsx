@@ -1,13 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronLeft, Home, User, FileText, FileBadge, Shield, Power } from 'lucide-react';
+import { ChevronLeft, Home, User, FileText, FileBadge, Shield, Power, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 
 const settingsItems = [
     { href: '/dashboard/settings/profile', icon: User, label: 'Profile Information', description: 'Update your mobile number and Emirates ID.' },
+    { href: '/dashboard/settings/subscription', icon: Star, label: 'My Subscription', description: 'View and manage your subscription plan.' },
     { href: '/dashboard/settings/statement', icon: FileText, label: 'Download Account Statement', description: 'Get a PDF statement for a selected date range.' },
     { href: '/dashboard/settings/fees', icon: FileBadge, label: 'Fees & Charges', description: 'View the schedule of charges.' },
     { href: '/dashboard/settings/terms', icon: Shield, label: 'Terms & Conditions', description: 'Read our terms, policies, and conditions.' },

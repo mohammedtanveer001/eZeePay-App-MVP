@@ -1,0 +1,156 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { ChevronLeft, Home, Check } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
+import { Toaster } from '@/components/ui/toaster';
+
+const plans = [
+    {
+        name: "Plan 1",
+        price: 5.25,
+        features: [
+            { name: "Money transfer fees", value: "AED 15" },
+            { name: "Cash Withdrawal", value: "1 Free / month" },
+            { name: "Balance enquiry", value: "1 Free / month" },
+            { name: "ATM Decline Fees", value: "AED 2.1" },
+            { name: "eZ to eZ", value: "AED 0.75 / transfer" },
+            { name: "Mobile Top-Up", value: "AED 1.05 / transfer" },
+            { name: "Salary SMS", value: "AED 1.05" },
+            { name: "Card transaction", value: "No fees (Unlimited)" },
+            { name: "Online transaction", value: "No fees (Unlimited)" },
+        ],
+        footer: "Card Replacement - 1 Free/year",
+        isCurrent: true,
+        primaryColor: 'bg-yellow-400',
+        borderColor: 'border-yellow-500'
+    },
+    {
+        name: "Plan 2",
+        price: 10.25,
+        features: [
+            { name: "Money transfer fees", value: "AED 8.00", original: "AED 15.00" },
+            { name: "Cash Withdrawal", value: "2 Free / month" },
+            { name: "Balance enquiry", value: "1 Free / month" },
+            { name: "ATM Decline Fees", value: "AED 2.1" },
+            { name: "eZ to eZ", value: "AED 0.525 / transfer" },
+            { name: "Mobile Top-Up", value: "AED 0.525 / transfer" },
+            { name: "Salary SMS", value: "AED 1.05" },
+            { name: "Card transaction", value: "No fees (Unlimited)" },
+            { name: "Online transaction", value: "No fees (Unlimited)" },
+        ],
+        footer: "Card Replacement - 2 Free/year",
+        isCurrent: false,
+        primaryColor: 'bg-gray-300',
+        borderColor: 'border-gray-400'
+    },
+    {
+        name: "Plan 3",
+        price: 19.25,
+        features: [
+            { name: "Money transfer fees", value: "1 Free", original: "AED 15.00" },
+            { name: "Cash Withdrawal", value: "Free", subValue: "Unlimited" },
+            { name: "Balance enquiry", value: "Free", subValue: "Unlimited" },
+            { name: "ATM Decline Fees", value: "AED 2.1" },
+            { name: "eZ to eZ", value: "Free" },
+            { name: "Mobile Top-Up", value: "Free", subValue: "Unlimited" },
+            { name: "Salary SMS", value: "Free" },
+            { name: "Card transaction", value: "No fees (Unlimited)" },
+            { name: "Online transaction", value: "No fees (Unlimited)" },
+        ],
+        footer: "Card Replacement - 3 Free/year",
+        isCurrent: false,
+        primaryColor: 'bg-gray-300',
+        borderColor: 'border-gray-400'
+    }
+];
+
+export default function SubscriptionPage() {
+    const [currentPlanIndex, setCurrentPlanIndex] = useState(0);
+    const { toast } = useToast();
+
+    const handlePlanChange = (index: number) => {
+        if (index < currentPlanIndex) { // Downgrade
+            toast({
+                title: `Downgraded to ${plans[index].name}`,
+                description: `Your subscription has been changed.`,
+            });
+        } else { // Upgrade
+             toast({
+                title: `Upgraded to ${plans[index].name}`,
+                description: `Your subscription has been changed.`,
+            });
+        }
+        setCurrentPlanIndex(index);
+    };
+
+    return (
+        <main className="flex justify-center bg-gray-100">
+            <div className="w-full max-w-sm min-h-screen bg-white shadow-2xl flex flex-col">
+                <Toaster />
+                <header className="flex items-center justify-between p-4 bg-[#0e1a64] text-white">
+                    <Button variant="ghost" size="icon" asChild className="h-10 w-10">
+                        <Link href="/dashboard/settings">
+                            <ChevronLeft className="h-8 w-8 text-white" />
+                        </Link>
+                    </Button>
+                    <h1 className="text-xl font-bold">My Subscription</h1>
+                    <Button variant="ghost" size="icon" asChild className="h-10 w-10">
+                        <Link href="/dashboard">
+                            <Home className="h-6 w-6 text-white" />
+                        </Link>
+                    </Button>
+                </header>
+                
+                <div className="flex-grow p-2 sm:p-4 overflow-x-auto">
+                    <div className="flex gap-4 pb-4">
+                        {plans.map((plan, index) => {
+                            const isCurrent = index === currentPlanIndex;
+                            return (
+                                <Card key={plan.name} className={cn("min-w-[280px] flex flex-col border-2", isCurrent ? 'border-yellow-400' : 'border-gray-200')}>
+                                    <CardHeader className={cn("p-4 text-center", isCurrent ? "bg-yellow-400" : "bg-gray-200")}>
+                                        <CardTitle className={cn("flex items-center justify-center gap-2", isCurrent ? "text-black" : "text-gray-700")}>
+                                            {plan.name} {isCurrent && <Check className="h-6 w-6 bg-white rounded-full p-1" />}
+                                        </CardTitle>
+                                        <CardDescription className={cn("text-xl font-bold", isCurrent ? "text-black" : "text-gray-800")}>
+                                            Monthly fees AED {plan.price.toFixed(2)}
+                                        </CardDescription>
+                                    </CardHeader>
+                                    <CardContent className="p-4 space-y-2 flex-grow text-sm">
+                                        {plan.features.map(feature => (
+                                            <div key={feature.name} className="flex justify-between items-baseline">
+                                                <p className="text-muted-foreground">{feature.name}</p>
+                                                <div className="text-right">
+                                                     {feature.original && <p className="text-xs text-red-500 line-through">{feature.original}</p>}
+                                                    <p className={cn("font-semibold", feature.value.toLowerCase() === 'free' ? 'text-green-600' : 'text-foreground')}>
+                                                        {feature.value}
+                                                        {feature.subValue && <span className="text-xs text-muted-foreground ml-1">{feature.subValue}</span>}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </CardContent>
+                                    <div className="p-4 mt-auto">
+                                        <p className="text-center text-sm font-bold text-green-600 bg-green-100 rounded-lg p-2">{plan.footer}</p>
+                                        <Button
+                                            onClick={() => handlePlanChange(index)}
+                                            disabled={isCurrent}
+                                            className="w-full mt-4"
+                                            variant={isCurrent ? 'secondary' : 'default'}
+                                        >
+                                            {isCurrent ? 'Current Plan' : (index > currentPlanIndex ? 'Upgrade' : 'Downgrade')}
+                                        </Button>
+                                    </div>
+                                </Card>
+                            )
+                        })}
+                    </div>
+                </div>
+            </div>
+        </main>
+    );
+}
