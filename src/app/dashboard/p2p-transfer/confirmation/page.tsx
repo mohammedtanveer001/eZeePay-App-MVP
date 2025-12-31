@@ -23,6 +23,13 @@ const UaeFlagIcon = () => (
     </svg>
 );
 
+function maskName(name: string): string {
+    if (name.length <= 2) {
+        return `${name.charAt(0)}...`;
+    }
+    return `${name.charAt(0)}...${name.charAt(name.length - 1)}`;
+}
+
 
 function ConfirmationContent() {
     const searchParams = useSearchParams();
@@ -104,7 +111,7 @@ function ConfirmationContent() {
                             <AvatarFallback>{receiverName?.charAt(0)}</AvatarFallback>
                         </Avatar>
                         <div>
-                            <p className="font-bold">{receiverName}</p>
+                            <p className="font-bold">{maskName(receiverName || '')}</p>
                             <p className="text-sm text-muted-foreground">{receiverMobile}</p>
                         </div>
                     </CardContent>
