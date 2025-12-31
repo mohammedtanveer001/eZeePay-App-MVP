@@ -47,7 +47,7 @@ function VerificationContent() {
     const { toast } = useToast();
     const router = useRouter();
     const searchParams = useSearchParams();
-    const flow = searchParams.get('flow'); // 'mobile' or 'eid'
+    const flow = searchParams.get('flow'); // 'mobile', 'eid', or 'photo'
 
     const stepDetails = {
         cameraAccess: { progress: 0, title: 'Camera Access' },
@@ -92,6 +92,13 @@ function VerificationContent() {
     }, [step]);
     
     const handleContinue = () => {
+        if (flow === 'photo') {
+            setProgress(100);
+            toast({ title: "Verification Successful", description: "Your identity has been verified." });
+            router.push('/dashboard/settings/profile/update-photo-success');
+            return;
+        }
+
         if (step === 'scanFront') {
             setStep('scanBack');
             setProgress(stepDetails.scanBack.progress);
@@ -109,7 +116,29 @@ function VerificationContent() {
         }
     };
 
+    const getTitle = () => {
+        if (flow === 'photo') return "Update Profile Photo";
+        if (step === 'cameraAccess') return 'Camera Access';
+        if (step === 'scanFront') return "Scan Emirates ID (Front)";
+        if (step === 'scanBack') return "Scan Emirates ID (Back)";
+        if (step === 'faceScan') return "Face Liveness Check";
+        return "Identity Verification";
+    }
+
     const renderStepContent = () => {
+        if (flow === 'photo') {
+             return (
+                 <div className="w-full max-w-xs mx-auto text-center">
+                    <h2 className="text-lg font-semibold text-center mb-4">{getTitle()}</h2>
+                     <div className="relative w-48 h-48 mx-auto bg-gray-200 rounded-full overflow-hidden border-4 border-primary">
+                         <UserCheck className="w-24 h-24 text-gray-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+                         <div className="absolute inset-0 border-8 border-dashed border-white/50 rounded-full animate-spin-slow"></div>
+                     </div>
+                     <p className="text-sm text-muted-foreground mt-4">Position your face in the frame to capture a new photo.</p>
+                </div>
+            );
+        }
+
         switch(step) {
             case 'cameraAccess':
                 return (
@@ -122,21 +151,21 @@ function VerificationContent() {
             case 'scanFront':
                 return (
                     <div className="w-full max-w-xs mx-auto">
-                        <h2 className="text-lg font-semibold text-center mb-4">{stepDetails[step].title}</h2>
+                        <h2 className="text-lg font-semibold text-center mb-4">{getTitle()}</h2>
                         <EIDFrontFrame />
                     </div>
                 );
             case 'scanBack':
                  return (
                     <div className="w-full max-w-xs mx-auto">
-                        <h2 className="text-lg font-semibold text-center mb-4">{stepDetails[step].title}</h2>
+                        <h2 className="text-lg font-semibold text-center mb-4">{getTitle()}</h2>
                         <EIDBackFrame />
                     </div>
                 );
             case 'faceScan':
                 return (
                      <div className="w-full max-w-xs mx-auto text-center">
-                        <h2 className="text-lg font-semibold text-center mb-4">{stepDetails[step].title}</h2>
+                        <h2 className="text-lg font-semibold text-center mb-4">{getTitle()}</h2>
                          <div className="relative w-48 h-64 mx-auto bg-gray-200 rounded-full overflow-hidden border-4 border-primary">
                              <UserCheck className="w-24 h-24 text-gray-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
                              <div className="absolute inset-0 border-8 border-dashed border-white/50 rounded-full animate-spin-slow"></div>
@@ -159,7 +188,7 @@ function VerificationContent() {
                         </Link>
                     </Button>
                     <h1 className="text-xl font-bold">
-                        Identity Verification
+                        {flow === 'photo' ? "Update Photo" : "Identity Verification"}
                     </h1>
                     <Button variant="ghost" size="icon" asChild className="h-10 w-10">
                         <Link href="/dashboard">
@@ -200,10 +229,10 @@ function VerificationContent() {
                         )}
                     </div>
                     
-                    {step !== 'cameraAccess' && (
+                    {(step !== 'cameraAccess' || flow === 'photo') && (
                         <div className="p-4 mt-auto border-t bg-white">
                             <Button size="lg" className="w-full" onClick={handleContinue} disabled={!hasCameraPermission}>
-                                Continue
+                                {flow === 'photo' ? 'Capture & Update' : 'Continue'}
                             </Button>
                         </div>
                     )}

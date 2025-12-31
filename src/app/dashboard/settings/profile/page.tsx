@@ -15,12 +15,12 @@ const profileMenuItems = [
     },
     {
         label: "Update Emirates ID",
-        href: "/dashboard/settings/profile/verify?flow=eid",
+        href: "/dashboard/settings/profile/update-eid",
         icon: Fingerprint
     },
     {
         label: "Update Profile Picture",
-        href: "#", // Placeholder
+        href: "/dashboard/settings/profile/verify?flow=photo",
         icon: UserCircle
     }
 ];
