@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -120,6 +121,7 @@ export default function DashboardPage() {
         sessionStorage.setItem('savingsBalance', String(initialSavingsBalance));
 
         sessionStorage.setItem('transactions', JSON.stringify(defaultTransactions));
+        setTransactions(defaultTransactions);
 
         sessionStorage.setItem('sessionInitialized', 'true');
     } else {

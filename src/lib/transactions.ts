@@ -13,14 +13,14 @@ export type Transaction = {
 };
 
 export const transactions: Transaction[] = [
-    { id: '21', icon: 'SalaryReceived', description: 'Salary Received', subDescription: null, amount: '+ AED 2500.00', time: '21 Jul 2024', status: 'Completed', from: 'Your Employer', to: 'Main Account (**** 1234)', fee: 'AED 0.00' },
-    { id: '22', icon: 'SubscriptionFee', description: 'Subscription Fee', subDescription: 'Plan 1', amount: '- AED 5.25', time: '21 Jul 2024', status: 'Completed', from: 'Main Account (**** 1234)', to: 'eZeePay', fee: 'AED 0.00' },
+    { id: '21', icon: 'SalaryReceived', description: 'Salary Received', subDescription: null, amount: '+ AED 1200.00', time: '22 Jul 2024', status: 'Completed', from: 'Your Employer', to: 'Main Account (**** 1234)', fee: 'AED 0.00' },
+    { id: '22', icon: 'SubscriptionFee', description: 'Monthly Subscription Fee', subDescription: 'Plan 1', amount: '- AED 5.25', time: '22 Jul 2024', status: 'Completed', from: 'Main Account (**** 1234)', to: 'eZeePay', fee: 'AED 0.00' },
     { id: '1', icon: 'SalaryReceived', description: 'Salary Received', subDescription: null, amount: '+ AED 1200.00', time: '01 Jul 2024', status: 'Completed', from: 'Employer', to: 'Main Account (**** 1234)', fee: 'AED 0.00' },
     { id: '2', icon: 'MTU', description: 'Etisalat Mobile Top-up', subDescription: null, amount: '- AED 101.00', time: '02 Jul 2024', status: 'Completed', from: 'Main Account (**** 1234)', to: '+971 50 123 4567', fee: 'AED 1.00' },
     { id: '3', icon: 'P2PSend', description: 'Sent to Ahmed', subDescription: 'eZ to eZ', amount: '- AED 150.00', time: '03 Jul 2024', status: 'Completed', from: 'Main Account (**** 1234)', to: 'Ahmed (**** 5678)', fee: 'AED 1.05' },
     { id: '4', icon: 'OnlineTransaction', description: 'Amazon.ae Purchase', subDescription: null, amount: '- AED 350.00', time: '04 Jul 2024', status: 'Completed', from: 'Main Account (**** 1234)', to: 'Amazon.ae', fee: 'AED 0.00' },
     { id: '5', icon: 'P2PReceive', description: 'Received from Fatima', subDescription: 'eZ to eZ', amount: '+ AED 200.00', time: '05 Jul 2024', status: 'Completed', from: 'Fatima (**** 8765)', to: 'Main Account (**** 1234)', fee: 'AED 1.05' },
-    { id: '6', icon: 'LocalTransfer', description: 'Local Transfer', subDescription: 'To Mohammed Tanveer', amount: '- AED 510.00', time: '06 Jul 2024', status: 'Completed', from: 'Main Account (**** 1234)', to: 'Mohammed Tanveer', fee: 'AED 10.00' },
+    { id: '6', icon: 'LocalTransfer', description: 'Local Transfer', subDescription: 'To Mohammed Tanveer', amount: '- AED 20.00', time: '06 Jul 2024', status: 'Completed', from: 'Main Account (**** 1234)', to: 'Mohammed Tanveer', fee: 'AED 10.00' },
     { id: '7', icon: 'SalaryAdvance', description: 'Salary Advance Taken', subDescription: null, amount: '+ AED 500.00', time: '07 Jul 2024', status: 'Completed', from: 'eZeePay Credit', to: 'Main Account (**** 1234)', fee: 'AED 50.00' },
     { id: '8', icon: 'CardTransaction', description: 'Carrefour Hypermarket', subDescription: null, amount: '- AED 275.50', time: '08 Jul 2024', status: 'Completed', from: 'Main Account (**** 1234)', to: 'Carrefour', fee: 'AED 0.00' },
     { id: '9', icon: 'ILOE', description: 'ILOE Insurance Purchase', subDescription: null, amount: '- AED 5.00', time: '09 Jul 2024', status: 'Completed', from: 'Main Account (**** 1234)', to: 'ILOE Authority', fee: 'AED 0.00' },
