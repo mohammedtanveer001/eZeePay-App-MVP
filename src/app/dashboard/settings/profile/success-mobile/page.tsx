@@ -7,6 +7,16 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
+const UaeFlagIcon = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 4 3" className="rounded-sm">
+        <rect width="1" height="3" fill="#F00" />
+        <rect width="3" height="1" x="1" fill="#00732F" />
+        <rect width="3" height="1" x="1" y="1" fill="#FFF" />
+        <rect width="3" height="1" x="1" y="2" fill="#000" />
+    </svg>
+);
+
+
 export default function MobileSuccessPage() {
     const router = useRouter();
 
@@ -21,11 +31,18 @@ export default function MobileSuccessPage() {
                     <CardContent className="p-4">
                        <div className="space-y-2">
                             <Label htmlFor="new-mobile">New Mobile Number</Label>
-                            <div className="flex items-center gap-2">
-                                <div className="p-3 bg-gray-100 rounded-md">
-                                    <Smartphone className="h-5 w-5 text-muted-foreground" />
+                             <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-2 border rounded-md px-3 h-12 bg-gray-100">
+                                    <UaeFlagIcon />
+                                    <span className="font-bold">+971</span>
                                 </div>
-                                <Input id="new-mobile" placeholder="Enter new number" />
+                                <Input 
+                                    id="new-mobile" 
+                                    type="tel"
+                                    maxLength={9}
+                                    placeholder="5X XXX XXXX"
+                                    className="h-12 text-lg"
+                                />
                             </div>
                         </div>
                     </CardContent>
