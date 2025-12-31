@@ -1,23 +1,47 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronLeft, Home } from 'lucide-react';
+import { ChevronLeft, Home, Landmark, Globe, Users, FileText, CreditCard, Briefcase, Smartphone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
-const fees = [
-    { service: 'Monthly Subscription', fee: 'AED 5.25' },
-    { service: 'International Transfer', fee: 'AED 15.00' },
-    { service: 'Local Bank Transfer', fee: 'AED 10.00' },
-    { service: 'eZ to eZ Transfer', fee: 'AED 1.05' },
-    { service: 'Mobile Top-Up (Local & Intl.)', fee: 'AED 1.00' },
-    { service: 'Salary Advance (up to AED 200)', fee: 'AED 20.00 (Fixed)' },
-    { service: 'Salary Advance (above AED 200)', fee: '10% of advance amount' },
-    { service: 'ILOE Subscription', fee: 'No processing fee' },
-    { service: 'Account Statement Download', fee: 'AED 25.00 (+5% VAT)' },
-    { service: 'New Card Application', fee: 'AED 28.50 (+5% VAT)' },
-    { service: 'ATM Decline Fee', fee: 'AED 2.10' },
+const feeCategories = [
+    {
+        title: 'Transfers',
+        icon: Landmark,
+        items: [
+            { service: 'International Transfer', fee: 'AED 15.00' },
+            { service: 'Local Bank Transfer', fee: 'AED 10.00' },
+            { service: 'eZ to eZ Transfer', fee: 'AED 1.05' },
+        ],
+    },
+    {
+        title: 'Account & Subscriptions',
+        icon: FileText,
+        items: [
+            { service: 'Monthly Subscription', fee: 'AED 5.25' },
+            { service: 'ILOE Subscription', fee: 'No processing fee' },
+            { service: 'Account Statement Download', fee: 'AED 25.00 (+5% VAT)' },
+        ],
+    },
+     {
+        title: 'Card Services',
+        icon: CreditCard,
+        items: [
+            { service: 'New Card Application', fee: 'AED 28.50 (+5% VAT)' },
+            { service: 'ATM Decline Fee', fee: 'AED 2.10' },
+        ],
+    },
+    {
+        title: 'Other Services',
+        icon: Globe,
+        items: [
+            { service: 'Mobile Top-Up (Local & Intl.)', fee: 'AED 1.00' },
+            { service: 'Salary Advance (up to AED 200)', fee: 'AED 20.00 (Fixed)' },
+            { service: 'Salary Advance (above AED 200)', fee: '10% of advance amount' },
+        ]
+    }
 ];
 
 export default function FeesPage() {
@@ -41,27 +65,37 @@ export default function FeesPage() {
                 </header>
                 
                 <div className="flex-grow p-4 overflow-y-auto">
-                    <Card>
+                    <Card className="border-none shadow-none">
                         <CardHeader>
                             <CardTitle>Schedule of Charges</CardTitle>
+                            <CardDescription>All fees are transparent and listed below.</CardDescription>
                         </CardHeader>
                         <CardContent>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Service</TableHead>
-                                        <TableHead className="text-right">Fee</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {fees.map((item) => (
-                                        <TableRow key={item.service}>
-                                            <TableCell className="font-medium">{item.service}</TableCell>
-                                            <TableCell className="text-right">{item.fee}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
+                            <Accordion type="multiple" className="w-full space-y-2">
+                                {feeCategories.map((category) => {
+                                    const Icon = category.icon;
+                                    return (
+                                        <AccordionItem key={category.title} value={category.title} className="bg-gray-50 rounded-lg border px-4">
+                                            <AccordionTrigger className="py-4 text-left font-bold text-base hover:no-underline">
+                                                <div className="flex items-center gap-3">
+                                                    <Icon className="h-5 w-5 text-primary" />
+                                                    {category.title}
+                                                </div>
+                                            </AccordionTrigger>
+                                            <AccordionContent>
+                                                <div className="space-y-3 pt-2">
+                                                    {category.items.map((item) => (
+                                                        <div key={item.service} className="flex justify-between items-center text-sm">
+                                                            <p className="text-muted-foreground">{item.service}</p>
+                                                            <p className="font-semibold text-right">{item.fee}</p>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </AccordionContent>
+                                        </AccordionItem>
+                                    )
+                                })}
+                            </Accordion>
                         </CardContent>
                     </Card>
                 </div>
