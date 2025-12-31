@@ -9,6 +9,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 export const metadata: Metadata = {
   title: 'eZeePay App MVP',
   description: 'A modern digital banking experience.',
+  manifest: '/manifest.json',
 };
 
 export default function RootLayout({
