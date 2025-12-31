@@ -119,26 +119,12 @@ export default function SalaryAdvancePage() {
                         </CardContent>
                     </Card>
 
-                    <Card className="bg-gray-50">
-                        <CardHeader>
-                           <CardTitle className="text-base">Summary</CardTitle>
-                        </CardHeader>
-                        <CardContent className="space-y-2 text-sm">
-                            <div className="flex justify-between">
-                                <span className="text-muted-foreground">Amount to be credited</span>
-                                <span className="font-medium">AED {advanceAmount.toFixed(2)}</span>
-                            </div>
-                             <div className="flex justify-between">
-                                <span className="text-muted-foreground">Fee</span>
-                                <span className="font-medium">AED {fee.toFixed(2)}</span>
-                            </div>
-                            <Separator />
-                            <div className="flex justify-between font-bold text-base">
-                                <span>Amount to be deducted from next salary</span>
-                                <span>AED {totalDeducted.toFixed(2)}</span>
-                            </div>
-                        </CardContent>
-                    </Card>
+                    <div className="p-4 bg-gray-50 rounded-lg">
+                        <div className="flex justify-between items-center font-bold text-base">
+                            <span>To be deducted from next salary</span>
+                            <span>AED {totalDeducted.toFixed(2)}</span>
+                        </div>
+                    </div>
                 </div>
                 
                  <div className="p-4 mt-auto border-t bg-white">
